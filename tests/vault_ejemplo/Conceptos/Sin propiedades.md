@@ -1,0 +1,1 @@
+Una nota sin propiedades.

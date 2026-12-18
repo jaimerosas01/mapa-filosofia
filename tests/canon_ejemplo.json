@@ -1,0 +1,12 @@
+[
+  { "id": "heraclito", "nombre": "Heráclito", "nacimiento": -540, "muerte": -480,
+    "vida": "c. 540 - c. 480 a.C.", "epoca": "Grecia arcaica", "escuela": null, "influencias": [] },
+  { "id": "protagoras", "nombre": "Protágoras", "nacimiento": -490, "muerte": -420,
+    "vida": "c. 490 - c. 420 a.C.", "epoca": "Grecia clásica", "escuela": "Sofística", "influencias": ["autor-inexistente"] },
+  { "id": "platon", "nombre": "Platón", "nacimiento": -427, "muerte": -347,
+    "vida": "427 - 347 a.C.", "epoca": "Grecia clásica", "escuela": "Academia", "influencias": ["protagoras"] },
+  { "id": "agustin-de-hipona", "nombre": "Agustín de Hipona", "nacimiento": 354, "muerte": 430,
+    "vida": "354 - 430 d.C.", "epoca": "Antigüedad tardía", "escuela": "Patrística", "influencias": ["platon"] },
+  { "id": "tomas-de-aquino", "nombre": "Tomás de Aquino", "aliases": ["Santo Tomás"], "nacimiento": 1225, "muerte": 1274,
+    "vida": "1225 - 1274", "epoca": "Edad Media", "escuela": "Escolástica", "influencias": ["agustin-de-hipona"] }
+]

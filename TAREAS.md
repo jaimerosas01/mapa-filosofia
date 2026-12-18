@@ -1,0 +1,122 @@
+# Tareas
+
+Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edita solo su entrada. Las reglas están en `AGENTS.md`.
+
+| ID | Tarea | Agente | Estado | Depende de |
+|---|---|---|---|---|
+| T00 | Cimientos | Claude Code | hecha | — |
+| T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
+| T02 | Borrador del canon | OpenCode | pendiente | — |
+| T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
+| T03 | Generador | Copilot | pendiente | — |
+| T04 | Línea temporal | Antigravity | pendiente | — |
+| T05 | Grafo de influencias | Antigravity | pendiente | T04 |
+| T06 | Actions y Pages | Copilot | pendiente | T03 |
+| T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
+| T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
+| T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
+
+T05 va después de T04 porque comparten `web/index.html`.
+
+---
+
+## T01 — Propiedades nuevas en el vault
+
+- **Ficheros:** en el vault, `Plantillas/Autor.md`, `Autores/Platón.md` y `Autores/Sócrates.md`; además, la skill `lectura`. Nada de este repo.
+- **Qué:** añadir `nacimiento`, `muerte` e `influencias` según `contratos/vault.md`.
+- **Aceptación:**
+  - Platón: −428, −348, e influencias con al menos `[[Sócrates]]`. Sócrates: −470, −399.
+  - `vida` no cambia.
+  - La skill rellena las tres propiedades al crear un autor y pone en `aliases` el nombre alternativo habitual (p. ej. «Agustín de Hipona» en `San Agustín.md`).
+
+**Nota de entrega:**
+
+## T02 — Borrador del canon
+
+- **Ficheros:** `datos/canon.json`.
+- **Qué:** unos 80 autores, de los presocráticos al siglo XX, con el formato de `contratos/vault.md` § Canon.
+- **Aceptación:**
+  - JSON válido, ids únicos y derivados del nombre según la regla del contrato.
+  - Toda influencia apunta a un id del propio fichero y es anterior o contemporánea del influido.
+  - Incluye a Sócrates, Platón, Aristóteles, San Agustín, Santo Tomás y Descartes.
+  - La nota de entrega lista las fechas e influencias dudosas.
+
+**Nota de entrega:**
+
+## T02b — Verificar el canon
+
+- **Ficheros:** `datos/canon.json`.
+- **Qué:** contrastar cada fecha e influencia con una fuente de referencia y con un segundo modelo.
+- **Aceptación:** ninguna entrada sin revisar; la nota de entrega lista lo corregido. T02 no se fusiona sin esto.
+
+**Nota de entrega:**
+
+## T03 — Generador
+
+- **Ficheros:** `generar.py`, `tests/test_generar.py`.
+- **Qué:** leer el vault y el canon, y escribir `web/datos.json` según los dos contratos.
+- **Aceptación:**
+  - `python3 generar.py <vault>` funciona con las opciones de `contratos/vault.md` § Ejecución.
+  - Hay un test por cada fila de `tests/CASOS.md`, y pasan todos.
+  - El generador no escribe nada dentro del vault.
+  - Dos ejecuciones con la misma entrada y la misma fecha dan el mismo fichero byte a byte.
+  - Si aún no existe `datos/canon.json`, avisa y sigue con un canon vacío.
+
+**Nota de entrega:**
+
+## T04 — Línea temporal
+
+- **Ficheros:** `web/index.html`, `web/estilos.css`, `web/datos.js` (carga del JSON), `web/linea.js`.
+- **Qué:** eje de −650 a 2000 con la escala comprimida antes de Cristo, una fila por escuela y las obras como marcas dentro de la vida del autor.
+- **Aceptación:**
+  - Funciona con `web/datos.ejemplo.json`, servido con `python3 -m http.server -d web`.
+  - Carga `datos.json` y, si no existe, `datos.ejemplo.json`.
+  - Los años negativos se muestran como «a.C.».
+  - Las obras se colocan según `contratos/datos.md` § Reglas para la web.
+  - Leídos en color y canon en gris. Los valores `null` no rompen nada.
+
+**Nota de entrega:**
+
+## T05 — Grafo de influencias
+
+- **Ficheros:** `web/index.html`, `web/estilos.css`, `web/grafo.js`.
+- **Qué:** grafo con Cytoscape.js; la flecha va del que influye al influido.
+- **Aceptación:**
+  - Se puede alternar entre línea temporal y grafo.
+  - Leídos en color y canon en gris.
+  - El clic en un autor emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`. La línea temporal emite el mismo evento; la ficha (T07) lo escucha.
+
+**Nota de entrega:**
+
+## T06 — Actions y Pages
+
+- **Ficheros:** `.github/workflows/`.
+- **Qué:** tests en cada push y publicación de `web/` en Pages al llegar a `main`.
+- **Aceptación:** un test que falla impide publicar. CI no ejecuta el generador contra el vault real.
+
+**Nota de entrega:**
+
+## T07 — Ficha lateral y búsqueda
+
+- **Ficheros:** `web/index.html`, `web/estilos.css`, `web/ficha.js`, `web/busqueda.js`.
+- **Qué:** ficha con enlaces cruzados autor → obras → conceptos, y búsqueda.
+- **Aceptación:**
+  - La búsqueda ignora tildes y mayúsculas y encuentra conceptos por `aliases`.
+  - Los textos se insertan con `textContent`, nunca con `innerHTML`.
+  - Un autor del canon sin leer muestra fechas e influencias, sin huecos vacíos.
+
+**Nota de entrega:**
+
+## T08 — Accesibilidad y móvil
+
+- **Ficheros:** `web/*.html`, `web/*.css`, `web/*.js`.
+- **Aceptación:** todo se maneja con teclado, contraste AA, texto alternativo en los gráficos y uso correcto a 375 px de ancho.
+
+**Nota de entrega:**
+
+## T09 — Revisión completa y primera publicación
+
+- **Ficheros:** todos.
+- **Aceptación:** tests en verde, `datos.json` generado desde el vault real y comprobado contra el contrato, sin pasajes de la traducción, y la web publicada.
+
+**Nota de entrega:**

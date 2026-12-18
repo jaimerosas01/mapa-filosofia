@@ -1,0 +1,424 @@
+{
+  "generado": "2026-12-19",
+  "autores": [
+    {
+      "id": "heraclito",
+      "nombre": "Heráclito",
+      "nacimiento": -540,
+      "muerte": -480,
+      "vida": "c. 540 - c. 480 a.C.",
+      "epoca": "Grecia arcaica",
+      "escuela": null,
+      "leido": false,
+      "resumen": null,
+      "influencias": [],
+      "obras": []
+    },
+    {
+      "id": "parmenides",
+      "nombre": "Parménides",
+      "nacimiento": -515,
+      "muerte": -450,
+      "vida": "c. 515 - c. 450 a.C.",
+      "epoca": "Grecia arcaica",
+      "escuela": "Eleatas",
+      "leido": false,
+      "resumen": null,
+      "influencias": [],
+      "obras": []
+    },
+    {
+      "id": "protagoras",
+      "nombre": "Protágoras",
+      "nacimiento": -490,
+      "muerte": -420,
+      "vida": "c. 490 - c. 420 a.C.",
+      "epoca": "Grecia clásica",
+      "escuela": "Sofística",
+      "leido": false,
+      "resumen": null,
+      "influencias": [],
+      "obras": []
+    },
+    {
+      "id": "socrates",
+      "nombre": "Sócrates",
+      "nacimiento": -470,
+      "muerte": -399,
+      "vida": "470/469 - 399 a.C.",
+      "epoca": "Grecia clásica",
+      "escuela": null,
+      "leido": true,
+      "resumen": "Ateniense, hijo de un escultor y de una partera (de ahí su imagen de la «mayéutica»: ayudar a dar a luz ideas). Sirvió como hoplita en Potidea, Delio y Anfípolis. Pasó la vida conversando en el ágora, las palestras y las casas, sin cobrar y sin escribir nada. En el 399 a.C. fue acusado de impiedad y de corromper a los jóvenes, condenado a muerte y ejecutado con cicuta.",
+      "influencias": [],
+      "obras": []
+    },
+    {
+      "id": "platon",
+      "nombre": "Platón",
+      "nacimiento": -428,
+      "muerte": -348,
+      "vida": "c. 428/427 - 348/347 a.C.",
+      "epoca": "Grecia clásica",
+      "escuela": "Academia",
+      "leido": true,
+      "resumen": "Ateniense de familia aristocrática (Critias y Cármides eran parientes suyos). Fue discípulo de Sócrates, y la condena de su maestro en el 399 a.C. le apartó de la política. Viajó a Italia y Sicilia, donde trató con pitagóricos y fracasó tres veces en sus intentos de influir en los tiranos de Siracusa. Hacia el 387 a.C. fundó en Atenas la Academia, la primera escuela filosófica estable, donde estudió Aristóteles durante veinte años. Escribió casi siempre en forma de diálogo, con Sócrates como protagonista y sin hablar nunca en primera persona.",
+      "influencias": [
+        "socrates",
+        "heraclito",
+        "parmenides"
+      ],
+      "obras": [
+        "apologia-de-socrates",
+        "laques",
+        "protagoras",
+        "fedon"
+      ]
+    },
+    {
+      "id": "aristoteles",
+      "nombre": "Aristóteles",
+      "nacimiento": -384,
+      "muerte": -322,
+      "vida": "384 - 322 a.C.",
+      "epoca": "Grecia clásica",
+      "escuela": "Liceo",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "platon"
+      ],
+      "obras": []
+    },
+    {
+      "id": "zenon-de-citio",
+      "nombre": "Zenón de Citio",
+      "nacimiento": -334,
+      "muerte": -262,
+      "vida": "c. 334 - c. 262 a.C.",
+      "epoca": "Helenismo",
+      "escuela": "Estoicismo",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "socrates",
+        "heraclito"
+      ],
+      "obras": []
+    },
+    {
+      "id": "san-agustin",
+      "nombre": "San Agustín",
+      "nacimiento": 354,
+      "muerte": 430,
+      "vida": "354 - 430 d.C.",
+      "epoca": "Antigüedad tardía",
+      "escuela": "Patrística",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "platon"
+      ],
+      "obras": []
+    },
+    {
+      "id": "santo-tomas-de-aquino",
+      "nombre": "Santo Tomás de Aquino",
+      "nacimiento": 1225,
+      "muerte": 1274,
+      "vida": "c. 1225 - 1274",
+      "epoca": "Edad Media",
+      "escuela": "Escolástica",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "aristoteles",
+        "san-agustin"
+      ],
+      "obras": []
+    },
+    {
+      "id": "descartes",
+      "nombre": "Descartes",
+      "nacimiento": 1596,
+      "muerte": 1650,
+      "vida": "1596 - 1650",
+      "epoca": "Edad Moderna",
+      "escuela": "Racionalismo",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "san-agustin"
+      ],
+      "obras": []
+    },
+    {
+      "id": "kant",
+      "nombre": "Kant",
+      "nacimiento": 1724,
+      "muerte": 1804,
+      "vida": "1724 - 1804",
+      "epoca": "Edad Moderna",
+      "escuela": "Idealismo trascendental",
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "descartes"
+      ],
+      "obras": []
+    },
+    {
+      "id": "nietzsche",
+      "nombre": "Nietzsche",
+      "nacimiento": 1844,
+      "muerte": 1900,
+      "vida": "1844 - 1900",
+      "epoca": "Edad Contemporánea",
+      "escuela": null,
+      "leido": false,
+      "resumen": null,
+      "influencias": [
+        "heraclito",
+        "kant"
+      ],
+      "obras": []
+    }
+  ],
+  "obras": [
+    {
+      "id": "apologia-de-socrates",
+      "titulo": "Apología de Sócrates",
+      "autor": "platon",
+      "periodo": "Temprano",
+      "orden": 1,
+      "fecha": null,
+      "estado": "Leído",
+      "pregunta": "¿Por qué filosofa Sócrates y por qué no debe ser condenado?",
+      "resumen": "Defensa de Sócrates ante el tribunal de Atenas, acusado de corromper a los jóvenes y de no reconocer a los dioses de la ciudad. Explica que su vida de examinar a los demás nace del oráculo de Delfos, que su única sabiduría es no creer saber lo que no sabe, y que no dejará de filosofar aunque le cueste la vida. Es condenado a muerte y lo acepta con serenidad.",
+      "conceptos": [
+        "cuidado-del-alma",
+        "elenchos",
+        "ignorancia-socratica",
+        "intelectualismo-moral",
+        "sofistica"
+      ]
+    },
+    {
+      "id": "laques",
+      "titulo": "Laques",
+      "autor": "platon",
+      "periodo": "Temprano",
+      "orden": 9,
+      "fecha": null,
+      "estado": "Leído",
+      "pregunta": "¿Qué es la valentía (andreía)?",
+      "resumen": "Dos padres preguntan a dos generales si sus hijos deben aprender esgrima con armadura. Sócrates reconduce la cuestión hacia qué es la valentía. Laques la define como mantenerse en la fila y luego como firmeza del alma. Nicias, como el saber de lo temible y lo que inspira confianza. Esta última definición acaba abarcando toda la virtud, no solo una parte. Aporía.",
+      "conceptos": [
+        "andreia",
+        "cuidado-del-alma",
+        "elenchos",
+        "ignorancia-socratica",
+        "intelectualismo-moral",
+        "unidad-de-las-virtudes"
+      ]
+    },
+    {
+      "id": "protagoras",
+      "titulo": "Protágoras",
+      "autor": "platon",
+      "periodo": "Temprano",
+      "orden": 10,
+      "fecha": null,
+      "estado": "Leído",
+      "pregunta": "¿Se puede enseñar la virtud? ¿Es una sola o son varias?",
+      "resumen": "En casa de Calias, ante los sofistas más famosos, Sócrates discute con Protágoras si la virtud puede enseñarse. Protágoras dice que sí y lo defiende con el mito de Prometeo. Sócrates lleva la discusión a la unidad de las virtudes y, a través del placer y el «arte de medir», llega a que nadie obra mal a sabiendas: la virtud es saber. Al final las posiciones se han invertido y queda pendiente saber qué es la virtud.",
+      "conceptos": [
+        "andreia",
+        "calculo-hedonista",
+        "intelectualismo-moral",
+        "sofistica",
+        "unidad-de-las-virtudes"
+      ]
+    },
+    {
+      "id": "fedon",
+      "titulo": "Fedón",
+      "autor": "platon",
+      "periodo": "Medio",
+      "orden": 11,
+      "fecha": null,
+      "estado": "Leyendo",
+      "pregunta": "¿Es inmortal el alma? ¿Por qué el filósofo no teme morir?",
+      "resumen": null,
+      "conceptos": []
+    }
+  ],
+  "conceptos": [
+    {
+      "id": "andreia",
+      "nombre": "Andreia",
+      "aliases": [
+        "Valentía"
+      ],
+      "autor": "platon",
+      "obras": [
+        "laques",
+        "protagoras"
+      ],
+      "ramas": [
+        "etica"
+      ],
+      "idea": "La valentía no es una conducta (no huir) ni una mera firmeza, sino, según Sócrates, saber qué es temible y qué no."
+    },
+    {
+      "id": "calculo-hedonista",
+      "nombre": "Cálculo hedonista",
+      "aliases": [
+        "Arte de medir",
+        "Akrasía"
+      ],
+      "autor": "platon",
+      "obras": [
+        "protagoras"
+      ],
+      "ramas": [
+        "etica"
+      ],
+      "idea": "Si lo bueno es lo placentero, actuar bien es medir bien placeres y dolores, y la «debilidad de voluntad» es un error de medida."
+    },
+    {
+      "id": "cuidado-del-alma",
+      "nombre": "Cuidado del alma",
+      "aliases": [
+        "Epimeleia"
+      ],
+      "autor": "platon",
+      "obras": [
+        "apologia-de-socrates",
+        "laques"
+      ],
+      "ramas": [
+        "etica",
+        "antropologia-filosofica"
+      ],
+      "idea": "Lo más importante en la vida es que el alma sea lo mejor posible; el dinero, la fama e incluso la propia vida van después."
+    },
+    {
+      "id": "elenchos",
+      "nombre": "Elenchos",
+      "aliases": [
+        "Método socrático",
+        "Refutación socrática"
+      ],
+      "autor": "platon",
+      "obras": [
+        "apologia-de-socrates",
+        "laques"
+      ],
+      "ramas": [
+        "logica",
+        "epistemologia"
+      ],
+      "idea": "Examinar a alguien con preguntas breves hasta mostrarle que sus propias creencias se contradicen."
+    },
+    {
+      "id": "ignorancia-socratica",
+      "nombre": "Ignorancia socrática",
+      "aliases": [
+        "Sabiduría socrática"
+      ],
+      "autor": "platon",
+      "obras": [
+        "apologia-de-socrates",
+        "laques"
+      ],
+      "ramas": [
+        "epistemologia"
+      ],
+      "idea": "La única sabiduría humana es no creer saber lo que no se sabe."
+    },
+    {
+      "id": "intelectualismo-moral",
+      "nombre": "Intelectualismo moral",
+      "aliases": [
+        "Nadie obra mal voluntariamente",
+        "Paradojas socráticas"
+      ],
+      "autor": "platon",
+      "obras": [
+        "protagoras",
+        "apologia-de-socrates",
+        "laques"
+      ],
+      "ramas": [
+        "etica"
+      ],
+      "idea": "Nadie hace el mal sabiendo que es malo: quien obra mal se equivoca sobre lo que le conviene. La virtud es conocimiento."
+    },
+    {
+      "id": "sofistica",
+      "nombre": "Sofística",
+      "aliases": [
+        "Sofistas"
+      ],
+      "autor": "platon",
+      "obras": [
+        "apologia-de-socrates",
+        "protagoras"
+      ],
+      "ramas": [
+        "politica",
+        "epistemologia"
+      ],
+      "idea": "Los sofistas eran maestros itinerantes que cobraban por enseñar retórica y «virtud política». Platón los presenta como el gran contrapunto de Sócrates."
+    },
+    {
+      "id": "unidad-de-las-virtudes",
+      "nombre": "Unidad de las virtudes",
+      "aliases": [],
+      "autor": "platon",
+      "obras": [
+        "protagoras",
+        "laques"
+      ],
+      "ramas": [
+        "etica"
+      ],
+      "idea": "Justicia, piedad, sensatez, valentía y sabiduría no son virtudes separadas, sino distintos nombres de una misma cosa: el saber del bien y del mal."
+    }
+  ],
+  "ramas": [
+    {
+      "id": "antropologia-filosofica",
+      "nombre": "Antropología filosófica"
+    },
+    {
+      "id": "epistemologia",
+      "nombre": "Epistemología"
+    },
+    {
+      "id": "estetica",
+      "nombre": "Estética"
+    },
+    {
+      "id": "etica",
+      "nombre": "Ética"
+    },
+    {
+      "id": "filosofia-de-la-religion",
+      "nombre": "Filosofía de la religión"
+    },
+    {
+      "id": "logica",
+      "nombre": "Lógica"
+    },
+    {
+      "id": "metafisica",
+      "nombre": "Metafísica"
+    },
+    {
+      "id": "politica",
+      "nombre": "Política"
+    }
+  ]
+}
