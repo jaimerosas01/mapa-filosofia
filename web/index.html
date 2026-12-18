@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de la historia de la filosofía</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app">
+    <header class="cabecera">
+      <div class="cabecera-marca">
+        <h1 class="titulo">Mapa de la historia de la filosofía</h1>
+        <p class="subtitulo" id="resumen-datos">Cargando datos…</p>
+      </div>
+      <div class="cabecera-controles" id="cabecera-controles"></div>
+    </header>
+
+    <div class="barra-herramientas" id="barra-herramientas">
+      <div class="leyenda" aria-label="Leyenda">
+        <span class="leyenda-item">
+          <span class="muestra muestra-leido" aria-hidden="true"></span>
+          Autor leído
+        </span>
+        <span class="leyenda-item">
+          <span class="muestra muestra-canon" aria-hidden="true"></span>
+          En el canon
+        </span>
+        <span class="leyenda-item">
+          <span class="muestra muestra-obra-leida" aria-hidden="true"></span>
+          Obra leída
+        </span>
+        <span class="leyenda-item">
+          <span class="muestra muestra-obra-leyendo" aria-hidden="true"></span>
+          Leyendo
+        </span>
+      </div>
+
+      <div class="controles-zoom" id="controles-linea" role="group" aria-label="Zoom de la línea temporal">
+        <button type="button" class="boton-ctl" id="btn-zoom-menos" aria-label="Alejar línea temporal">−</button>
+        <span class="zoom-valor" id="zoom-valor" aria-live="polite">100 %</span>
+        <button type="button" class="boton-ctl" id="btn-zoom-mas" aria-label="Acercar línea temporal">+</button>
+        <button type="button" class="boton-ctl" id="btn-zoom-ajustar">Ajustar</button>
+      </div>
+    </div>
+
+    <main class="principal">
+      <div id="aviso-estado" class="aviso-estado" role="status">Cargando línea temporal…</div>
+      <section id="vista-linea" class="vista-panel" aria-label="Línea temporal" hidden></section>
+    </main>
+
+    <footer class="pie">
+      <span>Escala no lineal: los años antes de Cristo y la Edad Media están comprimidos para facilitar la lectura.</span>
+      <span id="pie-origen"></span>
+    </footer>
+  </div>
+
+  <script src="datos.js"></script>
+  <script src="linea.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const aviso = document.getElementById("aviso-estado");
+      const resumen = document.getElementById("resumen-datos");
+      const pieOrigen = document.getElementById("pie-origen");
+      const vistaLinea = document.getElementById("vista-linea");
+      const zoomValor = document.getElementById("zoom-valor");
+      const btnMenos = document.getElementById("btn-zoom-menos");
+      const btnMas = document.getElementById("btn-zoom-mas");
+      const btnAjustar = document.getElementById("btn-zoom-ajustar");
+
+      window.MapaDatos.cargarDatos()
+        .then((datos) => {
+          const leidos = datos.autores.filter((a) => Boolean(a.leido)).length;
+          const canon = datos.autores.length - leidos;
+          const numObras = datos.obras.length;
+          resumen.textContent =
+            leidos +
+            (leidos === 1 ? " leído" : " leídos") +
+            " · " +
+            canon +
+            " en el canon · " +
+            numObras +
+            (numObras === 1 ? " obra" : " obras");
+
+          pieOrigen.textContent =
+            "Fuente: " +
+            datos.origen +
+            (datos.generado ? " (generado: " + datos.generado + ")" : "");
+
+          aviso.hidden = true;
+          vistaLinea.hidden = false;
+
+          const linea = window.MapaLinea.crearLineaTemporal(vistaLinea, datos, {
+            onZoomChange(z) {
+              zoomValor.textContent = Math.round(z * 100) + " %";
+            },
+          });
+
+          btnMenos.addEventListener("click", () => linea.cambiarZoom(0.8));
+          btnMas.addEventListener("click", () => linea.cambiarZoom(1.25));
+          btnAjustar.addEventListener("click", () => linea.ajustarZoom());
+        })
+        .catch((err) => {
+          aviso.classList.add("es-error");
+          aviso.textContent =
+            "No se pudieron cargar los datos de la web. Asegúrate de servir la carpeta web/ con un servidor HTTP local.";
+          resumen.textContent = "Error al cargar";
+          console.error(err);
+        });
+    })();
+  </script>
+</body>
+</html>

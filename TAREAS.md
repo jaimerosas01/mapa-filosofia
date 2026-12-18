@@ -9,7 +9,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T02 | Borrador del canon | OpenCode | pendiente | — |
 | T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
 | T03 | Generador | Copilot | pendiente | — |
-| T04 | Línea temporal | Antigravity | pendiente | — |
+| T04 | Línea temporal | Antigravity | en revisión | — |
 | T05 | Grafo de influencias | Antigravity | pendiente | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
 | T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
@@ -76,6 +76,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Leídos en color y canon en gris. Los valores `null` no rompen nada.
 
 **Nota de entrega:**
+- Implementada la carga de `datos.json` con caída automática a `datos.ejemplo.json` (`web/datos.js`), la estructura base (`web/index.html`, `web/estilos.css`) y la línea temporal SVG (`web/linea.js`) con escala comprimida antes de Cristo y Edad Media, sin año 0, años negativos mostrados como «a.C.», una fila por escuela («Sin escuela» al final) y empaquetado de sub-carriles sin solapamientos.
+- Obras sin `fecha` repartidas a intervalos iguales por `orden` entre el 40 % de la vida del autor y su muerte, marcadas como «Fecha aproximada» en el tooltip; autores leídos en color y canon en gris; manejo defensivo de `null` (sin `muerte` ni `nacimiento`).
+- El clic (o Enter/Espacio) en autores y obras emite `CustomEvent("seleccion", { detail: { tipo, id } })` en `document`.
+- No se añadieron librerías ni build. Verificado en navegador contra `web/datos.ejemplo.json` (tooltip, zoom, «Ajustar», desplazamiento horizontal y clases de selección). Queda por comprobar el payload del evento en JS con un listener en la página (T07 lo consumirá directamente).
 
 ## T05 — Grafo de influencias
 
