@@ -6,14 +6,15 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 |---|---|---|---|---|
 | T00 | Cimientos | Claude Code | hecha | — |
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
-| T02 | Borrador del canon | OpenCode | en revisión | — |
-| T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
-| T03 | Generador | Copilot | en revisión | — |
-| T04 | Línea temporal | Antigravity | en revisión | — |
-| T05 | Grafo de influencias | Antigravity | en revisión | T04 |
+| T02 | Borrador del canon | OpenCode | hecha | — |
+| T02b | Verificar el canon | Opus + Gemini | en curso | T02 |
+| T03 | Generador | Copilot | hecha | — |
+| T04 | Línea temporal | Antigravity | hecha | — |
+| T05 | Grafo de influencias | Antigravity | hecha | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
-| T07 | Ficha lateral y búsqueda | Antigravity | en revisión | T04, T05 |
+| T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
+| T10 | Grafo legible con el canon completo | Antigravity | pendiente | T08 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -54,6 +55,12 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 - **Aceptación:** ninguna entrada sin revisar; la nota de entrega lista lo corregido. T02 no se fusiona sin esto.
 
 **Nota de entrega:**
+
+- Opus revisó las 88 entradas. Las fechas se contrastaron con Wikidata; las que difieren son antiguas o medievales y aproximadas, y se mantiene la cronología habitual.
+- Fechas corregidas: Leucipo queda sin años (no se conocen) y Boecio pasa a c. 480. Época de Epicteto, Marco Aurelio y Sexto Empírico: «Imperio romano».
+- Influencias quitadas por dudosas o indirectas: Anaxágoras→Demócrito, Heráclito→Protágoras, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Hobbes→Locke, Descartes→Kant, Popper→Kuhn. En Montaigne, Pirrón y Epicuro pasan a Sexto Empírico y Lucrecio, que es a quienes leyó.
+- Influencias añadidas: Leibniz→Kant, Peirce→James, Kant→Kuhn y Wittgenstein→Kuhn.
+- Las influencias se revisaron con criterio propio, sin fuente externa. Falta el contraste con el segundo modelo (Gemini).
 
 ## T03 — Generador
 
@@ -132,6 +139,17 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 
 - **Ficheros:** `web/*.html`, `web/*.css`, `web/*.js`.
 - **Aceptación:** todo se maneja con teclado, contraste AA, texto alternativo en los gráficos y uso correcto a 375 px de ancho.
+
+**Nota de entrega:**
+
+## T10 — Grafo legible con el canon completo
+
+- **Ficheros:** `web/grafo.js`, `web/estilos.css`.
+- **Qué:** con 88 autores, la vista inicial encoge tanto el grafo que no se lee ningún nombre.
+- **Aceptación:**
+  - Al abrir el grafo a 1280 px se leen los nombres a la vista (12 px o más en pantalla), centrado en los autores leídos.
+  - Al seleccionar un autor, la vista encuadra a ese autor y sus influencias directas.
+  - «Centrar» sigue mostrando el grafo entero.
 
 **Nota de entrega:**
 

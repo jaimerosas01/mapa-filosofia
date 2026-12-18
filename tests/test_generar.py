@@ -54,8 +54,8 @@ class PruebasGenerador(unittest.TestCase):
         if salida is None:
             salida = Path(self.directorio.name) / "temporal.json"
         comando = [sys.executable, str(GENERADOR), str(vault), "--salida", str(salida)]
-        if canon is not None:
-            comando.extend(["--canon", str(canon)])
+        # Sin canon indicado, uno inexistente: los tests no dependen de datos/canon.json.
+        comando.extend(["--canon", str(canon or Path(self.directorio.name) / "sin-canon.json")])
         return subprocess.run(comando, cwd=RAIZ, capture_output=True, text=True), salida
 
     def vault_minimo(self, nombre="Autor.md", propiedades="tipo: autor\n", cuerpo=""):
