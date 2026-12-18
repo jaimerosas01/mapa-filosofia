@@ -6,7 +6,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 |---|---|---|---|---|
 | T00 | Cimientos | Claude Code | hecha | — |
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
-| T02 | Borrador del canon | OpenCode | pendiente | — |
+| T02 | Borrador del canon | OpenCode | en revisión | — |
 | T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
 | T03 | Generador | Copilot | pendiente | — |
 | T04 | Línea temporal | Antigravity | pendiente | — |
@@ -41,7 +41,11 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Incluye a Sócrates, Platón, Aristóteles, San Agustín, Santo Tomás y Descartes.
   - La nota de entrega lista las fechas e influencias dudosas.
 
-**Nota de entrega:**
+**Nota de entrega:** Hecho: `datos/canon.json` con 88 autores (presocráticos → s. XX) y 151 influencias; ids únicos derivados del nombre, todas las influencias apuntan a ids del fichero y a autores anteriores o contemporáneos. Incluye Sócrates, Platón, Aristóteles, San Agustín, Santo Tomás y Descartes.  
+No hecho: falta la verificación con fuentes y segundo modelo (T02b); no hay entradas con fechas `null` (Leucipo va con c. 460–370, muy incierto).  
+Fechas dudosas: Leucipo (c. 460–370; fuentes oscilan hasta c. 450–370), Sexto Empírico (c. 160–210), Jenófanes (c. 570–475) y la mayoría de fechas de presocráticos son aproximadas.  
+Influencias dudosas: Jenófanes→Parménides, Anaxímenes→Anaxágoras, Heráclito→Protágoras, Demócrito→Pirrón, Aristóteles→Plotino, Plotino→San Agustín, Plotino→Al-Farabi, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Bacon/Hobbes→Locke, Maimónides→Spinoza y Popper→Kuhn.  
+Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Brentano (Psicología descriptiva), Humanismo para Maquiavelo, Moro y Montaigne, y Hermenéutica para Schleiermacher y Gadamer.
 
 ## T02b — Verificar el canon
 
