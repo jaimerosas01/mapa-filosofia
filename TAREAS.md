@@ -12,7 +12,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T04 | Línea temporal | Antigravity | en revisión | — |
 | T05 | Grafo de influencias | Antigravity | en revisión | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
-| T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
+| T07 | Ficha lateral y búsqueda | Antigravity | en revisión | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
@@ -114,6 +114,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Un autor del canon sin leer muestra fechas e influencias, sin huecos vacíos.
 
 **Nota de entrega:**
+- Implementada la ficha lateral (`web/ficha.js`) con enlaces cruzados autor → obras → conceptos, relaciones inversas (`Influyó en`), historial (`← Volver` que se limpia al cerrar con `×` o `Escape`) y sin huecos vacíos para autores del canon sin leer (solo se muestran las secciones con datos).
+- Implementada la búsqueda (`web/busqueda.js`) insensible a tildes y mayúsculas sobre autores, obras y conceptos (incluidos `aliases`, con etiqueta `Alias: …`), navegación con teclado (`↑`/`↓`/`Enter`/`Escape`), atajo `/` y mensaje de vacío.
+- Todos los textos se insertan con `textContent`/`createElement` (0 usos de `innerHTML` en `web/`). Integrado en `web/index.html` y `web/estilos.css`; en escritorio (`>= 960 px`) la ficha desplaza el contenido principal (`margin-right: 390px`) para no tapar cabecera, búsqueda ni controles.
+- Verificado en navegador contra `web/datos.ejemplo.json` (Platón, Laques, Andreia, Santo Tomás de Aquino, alias `valentia`/`akrasia`, grafo + ficha lado a lado, sin errores de consola).
 
 ## T08 — Accesibilidad y móvil
 
