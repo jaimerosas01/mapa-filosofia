@@ -67,7 +67,7 @@ La skill `lectura` debe rellenar estas propiedades al crear un autor nuevo, y la
 | **Copilot Student** | El generador (`generar.py`) y sus tests; GitHub Actions y Pages. Tareas como issues para el agente en la nube | Código bien acotado y con tests: lo que mejor hace |
 | **Antigravity (Gemini)** | La web: línea temporal, grafo, ficha lateral, búsqueda, diseño | Trabajo visual y mediano, contra el JSON de ejemplo |
 | **OpenCode (modelos gratis)** | `canon.json` (borrador), mini-vault de tests, accesibilidad, limpieza | Mecánico y sin datos privados; **todo lo factual lo verifica Opus** |
-| **Gemini Plus (chat)** | Segunda fuente para comprobar fechas e influencias del canon | Contrastar con otro modelo reduce errores de datos |
+| **Antigravity** | Segunda fuente para comprobar fechas e influencias del canon | Contrastar con otro modelo reduce errores de datos |
 
 Nada de esto es privado: son notas de lectura que vas a publicar. Aun así, las citas largas de la traducción de Gredos no deben llegar a la web (ver §3).
 
@@ -91,7 +91,7 @@ Nada de esto es privado: son notas de lectura que vas a publicar. Aun así, las 
 
 ### Fase 1 — En paralelo (una semana)
 - **T01 Claude (chat):** añadir `nacimiento`, `muerte` e `influencias` a la plantilla, a `Platón.md` y `Sócrates.md`, y a la skill `lectura`.
-- **T02 OpenCode:** borrador de `datos/canon.json` con ~80 autores (presocráticos → s. XX): nombre, fechas, escuela, influencias. **T02b Opus + Gemini:** verificarlo.
+- **T02 OpenCode:** borrador de `datos/canon.json` con ~80 autores (presocráticos → s. XX): nombre, fechas, escuela, influencias. **T02b Opus + Antigravity:** verificarlo.
 - **T03 Copilot:** `generar.py` según `contratos/vault.md` y `contratos/datos.md`, con tests contra `tests/vault_ejemplo/`.
 - **T04 Antigravity:** línea temporal (eje de −650 a 2000, escala comprimida antes de Cristo, una fila por escuela, obras como marcas dentro de la vida del autor).
 - **T05 Antigravity:** grafo de influencias (autores leídos en color, canon en gris; clic → ficha).

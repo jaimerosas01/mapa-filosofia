@@ -6,14 +6,15 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 |---|---|---|---|---|
 | T00 | Cimientos | Claude Code | hecha | — |
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
-| T02 | Borrador del canon | OpenCode | pendiente | — |
-| T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
-| T03 | Generador | Copilot | pendiente | — |
-| T04 | Línea temporal | Antigravity | pendiente | — |
-| T05 | Grafo de influencias | Antigravity | pendiente | T04 |
+| T02 | Borrador del canon | OpenCode | hecha | — |
+| T02b | Verificar el canon | Opus + Antigravity | en curso | T02 |
+| T03 | Generador | Copilot | hecha | — |
+| T04 | Línea temporal | Antigravity | hecha | — |
+| T05 | Grafo de influencias | Antigravity | hecha | T04 |
 | T06 | Actions y Pages | Copilot | en revisión | T03 |
-| T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
-| T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
+| T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
+| T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
+| T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -41,7 +42,11 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Incluye a Sócrates, Platón, Aristóteles, San Agustín, Santo Tomás y Descartes.
   - La nota de entrega lista las fechas e influencias dudosas.
 
-**Nota de entrega:**
+**Nota de entrega:** Hecho: `datos/canon.json` con 88 autores (presocráticos → s. XX) y 151 influencias; ids únicos derivados del nombre, todas las influencias apuntan a ids del fichero y a autores anteriores o contemporáneos. Incluye Sócrates, Platón, Aristóteles, San Agustín, Santo Tomás y Descartes.  
+No hecho: falta la verificación con fuentes y segundo modelo (T02b); no hay entradas con fechas `null` (Leucipo va con c. 460–370, muy incierto).  
+Fechas dudosas: Leucipo (c. 460–370; fuentes oscilan hasta c. 450–370), Sexto Empírico (c. 160–210), Jenófanes (c. 570–475) y la mayoría de fechas de presocráticos son aproximadas.  
+Influencias dudosas: Jenófanes→Parménides, Anaxímenes→Anaxágoras, Heráclito→Protágoras, Demócrito→Pirrón, Aristóteles→Plotino, Plotino→San Agustín, Plotino→Al-Farabi, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Bacon/Hobbes→Locke, Maimónides→Spinoza y Popper→Kuhn.  
+Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Brentano (Psicología descriptiva), Humanismo para Maquiavelo, Moro y Montaigne, y Hermenéutica para Schleiermacher y Gadamer.
 
 ## T02b — Verificar el canon
 
@@ -50,6 +55,12 @@ T05 va después de T04 porque comparten `web/index.html`.
 - **Aceptación:** ninguna entrada sin revisar; la nota de entrega lista lo corregido. T02 no se fusiona sin esto.
 
 **Nota de entrega:**
+
+- Opus revisó las 88 entradas. Las fechas se contrastaron con Wikidata; las que difieren son antiguas o medievales y aproximadas, y se mantiene la cronología habitual.
+- Fechas corregidas: Leucipo queda sin años (no se conocen) y Boecio pasa a c. 480. Época de Epicteto, Marco Aurelio y Sexto Empírico: «Imperio romano».
+- Influencias quitadas por dudosas o indirectas: Anaxágoras→Demócrito, Heráclito→Protágoras, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Hobbes→Locke, Descartes→Kant, Popper→Kuhn. En Montaigne, Pirrón y Epicuro pasan a Sexto Empírico y Lucrecio, que es a quienes leyó.
+- Influencias añadidas: Leibniz→Kant, Peirce→James, Kant→Kuhn y Wittgenstein→Kuhn.
+- Las influencias se revisaron con criterio propio, sin fuente externa. Falta el contraste con el segundo modelo (Antigravity).
 
 ## T03 — Generador
 
@@ -64,6 +75,11 @@ T05 va después de T04 porque comparten `web/index.html`.
 
 **Nota de entrega:**
 
+- Implementado `generar.py` con fusión de canon/notas, extracción de textos permitidos y avisos para enlaces rotos.
+- Añadidos 34 tests: los 27 casos de `tests/CASOS.md` y cobertura adicional de errores, referencias y determinismo.
+- Tests ejecutados con el vault de ejemplo en un entorno temporal con PyYAML; no se usó el vault real.
+- No se modificaron el vault ni los contratos; `web/datos.json` no se generó en esta tarea.
+
 ## T04 — Línea temporal
 
 - **Ficheros:** `web/index.html`, `web/estilos.css`, `web/datos.js` (carga del JSON), `web/linea.js`.
@@ -76,6 +92,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Leídos en color y canon en gris. Los valores `null` no rompen nada.
 
 **Nota de entrega:**
+- Implementada la carga de `datos.json` con caída automática a `datos.ejemplo.json` (`web/datos.js`), la estructura base (`web/index.html`, `web/estilos.css`) y la línea temporal SVG (`web/linea.js`) con escala comprimida antes de Cristo y Edad Media, sin año 0, años negativos mostrados como «a.C.», una fila por escuela («Sin escuela» al final) y empaquetado de sub-carriles sin solapamientos.
+- Obras sin `fecha` repartidas a intervalos iguales por `orden` entre el 40 % de la vida del autor y su muerte, marcadas como «Fecha aproximada» en el tooltip; autores leídos en color y canon en gris; manejo defensivo de `null` (sin `muerte` ni `nacimiento`).
+- El clic (o Enter/Espacio) en autores y obras emite `CustomEvent("seleccion", { detail: { tipo, id } })` en `document`.
+- No se añadieron librerías ni build. Verificado en navegador contra `web/datos.ejemplo.json` (tooltip, zoom, «Ajustar», desplazamiento horizontal y clases de selección). Queda por comprobar el payload del evento en JS con un listener en la página (T07 lo consumirá directamente).
 
 ## T05 — Grafo de influencias
 
@@ -87,6 +107,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - El clic en un autor emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`. La línea temporal emite el mismo evento; la ficha (T07) lo escucha.
 
 **Nota de entrega:**
+- Implementado el grafo de influencias con Cytoscape.js 3.30.4 desde `cdn.jsdelivr.net` (`web/grafo.js`), integrado con selector de vista `Línea temporal` / `Grafo de influencias` y controles propios en `web/index.html` y `web/estilos.css` (sin tocar `web/linea.js` ni `web/datos.js`).
+- Las flechas van del autor que influye al influido (`source -> target`), los autores leídos aparecen en color y los del canon en gris, y se incluyen también los autores sin fecha de nacimiento.
+- Al pulsar un nodo se emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`; ambas vistas escuchan el evento para sincronizar el resaltado (entrantes en terracota, salientes en azul petróleo). Incluye disposición jerárquica izquierda→derecha, alternativa por fuerzas (`cose`) y aviso si falla el CDN.
+- Verificado en navegador contra `web/datos.ejemplo.json` sin errores de consola. Queda pendiente la ficha lateral y búsqueda (T07) para consumir el evento `seleccion`.
 
 ## T06 — Actions y Pages
 
@@ -98,7 +122,7 @@ T05 va después de T04 porque comparten `web/index.html`.
 - Workflow `.github/workflows/pages.yml`: ejecuta los tests en cada push y publica `web/` solo en `main`, tras pasar los tests.
 - Instala únicamente las dependencias de `requirements.txt`; CI no ejecuta `generar.py` ni accede al vault.
 - La publicación usa `GITHUB_TOKEN` con permisos declarados, sin secretos nuevos; la configuración YAML se valida localmente.
-- No se ha ejecutado CI remoto; la cobertura de tests en `main` depende de integrar T03.
+- La base actual ya integra T03 y su suite de tests; queda comprobar el resultado del CI tras el push.
 
 ## T07 — Ficha lateral y búsqueda
 
@@ -110,6 +134,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Un autor del canon sin leer muestra fechas e influencias, sin huecos vacíos.
 
 **Nota de entrega:**
+- Implementada la ficha lateral (`web/ficha.js`) con enlaces cruzados autor → obras → conceptos, relaciones inversas (`Influyó en`), historial (`← Volver` que se limpia al cerrar con `×` o `Escape`) y sin huecos vacíos para autores del canon sin leer (solo se muestran las secciones con datos).
+- Implementada la búsqueda (`web/busqueda.js`) insensible a tildes y mayúsculas sobre autores, obras y conceptos (incluidos `aliases`, con etiqueta `Alias: …`), navegación con teclado (`↑`/`↓`/`Enter`/`Escape`), atajo `/` y mensaje de vacío.
+- Todos los textos se insertan con `textContent`/`createElement` (0 usos de `innerHTML` en `web/`). Integrado en `web/index.html` y `web/estilos.css`; en escritorio (`>= 960 px`) la ficha desplaza el contenido principal (`margin-right: 390px`) para no tapar cabecera, búsqueda ni controles.
+- Verificado en navegador contra `web/datos.ejemplo.json` (Platón, Laques, Andreia, Santo Tomás de Aquino, alias `valentia`/`akrasia`, grafo + ficha lado a lado, sin errores de consola).
 
 ## T08 — Accesibilidad y móvil
 
@@ -117,6 +145,26 @@ T05 va después de T04 porque comparten `web/index.html`.
 - **Aceptación:** todo se maneja con teclado, contraste AA, texto alternativo en los gráficos y uso correcto a 375 px de ancho.
 
 **Nota de entrega:**
+- Teclado completo: pestañas con flechas/Home/End, línea temporal (autores y obras) y grafo (flechas para recorrer autores, Intro/Espacio para abrir ficha, Escape); la ficha es un diálogo modal con foco atrapado, foco inicial en el título y retorno al cerrar; búsqueda con región viva y cierre al salir.
+- Texto alternativo y ARIA en línea temporal y grafo (incluida alternativa textual de autores y relaciones), enlace «Saltar al contenido» y estados de foco visibles.
+- Contraste AA revisado en textos, botones, bordes de control y aristas del grafo; adaptación a 375 px con controles táctiles de 44 px, columna de escuelas de 104 px, ficha a pantalla completa y sin scroll horizontal.
+- Verificado en navegador contra `web/datos.ejemplo.json` (Lighthouse de accesibilidad 100, navegación por teclado y 375 px sin desbordamiento). No se añadieron tests automatizados de web ni se tocó el generador; duda: el diálogo modal de la ficha en escritorio impide seguir explorando el grafo con teclado mientras está abierto (se cierra con Escape).
+
+## T10 — Grafo legible con el canon completo
+
+- **Ficheros:** `web/grafo.js`, `web/estilos.css`.
+- **Qué:** con 88 autores, la vista inicial encoge tanto el grafo que no se lee ningún nombre.
+- **Aceptación:**
+  - Al abrir el grafo a 1280 px se leen los nombres a la vista (12 px o más en pantalla), centrado en los autores leídos.
+  - Al seleccionar un autor, la vista encuadra a ese autor y sus influencias directas.
+  - «Centrar» sigue mostrando el grafo entero.
+
+**Nota de entrega:**
+
+- Antigravity hizo la vista inicial legible, centrada en los autores leídos; Claude Code terminó la tarea.
+- Al elegir un autor se muestran solo él y sus influencias directas, colocados a ambos lados. Encuadrarlos en su sitio original dejaba los nombres ilegibles.
+- «Centrar» quita la selección y muestra el grafo entero, donde los nombres no se leen por falta de espacio. En móvil, los autores con muchas influencias también quedan pequeños.
+- De T08 se ajustó que la ficha solo retenga el foco en pantallas estrechas y que las zonas de clic de obras cercanas no se pisen.
 
 ## T09 — Revisión completa y primera publicación
 

@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "tales-de-mileto",
+    "nombre": "Tales de Mileto",
+    "nacimiento": -624,
+    "muerte": -546,
+    "vida": "c. 624 - c. 546 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela de Mileto",
+    "influencias": []
+  },
+  {
+    "id": "anaximandro",
+    "nombre": "Anaximandro",
+    "nacimiento": -610,
+    "muerte": -546,
+    "vida": "c. 610 - c. 546 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela de Mileto",
+    "influencias": [
+      "tales-de-mileto"
+    ]
+  },
+  {
+    "id": "anaximenes",
+    "nombre": "Anaxímenes",
+    "nacimiento": -586,
+    "muerte": -526,
+    "vida": "c. 586 - c. 526 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela de Mileto",
+    "influencias": [
+      "anaximandro"
+    ]
+  },
+  {
+    "id": "pitagoras",
+    "nombre": "Pitágoras",
+    "nacimiento": -570,
+    "muerte": -495,
+    "vida": "c. 570 - c. 495 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Pitagorismo",
+    "influencias": []
+  },
+  {
+    "id": "heraclito",
+    "nombre": "Heráclito",
+    "nacimiento": -540,
+    "muerte": -480,
+    "vida": "c. 540 - c. 480 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela de Éfeso",
+    "influencias": []
+  },
+  {
+    "id": "jenofanes",
+    "nombre": "Jenófanes",
+    "nacimiento": -570,
+    "muerte": -475,
+    "vida": "c. 570 - c. 475 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela eleática",
+    "influencias": []
+  },
+  {
+    "id": "parmenides",
+    "nombre": "Parménides",
+    "nacimiento": -515,
+    "muerte": -450,
+    "vida": "c. 515 - c. 450 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela eleática",
+    "influencias": [
+      "jenofanes"
+    ]
+  },
+  {
+    "id": "zenon-de-elea",
+    "nombre": "Zenón de Elea",
+    "nacimiento": -490,
+    "muerte": -430,
+    "vida": "c. 490 - c. 430 a.C.",
+    "epoca": "Grecia arcaica",
+    "escuela": "Escuela eleática",
+    "influencias": [
+      "parmenides"
+    ]
+  },
+  {
+    "id": "empedocles",
+    "nombre": "Empédocles",
+    "nacimiento": -494,
+    "muerte": -434,
+    "vida": "c. 494 - c. 434 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Pluralistas",
+    "influencias": [
+      "parmenides",
+      "pitagoras"
+    ]
+  },
+  {
+    "id": "anaxagoras",
+    "nombre": "Anaxágoras",
+    "nacimiento": -500,
+    "muerte": -428,
+    "vida": "c. 500 - c. 428 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Pluralistas",
+    "influencias": [
+      "anaximenes"
+    ]
+  },
+  {
+    "id": "leucipo",
+    "nombre": "Leucipo",
+    "nacimiento": null,
+    "muerte": null,
+    "vida": "siglo V a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Atomismo",
+    "influencias": []
+  },
+  {
+    "id": "democrito",
+    "nombre": "Demócrito",
+    "nacimiento": -460,
+    "muerte": -370,
+    "vida": "c. 460 - c. 370 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Atomismo",
+    "influencias": [
+      "leucipo"
+    ]
+  },
+  {
+    "id": "protagoras",
+    "nombre": "Protágoras",
+    "nacimiento": -490,
+    "muerte": -420,
+    "vida": "c. 490 - c. 420 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Sofística",
+    "influencias": []
+  },
+  {
+    "id": "gorgias",
+    "nombre": "Gorgias",
+    "nacimiento": -487,
+    "muerte": -376,
+    "vida": "c. 487 - c. 376 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Sofística",
+    "influencias": [
+      "empedocles"
+    ]
+  },
+  {
+    "id": "socrates",
+    "nombre": "Sócrates",
+    "nacimiento": -470,
+    "muerte": -399,
+    "vida": "470/469 - 399 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": null,
+    "influencias": []
+  },
+  {
+    "id": "antistenes",
+    "nombre": "Antístenes",
+    "nacimiento": -445,
+    "muerte": -365,
+    "vida": "c. 445 - c. 365 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Cinismo",
+    "influencias": [
+      "socrates"
+    ]
+  },
+  {
+    "id": "aristipo-de-cirene",
+    "nombre": "Aristipo de Cirene",
+    "nacimiento": -435,
+    "muerte": -356,
+    "vida": "c. 435 - c. 356 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Cirenaicos",
+    "influencias": [
+      "socrates"
+    ]
+  },
+  {
+    "id": "platon",
+    "nombre": "Platón",
+    "nacimiento": -428,
+    "muerte": -348,
+    "vida": "c. 428/427 - 348/347 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Academia",
+    "influencias": [
+      "socrates",
+      "heraclito",
+      "parmenides"
+    ]
+  },
+  {
+    "id": "diogenes-de-sinope",
+    "nombre": "Diógenes de Sinope",
+    "nacimiento": -412,
+    "muerte": -323,
+    "vida": "c. 412 - 323 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Cinismo",
+    "influencias": [
+      "antistenes"
+    ]
+  },
+  {
+    "id": "aristoteles",
+    "nombre": "Aristóteles",
+    "nacimiento": -384,
+    "muerte": -322,
+    "vida": "384 - 322 a.C.",
+    "epoca": "Grecia clásica",
+    "escuela": "Liceo",
+    "influencias": [
+      "platon"
+    ]
+  },
+  {
+    "id": "epicuro",
+    "nombre": "Epicuro",
+    "nacimiento": -341,
+    "muerte": -270,
+    "vida": "341 - 270 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Epicureísmo",
+    "influencias": [
+      "democrito",
+      "aristipo-de-cirene"
+    ]
+  },
+  {
+    "id": "zenon-de-citio",
+    "nombre": "Zenón de Citio",
+    "nacimiento": -334,
+    "muerte": -262,
+    "vida": "c. 334 - c. 262 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Estoicismo",
+    "influencias": [
+      "socrates",
+      "heraclito"
+    ]
+  },
+  {
+    "id": "cleantes",
+    "nombre": "Cleantes",
+    "aliases": [
+      "Cleantes de Aso"
+    ],
+    "nacimiento": -331,
+    "muerte": -232,
+    "vida": "331 - 232 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Estoicismo",
+    "influencias": [
+      "zenon-de-citio"
+    ]
+  },
+  {
+    "id": "crisipo",
+    "nombre": "Crisipo",
+    "aliases": [
+      "Crisipo de Solos"
+    ],
+    "nacimiento": -279,
+    "muerte": -206,
+    "vida": "c. 279 - c. 206 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Estoicismo",
+    "influencias": [
+      "zenon-de-citio",
+      "cleantes"
+    ]
+  },
+  {
+    "id": "pirron",
+    "nombre": "Pirrón",
+    "aliases": [
+      "Pirrón de Elis"
+    ],
+    "nacimiento": -360,
+    "muerte": -270,
+    "vida": "c. 360 - c. 270 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Escepticismo",
+    "influencias": [
+      "democrito"
+    ]
+  },
+  {
+    "id": "lucrecio",
+    "nombre": "Lucrecio",
+    "aliases": [
+      "Lucrecio Caro",
+      "Tito Lucrecio Caro"
+    ],
+    "nacimiento": -99,
+    "muerte": -55,
+    "vida": "c. 99 - c. 55 a.C.",
+    "epoca": "Helenismo",
+    "escuela": "Epicureísmo",
+    "influencias": [
+      "epicuro"
+    ]
+  },
+  {
+    "id": "epicteto",
+    "nombre": "Epicteto",
+    "nacimiento": 50,
+    "muerte": 135,
+    "vida": "c. 50 - c. 135 d.C.",
+    "epoca": "Imperio romano",
+    "escuela": "Estoicismo",
+    "influencias": [
+      "crisipo"
+    ]
+  },
+  {
+    "id": "marco-aurelio",
+    "nombre": "Marco Aurelio",
+    "nacimiento": 121,
+    "muerte": 180,
+    "vida": "121 - 180 d.C.",
+    "epoca": "Imperio romano",
+    "escuela": "Estoicismo",
+    "influencias": [
+      "epicteto"
+    ]
+  },
+  {
+    "id": "sexto-empirico",
+    "nombre": "Sexto Empírico",
+    "nacimiento": 160,
+    "muerte": 210,
+    "vida": "c. 160 - c. 210 d.C.",
+    "epoca": "Imperio romano",
+    "escuela": "Escepticismo",
+    "influencias": [
+      "pirron"
+    ]
+  },
+  {
+    "id": "plotino",
+    "nombre": "Plotino",
+    "nacimiento": 205,
+    "muerte": 270,
+    "vida": "c. 205 - 270 d.C.",
+    "epoca": "Antigüedad tardía",
+    "escuela": "Neoplatonismo",
+    "influencias": [
+      "platon",
+      "aristoteles"
+    ]
+  },
+  {
+    "id": "porfirio",
+    "nombre": "Porfirio",
+    "nacimiento": 234,
+    "muerte": 305,
+    "vida": "c. 234 - c. 305 d.C.",
+    "epoca": "Antigüedad tardía",
+    "escuela": "Neoplatonismo",
+    "influencias": [
+      "plotino"
+    ]
+  },
+  {
+    "id": "san-agustin",
+    "nombre": "San Agustín",
+    "aliases": [
+      "Agustín de Hipona",
+      "San Agustín de Hipona"
+    ],
+    "nacimiento": 354,
+    "muerte": 430,
+    "vida": "354 - 430 d.C.",
+    "epoca": "Antigüedad tardía",
+    "escuela": "Patrística",
+    "influencias": [
+      "platon",
+      "plotino"
+    ]
+  },
+  {
+    "id": "boecio",
+    "nombre": "Boecio",
+    "aliases": [
+      "Anicio Boecio",
+      "Severino Boecio"
+    ],
+    "nacimiento": 480,
+    "muerte": 524,
+    "vida": "c. 480 - 524 d.C.",
+    "epoca": "Antigüedad tardía",
+    "escuela": "Filosofía cristiana",
+    "influencias": [
+      "platon",
+      "aristoteles"
+    ]
+  },
+  {
+    "id": "juan-escoto-erigena",
+    "nombre": "Juan Escoto Erígena",
+    "aliases": [
+      "Escoto Erígena"
+    ],
+    "nacimiento": 810,
+    "muerte": 877,
+    "vida": "c. 810 - c. 877",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "plotino",
+      "san-agustin"
+    ]
+  },
+  {
+    "id": "al-farabi",
+    "nombre": "Al-Farabi",
+    "aliases": [
+      "Alfarabi",
+      "Abu Nasr al-Farabi"
+    ],
+    "nacimiento": 872,
+    "muerte": 950,
+    "vida": "c. 872 - 950",
+    "epoca": "Edad Media",
+    "escuela": "Filosofía islámica",
+    "influencias": [
+      "aristoteles",
+      "plotino"
+    ]
+  },
+  {
+    "id": "avicena",
+    "nombre": "Avicena",
+    "aliases": [
+      "Ibn Sina",
+      "Ibn Sīnā"
+    ],
+    "nacimiento": 980,
+    "muerte": 1037,
+    "vida": "980 - 1037",
+    "epoca": "Edad Media",
+    "escuela": "Filosofía islámica",
+    "influencias": [
+      "aristoteles",
+      "al-farabi"
+    ]
+  },
+  {
+    "id": "averroes",
+    "nombre": "Averroes",
+    "aliases": [
+      "Ibn Rushd"
+    ],
+    "nacimiento": 1126,
+    "muerte": 1198,
+    "vida": "1126 - 1198",
+    "epoca": "Edad Media",
+    "escuela": "Filosofía islámica",
+    "influencias": [
+      "aristoteles"
+    ]
+  },
+  {
+    "id": "maimonides",
+    "nombre": "Maimónides",
+    "aliases": [
+      "Moisés Maimónides"
+    ],
+    "nacimiento": 1138,
+    "muerte": 1204,
+    "vida": "1138 - 1204",
+    "epoca": "Edad Media",
+    "escuela": "Filosofía judía",
+    "influencias": [
+      "aristoteles",
+      "avicena"
+    ]
+  },
+  {
+    "id": "anselmo-de-canterbury",
+    "nombre": "Anselmo de Canterbury",
+    "aliases": [
+      "San Anselmo"
+    ],
+    "nacimiento": 1033,
+    "muerte": 1109,
+    "vida": "1033 - 1109",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "san-agustin",
+      "boecio"
+    ]
+  },
+  {
+    "id": "pedro-abelardo",
+    "nombre": "Pedro Abelardo",
+    "aliases": [
+      "Abelardo"
+    ],
+    "nacimiento": 1079,
+    "muerte": 1142,
+    "vida": "1079 - 1142",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "boecio"
+    ]
+  },
+  {
+    "id": "santo-tomas-de-aquino",
+    "nombre": "Santo Tomás de Aquino",
+    "aliases": [
+      "Tomás de Aquino",
+      "Santo Tomás"
+    ],
+    "nacimiento": 1225,
+    "muerte": 1274,
+    "vida": "c. 1225 - 1274",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "aristoteles",
+      "san-agustin",
+      "averroes"
+    ]
+  },
+  {
+    "id": "juan-duns-escoto",
+    "nombre": "Juan Duns Escoto",
+    "aliases": [
+      "Duns Escoto"
+    ],
+    "nacimiento": 1266,
+    "muerte": 1308,
+    "vida": "c. 1266 - 1308",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "aristoteles",
+      "san-agustin"
+    ]
+  },
+  {
+    "id": "guillermo-de-ockham",
+    "nombre": "Guillermo de Ockham",
+    "aliases": [
+      "Ockham"
+    ],
+    "nacimiento": 1287,
+    "muerte": 1347,
+    "vida": "c. 1287 - 1347",
+    "epoca": "Edad Media",
+    "escuela": "Escolástica",
+    "influencias": [
+      "aristoteles",
+      "juan-duns-escoto"
+    ]
+  },
+  {
+    "id": "nicolas-de-cusa",
+    "nombre": "Nicolás de Cusa",
+    "nacimiento": 1401,
+    "muerte": 1464,
+    "vida": "1401 - 1464",
+    "epoca": "Renacimiento",
+    "escuela": "Platonismo renacentista",
+    "influencias": []
+  },
+  {
+    "id": "maquiavelo",
+    "nombre": "Maquiavelo",
+    "aliases": [
+      "Nicolás Maquiavelo"
+    ],
+    "nacimiento": 1469,
+    "muerte": 1527,
+    "vida": "1469 - 1527",
+    "epoca": "Renacimiento",
+    "escuela": "Humanismo",
+    "influencias": []
+  },
+  {
+    "id": "tomas-moro",
+    "nombre": "Tomás Moro",
+    "aliases": [
+      "Santo Tomás Moro"
+    ],
+    "nacimiento": 1478,
+    "muerte": 1535,
+    "vida": "1478 - 1535",
+    "epoca": "Renacimiento",
+    "escuela": "Humanismo",
+    "influencias": [
+      "platon"
+    ]
+  },
+  {
+    "id": "montaigne",
+    "nombre": "Montaigne",
+    "aliases": [
+      "Michel de Montaigne"
+    ],
+    "nacimiento": 1533,
+    "muerte": 1592,
+    "vida": "1533 - 1592",
+    "epoca": "Renacimiento",
+    "escuela": "Humanismo",
+    "influencias": [
+      "sexto-empirico",
+      "lucrecio"
+    ]
+  },
+  {
+    "id": "giordano-bruno",
+    "nombre": "Giordano Bruno",
+    "nacimiento": 1548,
+    "muerte": 1600,
+    "vida": "1548 - 1600",
+    "epoca": "Renacimiento",
+    "escuela": "Platonismo renacentista",
+    "influencias": [
+      "nicolas-de-cusa",
+      "plotino"
+    ]
+  },
+  {
+    "id": "francis-bacon",
+    "nombre": "Francis Bacon",
+    "nacimiento": 1561,
+    "muerte": 1626,
+    "vida": "1561 - 1626",
+    "epoca": "Edad Moderna",
+    "escuela": "Empirismo",
+    "influencias": []
+  },
+  {
+    "id": "hobbes",
+    "nombre": "Hobbes",
+    "aliases": [
+      "Thomas Hobbes"
+    ],
+    "nacimiento": 1588,
+    "muerte": 1679,
+    "vida": "1588 - 1679",
+    "epoca": "Edad Moderna",
+    "escuela": "Empirismo",
+    "influencias": [
+      "francis-bacon"
+    ]
+  },
+  {
+    "id": "descartes",
+    "nombre": "Descartes",
+    "aliases": [
+      "René Descartes"
+    ],
+    "nacimiento": 1596,
+    "muerte": 1650,
+    "vida": "1596 - 1650",
+    "epoca": "Edad Moderna",
+    "escuela": "Racionalismo",
+    "influencias": [
+      "san-agustin"
+    ]
+  },
+  {
+    "id": "spinoza",
+    "nombre": "Spinoza",
+    "aliases": [
+      "Baruch Spinoza",
+      "Benedictus de Spinoza"
+    ],
+    "nacimiento": 1632,
+    "muerte": 1677,
+    "vida": "1632 - 1677",
+    "epoca": "Edad Moderna",
+    "escuela": "Racionalismo",
+    "influencias": [
+      "descartes",
+      "hobbes",
+      "maimonides"
+    ]
+  },
+  {
+    "id": "locke",
+    "nombre": "Locke",
+    "aliases": [
+      "John Locke"
+    ],
+    "nacimiento": 1632,
+    "muerte": 1704,
+    "vida": "1632 - 1704",
+    "epoca": "Edad Moderna",
+    "escuela": "Empirismo",
+    "influencias": [
+      "francis-bacon",
+      "descartes"
+    ]
+  },
+  {
+    "id": "leibniz",
+    "nombre": "Leibniz",
+    "aliases": [
+      "Gottfried Wilhelm Leibniz"
+    ],
+    "nacimiento": 1646,
+    "muerte": 1716,
+    "vida": "1646 - 1716",
+    "epoca": "Edad Moderna",
+    "escuela": "Racionalismo",
+    "influencias": [
+      "descartes",
+      "spinoza"
+    ]
+  },
+  {
+    "id": "berkeley",
+    "nombre": "Berkeley",
+    "aliases": [
+      "George Berkeley"
+    ],
+    "nacimiento": 1685,
+    "muerte": 1753,
+    "vida": "1685 - 1753",
+    "epoca": "Edad Moderna",
+    "escuela": "Empirismo",
+    "influencias": [
+      "locke"
+    ]
+  },
+  {
+    "id": "hume",
+    "nombre": "Hume",
+    "aliases": [
+      "David Hume"
+    ],
+    "nacimiento": 1711,
+    "muerte": 1776,
+    "vida": "1711 - 1776",
+    "epoca": "Edad Moderna",
+    "escuela": "Empirismo",
+    "influencias": [
+      "locke",
+      "berkeley"
+    ]
+  },
+  {
+    "id": "rousseau",
+    "nombre": "Rousseau",
+    "aliases": [
+      "Jean-Jacques Rousseau"
+    ],
+    "nacimiento": 1712,
+    "muerte": 1778,
+    "vida": "1712 - 1778",
+    "epoca": "Edad Moderna",
+    "escuela": "Ilustración",
+    "influencias": [
+      "hobbes",
+      "locke"
+    ]
+  },
+  {
+    "id": "kant",
+    "nombre": "Kant",
+    "aliases": [
+      "Immanuel Kant"
+    ],
+    "nacimiento": 1724,
+    "muerte": 1804,
+    "vida": "1724 - 1804",
+    "epoca": "Edad Moderna",
+    "escuela": "Idealismo trascendental",
+    "influencias": [
+      "leibniz",
+      "hume",
+      "rousseau"
+    ]
+  },
+  {
+    "id": "fichte",
+    "nombre": "Fichte",
+    "aliases": [
+      "Johann Gottlieb Fichte"
+    ],
+    "nacimiento": 1762,
+    "muerte": 1814,
+    "vida": "1762 - 1814",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Idealismo alemán",
+    "influencias": [
+      "kant"
+    ]
+  },
+  {
+    "id": "hegel",
+    "nombre": "Hegel",
+    "aliases": [
+      "Georg Wilhelm Friedrich Hegel",
+      "G. W. F. Hegel"
+    ],
+    "nacimiento": 1770,
+    "muerte": 1831,
+    "vida": "1770 - 1831",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Idealismo alemán",
+    "influencias": [
+      "kant",
+      "fichte",
+      "spinoza"
+    ]
+  },
+  {
+    "id": "schelling",
+    "nombre": "Schelling",
+    "aliases": [
+      "Friedrich Schelling"
+    ],
+    "nacimiento": 1775,
+    "muerte": 1854,
+    "vida": "1775 - 1854",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Idealismo alemán",
+    "influencias": [
+      "kant",
+      "fichte",
+      "spinoza"
+    ]
+  },
+  {
+    "id": "schleiermacher",
+    "nombre": "Schleiermacher",
+    "aliases": [
+      "Friedrich Schleiermacher"
+    ],
+    "nacimiento": 1768,
+    "muerte": 1834,
+    "vida": "1768 - 1834",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Hermenéutica",
+    "influencias": [
+      "kant",
+      "platon"
+    ]
+  },
+  {
+    "id": "schopenhauer",
+    "nombre": "Schopenhauer",
+    "aliases": [
+      "Arthur Schopenhauer"
+    ],
+    "nacimiento": 1788,
+    "muerte": 1860,
+    "vida": "1788 - 1860",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Pesimismo",
+    "influencias": [
+      "kant",
+      "platon"
+    ]
+  },
+  {
+    "id": "feuerbach",
+    "nombre": "Feuerbach",
+    "aliases": [
+      "Ludwig Feuerbach"
+    ],
+    "nacimiento": 1804,
+    "muerte": 1872,
+    "vida": "1804 - 1872",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Jóvenes hegelianos",
+    "influencias": [
+      "hegel"
+    ]
+  },
+  {
+    "id": "kierkegaard",
+    "nombre": "Kierkegaard",
+    "aliases": [
+      "Søren Kierkegaard"
+    ],
+    "nacimiento": 1813,
+    "muerte": 1855,
+    "vida": "1813 - 1855",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Existencialismo",
+    "influencias": [
+      "socrates",
+      "hegel"
+    ]
+  },
+  {
+    "id": "marx",
+    "nombre": "Marx",
+    "aliases": [
+      "Karl Marx"
+    ],
+    "nacimiento": 1818,
+    "muerte": 1883,
+    "vida": "1818 - 1883",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Materialismo histórico",
+    "influencias": [
+      "hegel",
+      "feuerbach"
+    ]
+  },
+  {
+    "id": "nietzsche",
+    "nombre": "Nietzsche",
+    "aliases": [
+      "Friedrich Nietzsche"
+    ],
+    "nacimiento": 1844,
+    "muerte": 1900,
+    "vida": "1844 - 1900",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Vitalismo",
+    "influencias": [
+      "heraclito",
+      "schopenhauer"
+    ]
+  },
+  {
+    "id": "brentano",
+    "nombre": "Brentano",
+    "aliases": [
+      "Franz Brentano"
+    ],
+    "nacimiento": 1838,
+    "muerte": 1917,
+    "vida": "1838 - 1917",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Psicología descriptiva",
+    "influencias": [
+      "aristoteles",
+      "santo-tomas-de-aquino"
+    ]
+  },
+  {
+    "id": "peirce",
+    "nombre": "Peirce",
+    "aliases": [
+      "Charles Sanders Peirce"
+    ],
+    "nacimiento": 1839,
+    "muerte": 1914,
+    "vida": "1839 - 1914",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Pragmatismo",
+    "influencias": [
+      "kant",
+      "juan-duns-escoto"
+    ]
+  },
+  {
+    "id": "james",
+    "nombre": "James",
+    "aliases": [
+      "William James"
+    ],
+    "nacimiento": 1842,
+    "muerte": 1910,
+    "vida": "1842 - 1910",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Pragmatismo",
+    "influencias": [
+      "peirce",
+      "hume"
+    ]
+  },
+  {
+    "id": "frege",
+    "nombre": "Frege",
+    "aliases": [
+      "Gottlob Frege"
+    ],
+    "nacimiento": 1848,
+    "muerte": 1925,
+    "vida": "1848 - 1925",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía analítica",
+    "influencias": [
+      "leibniz",
+      "kant"
+    ]
+  },
+  {
+    "id": "husserl",
+    "nombre": "Husserl",
+    "aliases": [
+      "Edmund Husserl"
+    ],
+    "nacimiento": 1859,
+    "muerte": 1938,
+    "vida": "1859 - 1938",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Fenomenología",
+    "influencias": [
+      "brentano",
+      "descartes"
+    ]
+  },
+  {
+    "id": "russell",
+    "nombre": "Russell",
+    "aliases": [
+      "Bertrand Russell"
+    ],
+    "nacimiento": 1872,
+    "muerte": 1970,
+    "vida": "1872 - 1970",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía analítica",
+    "influencias": [
+      "leibniz",
+      "frege"
+    ]
+  },
+  {
+    "id": "wittgenstein",
+    "nombre": "Wittgenstein",
+    "aliases": [
+      "Ludwig Wittgenstein"
+    ],
+    "nacimiento": 1889,
+    "muerte": 1951,
+    "vida": "1889 - 1951",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía analítica",
+    "influencias": [
+      "frege",
+      "russell",
+      "schopenhauer"
+    ]
+  },
+  {
+    "id": "popper",
+    "nombre": "Popper",
+    "aliases": [
+      "Karl Popper"
+    ],
+    "nacimiento": 1902,
+    "muerte": 1994,
+    "vida": "1902 - 1994",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía de la ciencia",
+    "influencias": [
+      "kant",
+      "hume"
+    ]
+  },
+  {
+    "id": "horkheimer",
+    "nombre": "Horkheimer",
+    "aliases": [
+      "Max Horkheimer"
+    ],
+    "nacimiento": 1895,
+    "muerte": 1973,
+    "vida": "1895 - 1973",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Escuela de Frankfurt",
+    "influencias": [
+      "hegel",
+      "marx",
+      "schopenhauer"
+    ]
+  },
+  {
+    "id": "adorno",
+    "nombre": "Adorno",
+    "aliases": [
+      "Theodor Adorno"
+    ],
+    "nacimiento": 1903,
+    "muerte": 1969,
+    "vida": "1903 - 1969",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Escuela de Frankfurt",
+    "influencias": [
+      "hegel",
+      "marx",
+      "nietzsche"
+    ]
+  },
+  {
+    "id": "heidegger",
+    "nombre": "Heidegger",
+    "aliases": [
+      "Martin Heidegger"
+    ],
+    "nacimiento": 1889,
+    "muerte": 1976,
+    "vida": "1889 - 1976",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Fenomenología",
+    "influencias": [
+      "husserl",
+      "nietzsche",
+      "kierkegaard"
+    ]
+  },
+  {
+    "id": "merleau-ponty",
+    "nombre": "Merleau-Ponty",
+    "aliases": [
+      "Maurice Merleau-Ponty"
+    ],
+    "nacimiento": 1908,
+    "muerte": 1961,
+    "vida": "1908 - 1961",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Fenomenología",
+    "influencias": [
+      "husserl",
+      "heidegger",
+      "sartre"
+    ]
+  },
+  {
+    "id": "sartre",
+    "nombre": "Sartre",
+    "aliases": [
+      "Jean-Paul Sartre"
+    ],
+    "nacimiento": 1905,
+    "muerte": 1980,
+    "vida": "1905 - 1980",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Existencialismo",
+    "influencias": [
+      "heidegger",
+      "husserl",
+      "hegel"
+    ]
+  },
+  {
+    "id": "beauvoir",
+    "nombre": "Beauvoir",
+    "aliases": [
+      "Simone de Beauvoir"
+    ],
+    "nacimiento": 1908,
+    "muerte": 1986,
+    "vida": "1908 - 1986",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Existencialismo",
+    "influencias": [
+      "sartre",
+      "hegel"
+    ]
+  },
+  {
+    "id": "arendt",
+    "nombre": "Arendt",
+    "aliases": [
+      "Hannah Arendt"
+    ],
+    "nacimiento": 1906,
+    "muerte": 1975,
+    "vida": "1906 - 1975",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía política",
+    "influencias": [
+      "heidegger",
+      "kant",
+      "marx"
+    ]
+  },
+  {
+    "id": "gadamer",
+    "nombre": "Gadamer",
+    "aliases": [
+      "Hans-Georg Gadamer"
+    ],
+    "nacimiento": 1900,
+    "muerte": 2002,
+    "vida": "1900 - 2002",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Hermenéutica",
+    "influencias": [
+      "heidegger",
+      "husserl",
+      "platon"
+    ]
+  },
+  {
+    "id": "rawls",
+    "nombre": "Rawls",
+    "aliases": [
+      "John Rawls"
+    ],
+    "nacimiento": 1921,
+    "muerte": 2002,
+    "vida": "1921 - 2002",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía política",
+    "influencias": [
+      "kant",
+      "locke",
+      "rousseau",
+      "hobbes"
+    ]
+  },
+  {
+    "id": "foucault",
+    "nombre": "Foucault",
+    "aliases": [
+      "Michel Foucault"
+    ],
+    "nacimiento": 1926,
+    "muerte": 1984,
+    "vida": "1926 - 1984",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Postestructuralismo",
+    "influencias": [
+      "nietzsche",
+      "heidegger",
+      "marx"
+    ]
+  },
+  {
+    "id": "deleuze",
+    "nombre": "Deleuze",
+    "aliases": [
+      "Gilles Deleuze"
+    ],
+    "nacimiento": 1925,
+    "muerte": 1995,
+    "vida": "1925 - 1995",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Postestructuralismo",
+    "influencias": [
+      "spinoza",
+      "nietzsche"
+    ]
+  },
+  {
+    "id": "derrida",
+    "nombre": "Derrida",
+    "aliases": [
+      "Jacques Derrida"
+    ],
+    "nacimiento": 1930,
+    "muerte": 2004,
+    "vida": "1930 - 2004",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Postestructuralismo",
+    "influencias": [
+      "heidegger",
+      "husserl",
+      "nietzsche"
+    ]
+  },
+  {
+    "id": "kuhn",
+    "nombre": "Kuhn",
+    "aliases": [
+      "Thomas Kuhn"
+    ],
+    "nacimiento": 1922,
+    "muerte": 1996,
+    "vida": "1922 - 1996",
+    "epoca": "Edad Contemporánea",
+    "escuela": "Filosofía de la ciencia",
+    "influencias": [
+      "kant",
+      "wittgenstein"
+    ]
+  }
+]
