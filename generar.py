@@ -24,6 +24,8 @@ COLECCIONES = {
 ENLACE_RE = re.compile(r"\[\[([^\]]*)\]\]")
 MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 MARKDOWN_MARK_RE = re.compile(r"(\*\*|__|\*|_|~~|`)")
+# Una sola cursiva de principio a fin; «*a* y *b*» no es un marcador.
+MARCADOR_RE = re.compile(r"\*[^*]+\*|_[^_]+_")
 
 
 class ErrorGeneracion(Exception):
@@ -122,7 +124,7 @@ def extraer_resumen_autor(cuerpo: str) -> str | None:
     if not seccion:
         return None
     parrafo = primer_parrafo(seccion)
-    if re.fullmatch(r"[*_].+[*_]", parrafo):
+    if MARCADOR_RE.fullmatch(parrafo):
         return None
     texto = texto_plano(parrafo)
     if not texto:
@@ -144,7 +146,7 @@ def extraer_resumen_obra(cuerpo: str) -> str | None:
             if not bruto:
                 return None
             texto = texto_plano(bruto)
-            if re.fullmatch(r"[*_].+[*_]", bruto.strip()):
+            if MARCADOR_RE.fullmatch(bruto.strip()):
                 return None
             return texto or None
     return None
@@ -154,7 +156,7 @@ def extraer_idea(cuerpo: str) -> str | None:
     idea = contenido_seccion(cuerpo, "Idea")
     if not idea:
         return None
-    if re.fullmatch(r"[*_].+[*_]", idea.strip()):
+    if MARCADOR_RE.fullmatch(idea.strip()):
         return None
     texto = texto_plano(idea)
     if not texto:
@@ -367,7 +369,9 @@ class Generador:
                 nota_canon[elegido["id"]] = nota["id"]
 
         autores: list[dict[str, Any]] = []
-        autor_por_alias: dict[str, dict[str, Any]] = {}
+        autor_por_alias: dict[str, dict[str, Any]] = {
+            nota["id"]: {"id": nota["id"]} for nota in notas
+        }
         for nota in notas:
             propiedades = nota["propiedades"]
             canon_autor = canon_para_nota.get(nota["id"])
@@ -520,7 +524,7 @@ class Generador:
 
     def es_marcador_seccion(self, cuerpo: str, encabezado: str) -> bool:
         seccion = contenido_seccion(cuerpo, encabezado)
-        return bool(seccion and re.fullmatch(r"[*_].+[*_]", seccion.strip()))
+        return bool(seccion and MARCADOR_RE.fullmatch(seccion.strip()))
 
     def resolver_influencias(
         self,
@@ -601,7 +605,7 @@ class Generador:
                     for texto in lineas[indice + 1 :]
                     if (coincidencia := re.match(r"^\s*>\s?(.*)$", texto))
                 ).strip()
-                return bool(re.fullmatch(r"[*_].+[*_]", marcador))
+                return bool(MARCADOR_RE.fullmatch(marcador))
         return False
 
     def generar_conceptos(
