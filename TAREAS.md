@@ -8,7 +8,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
 | T02 | Borrador del canon | OpenCode | pendiente | — |
 | T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
-| T03 | Generador | Copilot | pendiente | — |
+| T03 | Generador | Copilot | en revisión | — |
 | T04 | Línea temporal | Antigravity | pendiente | — |
 | T05 | Grafo de influencias | Antigravity | pendiente | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
@@ -63,6 +63,11 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Si aún no existe `datos/canon.json`, avisa y sigue con un canon vacío.
 
 **Nota de entrega:**
+
+- Implementado `generar.py` con fusión de canon/notas, extracción de textos permitidos y avisos para enlaces rotos.
+- Añadidos 34 tests: los 27 casos de `tests/CASOS.md` y cobertura adicional de errores, referencias y determinismo.
+- Tests ejecutados con el vault de ejemplo en un entorno temporal con PyYAML; no se usó el vault real.
+- No se modificaron el vault ni los contratos; `web/datos.json` no se generó en esta tarea.
 
 ## T04 — Línea temporal
 
