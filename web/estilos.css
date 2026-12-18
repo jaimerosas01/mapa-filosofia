@@ -522,6 +522,11 @@ body {
   outline: none;
 }
 
+/* El clic lo recibe .obra-hit: los puntos de obras vecinas se solapan */
+.obra-punto {
+  pointer-events: none;
+}
+
 .obra-hit {
   fill: transparent;
 }
@@ -723,11 +728,12 @@ body {
 
 .grafo-lienzo {
   width: 100%;
-  height: clamp(460px, 68vh, 760px);
+  height: clamp(480px, 72vh, 800px);
   background:
     radial-gradient(circle at 1px 1px, #e3dccd 1px, transparent 0) 0 0 / 24px 24px,
     var(--superficie);
   cursor: grab;
+  touch-action: none;
 }
 
 .grafo-lienzo:active {

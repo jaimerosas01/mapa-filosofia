@@ -1,8 +1,20 @@
 (function () {
   "use strict";
 
-  const PASO_X = 220;
-  const PASO_Y = 104;
+  const PASO_X = 240;
+  const PASO_Y = 108;
+  const PADDING_VISTA = 48;
+  const PADDING_SELECCION = 56;
+  const FONT_CANON = 13;
+  const FONT_LEIDO = 14;
+  // Con FONT_CANON = 13, zoom >= 1.0 garantiza >= 13 px reales en pantalla (>= 12 px).
+  const ZOOM_LEGIBLE = 1.0;
+  const ZOOM_MAX_ENCUADRE = 1.15;
+  const ZOOM_MIN = 0.12;
+  const ZOOM_MAX = 2.5;
+  const DURACION_ANIM = 260;
+  const PASO_Y_VECINOS = 84;
+  const FILAS_VECINOS = 6;
 
   function crearHtml(tag, clase, texto) {
     const el = document.createElement(tag);
@@ -20,12 +32,8 @@
       document.body.appendChild(tip);
     }
 
-    function mostrar(lineas, x, y) {
-      tip.textContent = "";
-      for (const linea of lineas) {
-        tip.appendChild(crearHtml("div", linea.clase || "tooltip-linea", linea.texto));
-      }
-      tip.hidden = false;
+    function posicionar(x, y) {
+      if (tip.hidden) return;
       const margen = 14;
       const rect = tip.getBoundingClientRect();
       let left = x + margen;
@@ -40,11 +48,20 @@
       tip.style.top = top + "px";
     }
 
+    function mostrar(lineas, x, y) {
+      tip.textContent = "";
+      for (const linea of lineas) {
+        tip.appendChild(crearHtml("div", linea.clase || "tooltip-linea", linea.texto));
+      }
+      tip.hidden = false;
+      posicionar(x, y);
+    }
+
     function ocultar() {
       tip.hidden = true;
     }
 
-    return { mostrar, ocultar };
+    return { mostrar, posicionar, ocultar };
   }
 
   function etiquetaCortaAnios(autor) {
@@ -142,11 +159,6 @@
    * en el grafo de influencias (con protección frente a posibles ciclos).
    */
   function calcularPosicionesJerarquicas(autores, entrantes, salientes) {
-    const porId = new Map();
-    for (const a of autores) {
-      if (a && typeof a.id === "string") porId.set(a.id, a);
-    }
-
     const profundidad = new Map();
     const visitando = new Set();
 
@@ -197,7 +209,7 @@
       const lista = capas.get(d) || [];
       lista.sort(compararCrono);
 
-      // Si no es la primera capa, ordenar ligeramente por posición media de sus predecesores
+      // Si no es la primera capa, ordenar por posición media de sus predecesores
       if (d > 0 && lista.length > 1) {
         lista.sort((a, b) => {
           const mediaY = (id) => {
@@ -217,7 +229,6 @@
 
       const altoCapa = (lista.length - 1) * PASO_Y;
       lista.forEach((a, idx) => {
-        // Desplazamiento vertical sutil para evitar líneas completamente rectas y colisiones
         const y = idx * PASO_Y - altoCapa / 2;
         const x = d * PASO_X;
         posiciones.set(a.id, { x, y });
@@ -256,13 +267,13 @@
           padding: "10px 14px",
           label: "data(etiqueta)",
           "text-wrap": "wrap",
-          "text-max-width": "155px",
+          "text-max-width": "165px",
           "text-valign": "center",
           "text-halign": "center",
           "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
-          "font-size": 12,
+          "font-size": FONT_CANON,
           "font-weight": 500,
-          "line-height": 1.35,
+          "line-height": 1.32,
           "background-color": "#e3ded4",
           "border-color": "#8d8678",
           "border-width": 1.5,
@@ -275,7 +286,7 @@
         selector: "node[?leido]",
         style: {
           "font-family": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
-          "font-size": 13,
+          "font-size": FONT_LEIDO,
           "font-weight": 600,
           "background-color": "#245a6e",
           "border-color": "#163b49",
@@ -305,9 +316,9 @@
         },
       },
       {
-        selector: ".atenuado",
+        selector: ".oculto",
         style: {
-          opacity: 0.22,
+          display: "none",
         },
       },
       {
@@ -442,9 +453,14 @@
       if (!cy) return;
       const nodo = cy.getElementById(id);
       if (!nodo || nodo.empty()) return;
+      if (nodo.hasClass("oculto")) limpiarSeleccion();
       cy.nodes().removeClass("foco-teclado");
       nodo.addClass("foco-teclado");
       idFocoTeclado = id;
+      // Con el grafo ampliado, el autor enfocado puede quedar fuera de la vista
+      cy.stop();
+      if (cy.zoom() < ZOOM_LEGIBLE) cy.zoom(ZOOM_LEGIBLE);
+      cy.center(nodo);
       mostrarTooltipNodo(nodo);
       actualizarAnuncioNodo(nodo);
     }
@@ -455,6 +471,165 @@
       }
       idFocoTeclado = null;
       tooltip.ocultar();
+    }
+
+    let vistaInicializada = false;
+    let posicionesBase = new Map();
+
+    function guardarPosiciones() {
+      posicionesBase = new Map(cy.nodes().map((n) => [n.id(), { ...n.position() }]));
+    }
+
+    /** Vuelve al grafo completo, sin selección ni autores ocultos. */
+    function restaurarGrafo() {
+      cy.elements().removeClass("oculto seleccionado vecino-sel entrante-sel saliente-sel");
+      cy.nodes().positions((n) => posicionesBase.get(n.id()) || n.position());
+    }
+
+    /**
+     * Deja solo al autor y sus influencias directas: a la izquierda quienes le
+     * influyeron y a la derecha aquellos en quienes influyó. En el grafo completo
+     * están tan lejos unos de otros que encuadrarlos hace ilegibles los nombres.
+     */
+    function aislarAutor(nodo) {
+      const centro = nodo.position();
+      const entrantes = nodo.incomers("node");
+      const salientes = nodo.outgoers("node").difference(entrantes);
+
+      function colocar(nodos, sentido) {
+        const lista = nodos.sort(
+          (a, b) => (a.data("autor").nacimiento || 0) - (b.data("autor").nacimiento || 0)
+        );
+        const columnas = Math.ceil(lista.length / FILAS_VECINOS);
+        const filas = Math.ceil(lista.length / columnas);
+        lista.forEach((n, i) => {
+          const columna = Math.floor(i / filas);
+          const enColumna = Math.min(filas, lista.length - columna * filas);
+          n.position({
+            x: centro.x + sentido * PASO_X * (columna + 1),
+            y: centro.y + ((i % filas) - (enColumna - 1) / 2) * PASO_Y_VECINOS,
+          });
+        });
+      }
+
+      cy.elements().difference(nodo.closedNeighborhood()).addClass("oculto");
+      colocar(entrantes, -1);
+      colocar(salientes, 1);
+    }
+
+    /**
+     * Calcula el zoom máximo para encuadrar una colección sin superar maxZoom.
+     */
+    function zoomParaEncuadrar(eles, padding, maxZoom) {
+      if (!cy || !eles || eles.empty()) return ZOOM_LEGIBLE;
+      const bb = eles.boundingBox();
+      const anchoLienzo = Math.max(120, cy.width() - padding * 2);
+      const altoLienzo = Math.max(120, cy.height() - padding * 2);
+      const zX = bb.w > 0 ? anchoLienzo / bb.w : maxZoom;
+      const zY = bb.h > 0 ? altoLienzo / bb.h : maxZoom;
+      const z = Math.min(zX, zY, maxZoom);
+      return Math.max(ZOOM_MIN, z);
+    }
+
+    function centroDe(eles) {
+      const bb = eles.boundingBox();
+      return {
+        x: (bb.x1 + bb.x2) / 2,
+        y: (bb.y1 + bb.y2) / 2,
+      };
+    }
+
+    /**
+     * Elige el nodo leído más próximo al centro del conjunto leído, para garantizar
+     * que una vista con zoom legible siempre esté centrada en autores leídos reales.
+     */
+    function nodoAnclaLeido(nodosLeidos) {
+      const xs = [];
+      const ys = [];
+      nodosLeidos.forEach((n) => {
+        const p = n.position();
+        xs.push(p.x);
+        ys.push(p.y);
+      });
+      xs.sort((a, b) => a - b);
+      ys.sort((a, b) => a - b);
+      const medX = xs[Math.floor(xs.length / 2)];
+      const medY = ys[Math.floor(ys.length / 2)];
+
+      let mejor = nodosLeidos.first();
+      let mejorDist = Infinity;
+      nodosLeidos.forEach((n) => {
+        const p = n.position();
+        const d = Math.hypot(p.x - medX, p.y - medY);
+        if (d < mejorDist) {
+          mejorDist = d;
+          mejor = n;
+        }
+      });
+      return mejor;
+    }
+
+    function encuadrarInicial() {
+      if (!cy) return;
+      const todos = cy.elements();
+      if (todos.empty()) return;
+
+      // Si el grafo completo ya se lee a >= 12 px (p. ej. datos.ejemplo.json), mostrarlo entero
+      const zoomCompleto = zoomParaEncuadrar(todos, PADDING_VISTA, ZOOM_MAX_ENCUADRE);
+      if (zoomCompleto >= ZOOM_LEGIBLE) {
+        cy.fit(todos, PADDING_VISTA);
+        if (cy.zoom() > ZOOM_MAX_ENCUADRE) {
+          cy.zoom({ level: ZOOM_MAX_ENCUADRE, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+        }
+        return;
+      }
+
+      // Con muchos autores (canon completo), enfocar en los autores leídos con zoom legible
+      const nodosLeidos = cy.nodes("[?leido]");
+      if (!nodosLeidos.empty()) {
+        const zoomLeidos = zoomParaEncuadrar(nodosLeidos, PADDING_VISTA, ZOOM_MAX_ENCUADRE);
+        if (zoomLeidos >= ZOOM_LEGIBLE) {
+          cy.zoom(Math.min(ZOOM_MAX_ENCUADRE, Math.max(ZOOM_LEGIBLE, zoomLeidos)));
+          cy.center(nodosLeidos);
+          return;
+        }
+        const ancla = nodoAnclaLeido(nodosLeidos);
+        cy.zoom(ZOOM_LEGIBLE);
+        cy.center(ancla);
+        return;
+      }
+
+      // Sin autores leídos todavía: mostrar la raíz/inicio del grafo a tamaño legible
+      const primerNodo = cy.nodes().min((n) => n.position().x).ele;
+      cy.zoom(ZOOM_LEGIBLE);
+      if (primerNodo && !primerNodo.empty()) {
+        cy.center(primerNodo);
+      } else {
+        cy.center(centroDe(todos));
+      }
+    }
+
+    function encuadrarAutor(nodo, animar) {
+      if (!cy || !nodo || nodo.empty()) return;
+      const grupo = nodo.closedNeighborhood("node");
+      const margen = Math.min(PADDING_SELECCION, cy.width() * 0.04);
+      const targetZoom = zoomParaEncuadrar(grupo, margen, ZOOM_MAX_ENCUADRE);
+
+      cy.stop();
+      if (animar) {
+        cy.animate({
+          zoom: targetZoom,
+          center: { eles: grupo },
+          duration: DURACION_ANIM,
+          easing: "ease-out-cubic",
+        });
+      } else {
+        cy.fit(grupo, margen);
+        if (cy.zoom() > ZOOM_MAX_ENCUADRE) {
+          cy.zoom(ZOOM_MAX_ENCUADRE);
+          cy.center(grupo);
+        }
+      }
     }
 
     function inicializar() {
@@ -554,17 +729,18 @@
         container: lienzo,
         elements: [...nodos, ...aristas],
         style: crearEstilosCytoscape(),
-        minZoom: 0.25,
-        maxZoom: 2.5,
+        minZoom: ZOOM_MIN,
+        maxZoom: ZOOM_MAX,
         wheelSensitivity: 0.25,
         boxSelectionEnabled: false,
         layout: {
           name: "preset",
           positions: (node) => posicionesJerarquicas.get(node.id()) || { x: 0, y: 0 },
-          fit: true,
-          padding: 46,
+          fit: false,
         },
       });
+
+      guardarPosiciones();
 
       cy.on("tap", "node", (ev) => {
         const id = ev.target.id();
@@ -589,21 +765,7 @@
       cy.on("mousemove", "node", (ev) => {
         const eOrig = ev.originalEvent;
         if (eOrig) {
-          const tip = document.querySelector(".mapa-tooltip");
-          if (tip && !tip.hidden) {
-            const margen = 14;
-            const rect = tip.getBoundingClientRect();
-            let left = eOrig.clientX + margen;
-            let top = eOrig.clientY + margen;
-            if (left + rect.width > window.innerWidth - 12) {
-              left = Math.max(12, eOrig.clientX - rect.width - margen);
-            }
-            if (top + rect.height > window.innerHeight - 12) {
-              top = Math.max(12, eOrig.clientY - rect.height - margen);
-            }
-            tip.style.left = left + "px";
-            tip.style.top = top + "px";
-          }
+          tooltip.posicionar(eOrig.clientX, eOrig.clientY);
         }
       });
 
@@ -685,7 +847,7 @@
       const nota = crearHtml(
         "p",
         "grafo-nota-pie",
-        "Las flechas apuntan del autor que influye al influido. Arrastra para mover y usa la rueda para acercar o alejar. Con el teclado, enfoca el grafo y usa las flechas para recorrer los autores e Intro o Espacio para abrir su ficha."
+        "Las flechas apuntan del autor que influye al influido. Pulsa un autor para ver solo sus influencias directas, y el fondo o «Centrar» para volver al grafo entero. Arrastra para mover y usa la rueda para acercar o alejar. Con el teclado, recorre los autores con las flechas y abre su ficha con Intro o Espacio."
       );
       contenedor.appendChild(nota);
 
@@ -693,43 +855,48 @@
     }
 
     function limpiarSeleccion() {
+      const previa = seleccionActual;
       seleccionActual = null;
       if (!cy) return;
-      cy.elements().removeClass("atenuado seleccionado vecino-sel entrante-sel saliente-sel");
+      restaurarGrafo();
+      if (previa && previa.tipo === "autor") {
+        cy.stop();
+        cy.zoom(ZOOM_LEGIBLE);
+        cy.center(cy.getElementById(previa.id));
+      }
     }
 
     function aplicarSeleccionVisual() {
-      if (!cy) return;
-      cy.elements().removeClass("atenuado seleccionado vecino-sel entrante-sel saliente-sel");
+      if (!cy) return null;
+      restaurarGrafo();
 
       if (!seleccionActual || seleccionActual.tipo !== "autor") {
-        return;
+        return null;
       }
 
       const nodo = cy.getElementById(seleccionActual.id);
-      if (!nodo || nodo.empty()) return;
+      if (!nodo || nodo.empty()) return null;
 
-      const entrantes = nodo.incomers("edge");
-      const salientes = nodo.outgoers("edge");
-      const vecinos = nodo.neighborhood("node");
-
-      cy.elements().addClass("atenuado");
-      nodo.removeClass("atenuado").addClass("seleccionado");
-      vecinos.removeClass("atenuado").addClass("vecino-sel");
-      entrantes.removeClass("atenuado").addClass("entrante-sel");
-      salientes.removeClass("atenuado").addClass("saliente-sel");
+      nodo.addClass("seleccionado");
+      nodo.neighborhood("node").addClass("vecino-sel");
+      nodo.incomers("edge").addClass("entrante-sel");
+      nodo.outgoers("edge").addClass("saliente-sel");
+      aislarAutor(nodo);
+      return nodo;
     }
 
     function aplicarLayout(modo) {
       if (!cy) return;
       modoLayout = modo;
+      restaurarGrafo();
       if (modo === "fuerzas") {
         cy.layout({
           name: "cose",
           animate: false,
-          padding: 46,
-          idealEdgeLength: 135,
-          nodeRepulsion: 14000,
+          fit: false,
+          padding: PADDING_VISTA,
+          idealEdgeLength: 145,
+          nodeRepulsion: 16000,
           edgeElasticity: 90,
           gravity: 0.25,
           numIter: 800,
@@ -738,16 +905,18 @@
         cy.layout({
           name: "preset",
           positions: (node) => posicionesJerarquicas.get(node.id()) || { x: 0, y: 0 },
-          fit: true,
-          padding: 46,
+          fit: false,
         }).run();
       }
-      if (idFocoTeclado) {
-        const nodo = cy.getElementById(idFocoTeclado);
-        if (!nodo.empty()) {
-          mostrarTooltipNodo(nodo);
-        }
+      guardarPosiciones();
+
+      const nodoSel = aplicarSeleccionVisual();
+      if (nodoSel) {
+        encuadrarAutor(nodoSel, true);
+      } else {
+        encuadrarInicial();
       }
+
       if (typeof opts.onLayoutChange === "function") {
         opts.onLayoutChange(modoLayout);
       }
@@ -755,7 +924,18 @@
 
     function centrar() {
       if (!cy) return;
-      cy.fit(undefined, 46);
+      seleccionActual = null;
+      restaurarGrafo();
+      cy.stop();
+      cy.resize();
+      cy.animate({
+        fit: {
+          eles: cy.elements(),
+          padding: PADDING_VISTA,
+        },
+        duration: DURACION_ANIM,
+        easing: "ease-out-cubic",
+      });
     }
 
     function mostrar() {
@@ -764,13 +944,27 @@
       if (!ok || !cy) return;
       requestAnimationFrame(() => {
         cy.resize();
-        cy.fit(undefined, 46);
+        const nodoSel = aplicarSeleccionVisual();
+        if (nodoSel) {
+          encuadrarAutor(nodoSel, false);
+        } else if (!vistaInicializada) {
+          encuadrarInicial();
+        }
+        vistaInicializada = true;
       });
     }
 
     document.addEventListener("seleccion", (ev) => {
       seleccionActual = ev.detail || null;
-      aplicarSeleccionVisual();
+      const nodoSel = aplicarSeleccionVisual();
+      if (!nodoSel || !cy) return;
+      // Solo encuadrar si el panel del grafo está visible; esperar al reflow de la ficha lateral
+      if (!contenedor.hidden) {
+        requestAnimationFrame(() => {
+          cy.resize();
+          encuadrarAutor(nodoSel, true);
+        });
+      }
     });
 
     return {

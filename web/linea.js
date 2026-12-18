@@ -759,11 +759,19 @@
           const obrasLista = obrasPorAutor.get(autor.id) || [];
           if (obrasLista.length > 0 && !item.soloNacimiento) {
             const marcasObras = calcularObrasAutor(autor, obrasLista, anioActual);
-            for (const m of marcasObras) {
-              const cxObra = Math.max(
-                item.xIni + 6,
-                Math.min(item.xFin - 6, xDeAnio(m.anio, anchoEjeActual))
+            const xObras = marcasObras.map((m) =>
+              Math.max(
+                item.xIni + 3,
+                Math.min(item.xFin - 3, xDeAnio(m.anio, anchoEjeActual))
+              )
+            );
+            for (const [indice, m] of marcasObras.entries()) {
+              const cxObra = xObras[indice];
+              // La zona de clic llega como mucho a medio camino de la obra vecina
+              const separacion = Math.min(
+                ...xObras.filter((_x, i) => i !== indice).map((x) => Math.abs(x - cxObra))
               );
+              const radioHit = Math.max(2, Math.min(12, separacion / 2));
               const esLeyendo = m.obra.estado === "Leyendo";
               const textoFecha = m.aproximada
                 ? "Fecha aproximada" +
@@ -788,10 +796,11 @@
 
               const radioPunto = zoom < 0.8 ? 3.2 : 4;
               gObra.appendChild(
-                crearSvg("circle", {
+                crearSvg("ellipse", {
                   cx: cxObra,
                   cy,
-                  r: 12,
+                  rx: radioHit,
+                  ry: 12,
                   class: "obra-hit",
                 })
               );
