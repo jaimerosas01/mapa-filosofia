@@ -9,10 +9,10 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T02 | Borrador del canon | OpenCode | pendiente | — |
 | T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
 | T03 | Generador | Copilot | en revisión | — |
-| T04 | Línea temporal | Antigravity | pendiente | — |
-| T05 | Grafo de influencias | Antigravity | pendiente | T04 |
+| T04 | Línea temporal | Antigravity | en revisión | — |
+| T05 | Grafo de influencias | Antigravity | en revisión | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
-| T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
+| T07 | Ficha lateral y búsqueda | Antigravity | en revisión | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
@@ -81,6 +81,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Leídos en color y canon en gris. Los valores `null` no rompen nada.
 
 **Nota de entrega:**
+- Implementada la carga de `datos.json` con caída automática a `datos.ejemplo.json` (`web/datos.js`), la estructura base (`web/index.html`, `web/estilos.css`) y la línea temporal SVG (`web/linea.js`) con escala comprimida antes de Cristo y Edad Media, sin año 0, años negativos mostrados como «a.C.», una fila por escuela («Sin escuela» al final) y empaquetado de sub-carriles sin solapamientos.
+- Obras sin `fecha` repartidas a intervalos iguales por `orden` entre el 40 % de la vida del autor y su muerte, marcadas como «Fecha aproximada» en el tooltip; autores leídos en color y canon en gris; manejo defensivo de `null` (sin `muerte` ni `nacimiento`).
+- El clic (o Enter/Espacio) en autores y obras emite `CustomEvent("seleccion", { detail: { tipo, id } })` en `document`.
+- No se añadieron librerías ni build. Verificado en navegador contra `web/datos.ejemplo.json` (tooltip, zoom, «Ajustar», desplazamiento horizontal y clases de selección). Queda por comprobar el payload del evento en JS con un listener en la página (T07 lo consumirá directamente).
 
 ## T05 — Grafo de influencias
 
@@ -92,6 +96,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - El clic en un autor emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`. La línea temporal emite el mismo evento; la ficha (T07) lo escucha.
 
 **Nota de entrega:**
+- Implementado el grafo de influencias con Cytoscape.js 3.30.4 desde `cdn.jsdelivr.net` (`web/grafo.js`), integrado con selector de vista `Línea temporal` / `Grafo de influencias` y controles propios en `web/index.html` y `web/estilos.css` (sin tocar `web/linea.js` ni `web/datos.js`).
+- Las flechas van del autor que influye al influido (`source -> target`), los autores leídos aparecen en color y los del canon en gris, y se incluyen también los autores sin fecha de nacimiento.
+- Al pulsar un nodo se emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`; ambas vistas escuchan el evento para sincronizar el resaltado (entrantes en terracota, salientes en azul petróleo). Incluye disposición jerárquica izquierda→derecha, alternativa por fuerzas (`cose`) y aviso si falla el CDN.
+- Verificado en navegador contra `web/datos.ejemplo.json` sin errores de consola. Queda pendiente la ficha lateral y búsqueda (T07) para consumir el evento `seleccion`.
 
 ## T06 — Actions y Pages
 
@@ -111,6 +119,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - Un autor del canon sin leer muestra fechas e influencias, sin huecos vacíos.
 
 **Nota de entrega:**
+- Implementada la ficha lateral (`web/ficha.js`) con enlaces cruzados autor → obras → conceptos, relaciones inversas (`Influyó en`), historial (`← Volver` que se limpia al cerrar con `×` o `Escape`) y sin huecos vacíos para autores del canon sin leer (solo se muestran las secciones con datos).
+- Implementada la búsqueda (`web/busqueda.js`) insensible a tildes y mayúsculas sobre autores, obras y conceptos (incluidos `aliases`, con etiqueta `Alias: …`), navegación con teclado (`↑`/`↓`/`Enter`/`Escape`), atajo `/` y mensaje de vacío.
+- Todos los textos se insertan con `textContent`/`createElement` (0 usos de `innerHTML` en `web/`). Integrado en `web/index.html` y `web/estilos.css`; en escritorio (`>= 960 px`) la ficha desplaza el contenido principal (`margin-right: 390px`) para no tapar cabecera, búsqueda ni controles.
+- Verificado en navegador contra `web/datos.ejemplo.json` (Platón, Laques, Andreia, Santo Tomás de Aquino, alias `valentia`/`akrasia`, grafo + ficha lado a lado, sin errores de consola).
 
 ## T08 — Accesibilidad y móvil
 
