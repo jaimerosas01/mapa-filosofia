@@ -84,6 +84,7 @@
 
     const aristas = [];
     const aristasVistas = new Set();
+    const relaciones = [];
 
     for (const autor of datos.autores) {
       if (!autor || typeof autor.id !== "string") continue;
@@ -108,6 +109,10 @@
             implicaLeido,
           },
         });
+        relaciones.push({
+          origen: origen ? origen.nombre : origenId,
+          destino: autor.nombre,
+        });
       }
     }
 
@@ -129,7 +134,7 @@
       });
     }
 
-    return { nodos, aristas, entrantes, salientes };
+    return { nodos, aristas, entrantes, salientes, relaciones };
   }
 
   /**
@@ -259,7 +264,7 @@
           "font-weight": 500,
           "line-height": 1.35,
           "background-color": "#e3ded4",
-          "border-color": "#948d80",
+          "border-color": "#8d8678",
           "border-width": 1.5,
           color: "#2f2c26",
           "transition-property": "opacity, border-color, border-width, background-color",
@@ -281,10 +286,10 @@
       {
         selector: "edge",
         style: {
-          width: 1.6,
+          width: 1.8,
           "curve-style": "bezier",
-          "line-color": "#b4aca0",
-          "target-arrow-color": "#948d80",
+          "line-color": "#7d7568",
+          "target-arrow-color": "#625c52",
           "target-arrow-shape": "triangle",
           "arrow-scale": 0.95,
           "transition-property": "opacity, line-color, target-arrow-color, width",
@@ -294,9 +299,9 @@
       {
         selector: "edge[?implicaLeido]",
         style: {
-          width: 1.9,
-          "line-color": "#7b9199",
-          "target-arrow-color": "#58727c",
+          width: 2.1,
+          "line-color": "#58727c",
+          "target-arrow-color": "#3f5c66",
         },
       },
       {
@@ -346,6 +351,18 @@
           "border-width": 2.5,
         },
       },
+      {
+        selector: "node.foco-teclado",
+        style: {
+          "border-color": "#111111",
+          "border-width": 4,
+          "underlay-color": "#111111",
+          "underlay-opacity": 0.9,
+          "underlay-padding": 4,
+          "underlay-shape": "round-rectangle",
+          "z-index": 25,
+        },
+      },
     ];
   }
 
@@ -358,6 +375,87 @@
     let seleccionActual = null;
     let posicionesJerarquicas = null;
     let lienzo = null;
+    let anuncio = null;
+    let idsOrdenados = [];
+    let idFocoTeclado = null;
+
+    function lineasTooltipAutor(nodo) {
+      const autor = nodo.data("autor");
+      const esLeido = Boolean(autor.leido);
+      const vida =
+        autor.vida || window.MapaDatos.formatearRangoAnios(autor.nacimiento, autor.muerte);
+      const lineas = [
+        { texto: autor.nombre, clase: "tooltip-titulo" },
+        { texto: vida, clase: "tooltip-meta" },
+      ];
+      if (autor.escuela || autor.epoca) {
+        lineas.push({
+          texto: [autor.escuela, autor.epoca].filter(Boolean).join(" · "),
+          clase: "tooltip-meta",
+        });
+      }
+      const nIn = nodo.data("numEntrantes") || 0;
+      const nOut = nodo.data("numSalientes") || 0;
+      lineas.push({
+        texto: "Influyen en él: " + nIn + " · Influye en: " + nOut,
+        clase: "tooltip-meta",
+      });
+      lineas.push({
+        texto: esLeido ? "Leído" : "En el canon (sin leer)",
+        clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
+      });
+      return lineas;
+    }
+
+    function mostrarTooltipNodo(nodo, ev) {
+      if (!lienzo || !nodo) return;
+      const eOrig = ev && ev.originalEvent ? ev.originalEvent : null;
+      const rect = lienzo.getBoundingClientRect();
+      const pos = nodo.renderedPosition();
+      const x = eOrig ? eOrig.clientX : rect.left + pos.x;
+      const y = eOrig ? eOrig.clientY : rect.top + pos.y;
+      tooltip.mostrar(lineasTooltipAutor(nodo), x, y);
+    }
+
+    function actualizarAnuncioNodo(nodo) {
+      if (!anuncio || !nodo) return;
+      const autor = nodo.data("autor");
+      const esLeido = Boolean(autor.leido);
+      const vida =
+        autor.vida || window.MapaDatos.formatearRangoAnios(autor.nacimiento, autor.muerte);
+      const nIn = nodo.data("numEntrantes") || 0;
+      const nOut = nodo.data("numSalientes") || 0;
+      anuncio.textContent =
+        autor.nombre +
+        ", " +
+        vida +
+        ", " +
+        (esLeido ? "leído" : "en el canon") +
+        ". Le influyeron: " +
+        nIn +
+        ". Influyó en: " +
+        nOut +
+        ". Pulsa Intro o Espacio para abrir su ficha.";
+    }
+
+    function enfocarNodoTeclado(id) {
+      if (!cy) return;
+      const nodo = cy.getElementById(id);
+      if (!nodo || nodo.empty()) return;
+      cy.nodes().removeClass("foco-teclado");
+      nodo.addClass("foco-teclado");
+      idFocoTeclado = id;
+      mostrarTooltipNodo(nodo);
+      actualizarAnuncioNodo(nodo);
+    }
+
+    function quitarFocoTeclado() {
+      if (cy) {
+        cy.nodes().removeClass("foco-teclado");
+      }
+      idFocoTeclado = null;
+      tooltip.ocultar();
+    }
 
     function inicializar() {
       if (cy) return true;
@@ -373,15 +471,79 @@
         return false;
       }
 
+      const { nodos, aristas, entrantes, salientes, relaciones } = construirElementos(datos);
+      idsOrdenados = nodos.map((n) => n.data.id);
+
       lienzo = crearHtml("div", "grafo-lienzo");
-      lienzo.setAttribute("role", "img");
+      lienzo.setAttribute("tabindex", "0");
+      lienzo.setAttribute("role", "application");
+      lienzo.setAttribute("aria-roledescription", "grafo interactivo");
       lienzo.setAttribute(
         "aria-label",
-        "Grafo de influencias filosóficas entre autores. Las flechas van del autor que influye al influido."
+        "Grafo de influencias entre " +
+          nodos.length +
+          " autores y " +
+          aristas.length +
+          " relaciones. Usa las flechas para recorrer los autores, Intro o Espacio para abrir la ficha y Escape para limpiar la selección."
       );
+      lienzo.setAttribute("aria-describedby", "grafo-descripcion");
+      lienzo.setAttribute("aria-details", "grafo-alternativa");
       contenedor.appendChild(lienzo);
 
-      const { nodos, aristas, entrantes, salientes } = construirElementos(datos);
+      const alternativa = crearHtml("div", "grafo-alternativa sr-only");
+      alternativa.id = "grafo-alternativa";
+      const resumenGrafo = crearHtml(
+        "p",
+        "",
+        "Grafo de influencias entre " +
+          nodos.length +
+          " autores y " +
+          aristas.length +
+          " relaciones. Cada flecha va del autor que influye al influido."
+      );
+      resumenGrafo.id = "grafo-descripcion";
+      alternativa.appendChild(resumenGrafo);
+
+      alternativa.appendChild(
+        crearHtml("h2", "grafo-alternativa-titulo", "Alternativa textual del grafo")
+      );
+      alternativa.appendChild(
+        crearHtml("h3", "grafo-alternativa-subtitulo", "Autores")
+      );
+      const listaAutores = crearHtml("ul", "grafo-alternativa-lista");
+      for (const nodo of nodos) {
+        listaAutores.appendChild(
+          crearHtml(
+            "li",
+            "",
+            nodo.data.nombre + (nodo.data.leido ? ", leído" : ", en el canon")
+          )
+        );
+      }
+      alternativa.appendChild(listaAutores);
+
+      alternativa.appendChild(
+        crearHtml("h3", "grafo-alternativa-subtitulo", "Relaciones de influencia")
+      );
+      const listaRelaciones = crearHtml("ul", "grafo-alternativa-lista");
+      if (relaciones.length > 0) {
+        for (const relacion of relaciones) {
+          listaRelaciones.appendChild(
+            crearHtml("li", "", relacion.origen + " influye en " + relacion.destino)
+          );
+        }
+      } else {
+        listaRelaciones.appendChild(
+          crearHtml("li", "", "No hay relaciones de influencia registradas.")
+        );
+      }
+      alternativa.appendChild(listaRelaciones);
+      contenedor.appendChild(alternativa);
+
+      anuncio = crearHtml("div", "grafo-anuncio sr-only");
+      anuncio.setAttribute("aria-live", "polite");
+      contenedor.appendChild(anuncio);
+
       posicionesJerarquicas = calcularPosicionesJerarquicas(
         datos.autores,
         entrantes,
@@ -406,47 +568,21 @@
 
       cy.on("tap", "node", (ev) => {
         const id = ev.target.id();
+        cy.nodes().removeClass("foco-teclado");
+        idFocoTeclado = null;
+        tooltip.ocultar();
         window.MapaDatos.emitirSeleccion("autor", id);
       });
 
       cy.on("tap", (ev) => {
         if (ev.target === cy) {
+          quitarFocoTeclado();
           limpiarSeleccion();
         }
       });
 
       cy.on("mouseover", "node", (ev) => {
-        const nodo = ev.target;
-        const autor = nodo.data("autor");
-        const esLeido = Boolean(autor.leido);
-        const vida =
-          autor.vida || window.MapaDatos.formatearRangoAnios(autor.nacimiento, autor.muerte);
-        const lineas = [
-          { texto: autor.nombre, clase: "tooltip-titulo" },
-          { texto: vida, clase: "tooltip-meta" },
-        ];
-        if (autor.escuela || autor.epoca) {
-          lineas.push({
-            texto: [autor.escuela, autor.epoca].filter(Boolean).join(" · "),
-            clase: "tooltip-meta",
-          });
-        }
-        const nIn = nodo.data("numEntrantes") || 0;
-        const nOut = nodo.data("numSalientes") || 0;
-        lineas.push({
-          texto: "Influyen en él: " + nIn + " · Influye en: " + nOut,
-          clase: "tooltip-meta",
-        });
-        lineas.push({
-          texto: esLeido ? "Leído" : "En el canon (sin leer)",
-          clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
-        });
-
-        const eOrig = ev.originalEvent;
-        const rect = lienzo.getBoundingClientRect();
-        const x = eOrig ? eOrig.clientX : rect.left + nodo.renderedPosition().x;
-        const y = eOrig ? eOrig.clientY : rect.top + nodo.renderedPosition().y;
-        tooltip.mostrar(lineas, x, y);
+        mostrarTooltipNodo(ev.target, ev);
         lienzo.style.cursor = "pointer";
       });
 
@@ -472,22 +608,84 @@
       });
 
       cy.on("mouseout", "node", () => {
-        tooltip.ocultar();
         lienzo.style.cursor = "grab";
+        if (idFocoTeclado && document.activeElement === lienzo) {
+          const nodo = cy.getElementById(idFocoTeclado);
+          if (!nodo.empty()) {
+            mostrarTooltipNodo(nodo);
+            return;
+          }
+        }
+        tooltip.ocultar();
       });
 
       cy.on("drag", () => {
         tooltip.ocultar();
       });
 
+      lienzo.addEventListener("focus", () => {
+        let focoVisible = true;
+        try {
+          focoVisible = lienzo.matches(":focus-visible");
+        } catch (_err) {
+          focoVisible = true;
+        }
+        if (focoVisible && !idFocoTeclado && idsOrdenados.length > 0) {
+          enfocarNodoTeclado(idsOrdenados[0]);
+        }
+      });
+
+      lienzo.addEventListener("blur", () => {
+        quitarFocoTeclado();
+      });
+
+      lienzo.addEventListener("keydown", (ev) => {
+        if (!cy) return;
+        if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        const total = idsOrdenados.length;
+        if (!total) return;
+
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          quitarFocoTeclado();
+          limpiarSeleccion();
+          return;
+        }
+
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          if (!idFocoTeclado) {
+            enfocarNodoTeclado(idsOrdenados[0]);
+          } else {
+            window.MapaDatos.emitirSeleccion("autor", idFocoTeclado);
+          }
+          return;
+        }
+
+        const actual = idFocoTeclado ? idsOrdenados.indexOf(idFocoTeclado) : -1;
+        let siguiente = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          siguiente = actual < 0 ? 0 : (actual + 1) % total;
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          siguiente = actual <= 0 ? total - 1 : actual - 1;
+        } else if (ev.key === "Home") {
+          siguiente = 0;
+        } else if (ev.key === "End") {
+          siguiente = total - 1;
+        }
+        if (siguiente === null) return;
+        ev.preventDefault();
+        enfocarNodoTeclado(idsOrdenados[siguiente]);
+      });
+
       // Resaltar si ya había una selección hecha en la línea temporal
       aplicarSeleccionVisual();
 
-      // Nota inferior con indicación de dirección de flechas
+      // Nota inferior con indicación de dirección de flechas y manejo por teclado
       const nota = crearHtml(
         "p",
         "grafo-nota-pie",
-        "Las flechas apuntan del autor que influye al influido. Arrastra para mover, usa la rueda para zoom o pulsa un nodo para seleccionarlo."
+        "Las flechas apuntan del autor que influye al influido. Arrastra para mover y usa la rueda para acercar o alejar. Con el teclado, enfoca el grafo y usa las flechas para recorrer los autores e Intro o Espacio para abrir su ficha."
       );
       contenedor.appendChild(nota);
 
@@ -543,6 +741,12 @@
           fit: true,
           padding: 46,
         }).run();
+      }
+      if (idFocoTeclado) {
+        const nodo = cy.getElementById(idFocoTeclado);
+        if (!nodo.empty()) {
+          mostrarTooltipNodo(nodo);
+        }
       }
       if (typeof opts.onLayoutChange === "function") {
         opts.onLayoutChange(modoLayout);

@@ -43,6 +43,9 @@
     punto.setAttribute("aria-hidden", "true");
     btn.appendChild(punto);
     btn.appendChild(crearHtml("span", "", autor.nombre));
+    btn.appendChild(
+      crearHtml("span", "sr-only", autor.leido ? ", leído" : ", en el canon")
+    );
     btn.addEventListener("click", () => {
       window.MapaDatos.emitirSeleccion("autor", autor.id);
     });
@@ -97,14 +100,18 @@
     const historial = [];
     let actual = null;
     let navegandoAtras = false;
+    let focoPrevio = null;
 
     contenedor.textContent = "";
     contenedor.classList.add("ficha-panel");
-    contenedor.setAttribute("aria-label", "Ficha de detalle");
+    contenedor.setAttribute("role", "dialog");
+    contenedor.setAttribute("aria-modal", "true");
+    contenedor.setAttribute("aria-labelledby", "ficha-titulo");
 
     const barra = crearHtml("div", "ficha-barra");
     const btnVolver = crearHtml("button", "ficha-btn-nav", "← Volver");
     btnVolver.type = "button";
+    btnVolver.setAttribute("aria-label", "Volver a la ficha anterior");
     btnVolver.hidden = true;
 
     const btnCerrar = crearHtml("button", "ficha-btn-cerrar", "×");
@@ -123,12 +130,46 @@
     }
 
     function cerrar() {
+      const teniaFoco = contenedor.contains(document.activeElement);
       contenedor.hidden = true;
       document.body.classList.remove("ficha-abierta");
       actual = null;
       historial.length = 0;
       actualizarBotonVolver();
       window.dispatchEvent(new Event("resize"));
+      if (teniaFoco && focoPrevio && document.contains(focoPrevio)) {
+        try {
+          focoPrevio.focus({ preventScroll: true });
+        } catch (_err) {
+          focoPrevio.focus();
+        }
+      }
+      focoPrevio = null;
+    }
+
+    function crearTitulo(texto) {
+      const titulo = crearHtml("h2", "ficha-titulo", texto);
+      titulo.id = "ficha-titulo";
+      titulo.tabIndex = -1;
+      return titulo;
+    }
+
+    function enfocarTitulo() {
+      const titulo = cuerpo.querySelector(".ficha-titulo");
+      if (!titulo) return;
+      try {
+        titulo.focus({ preventScroll: true });
+      } catch (_err) {
+        titulo.focus();
+      }
+    }
+
+    function obtenerEnfocables() {
+      const selector =
+        'button:not([hidden]):not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(contenedor.querySelectorAll(selector)).filter(
+        (el) => !el.hidden && el.offsetParent !== null
+      );
     }
 
     function agregarMetas(padre, pares) {
@@ -154,7 +195,7 @@
           esLeido ? "Leído" : "En el canon"
         )
       );
-      cab.appendChild(crearHtml("h2", "ficha-titulo", autor.nombre));
+      cab.appendChild(crearTitulo(autor.nombre));
       cuerpo.appendChild(cab);
 
       const textoFechas = textoNoVacio(autor.vida)
@@ -232,7 +273,7 @@
       } else {
         cab.appendChild(crearHtml("span", "ficha-badge badge-obra", "Obra"));
       }
-      cab.appendChild(crearHtml("h2", "ficha-titulo", obra.titulo));
+      cab.appendChild(crearTitulo(obra.titulo));
 
       const autor = datos.autoresPorId.get(obra.autor);
       if (autor) {
@@ -288,7 +329,7 @@
     function renderizarConcepto(concepto) {
       const cab = crearHtml("div", "ficha-cabecera");
       cab.appendChild(crearHtml("span", "ficha-badge badge-concepto", "Concepto"));
-      cab.appendChild(crearHtml("h2", "ficha-titulo", concepto.nombre));
+      cab.appendChild(crearTitulo(concepto.nombre));
 
       const aliases = Array.isArray(concepto.aliases)
         ? concepto.aliases.filter(textoNoVacio)
@@ -358,6 +399,15 @@
 
       if (!entidad) return;
 
+      const estabaOculto = contenedor.hidden;
+      if (estabaOculto) {
+        const activo = document.activeElement;
+        focoPrevio =
+          activo && activo !== document.body && activo !== document.documentElement
+            ? activo
+            : null;
+      }
+
       if (
         actual &&
         !navegandoAtras &&
@@ -375,13 +425,13 @@
       else if (tipo === "concepto") renderizarConcepto(entidad);
 
       actualizarBotonVolver();
-      const estabaOculto = contenedor.hidden;
       contenedor.hidden = false;
       document.body.classList.add("ficha-abierta");
       if (estabaOculto) {
         window.dispatchEvent(new Event("resize"));
       }
       cuerpo.scrollTop = 0;
+      enfocarTitulo();
     }
 
     btnVolver.addEventListener("click", () => {
@@ -395,8 +445,28 @@
     btnCerrar.addEventListener("click", cerrar);
 
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && !contenedor.hidden) {
+      if (contenedor.hidden) return;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
         cerrar();
+        return;
+      }
+      if (ev.key !== "Tab") return;
+      const enfocables = obtenerEnfocables();
+      if (enfocables.length === 0) {
+        ev.preventDefault();
+        return;
+      }
+      const activo = document.activeElement;
+      const indice = enfocables.indexOf(activo);
+      if (ev.shiftKey) {
+        if (indice <= 0) {
+          ev.preventDefault();
+          enfocables[enfocables.length - 1].focus();
+        }
+      } else if (indice === -1 || indice === enfocables.length - 1) {
+        ev.preventDefault();
+        enfocables[0].focus();
       }
     });
 

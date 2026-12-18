@@ -175,6 +175,7 @@
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-label", "Buscar autor, obra o concepto");
     input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-haspopup", "listbox");
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", "busqueda-resultados");
 
@@ -193,8 +194,13 @@
     lista.setAttribute("aria-label", "Resultados de búsqueda");
     lista.hidden = true;
 
+    const estado = crearHtml("div", "sr-only busqueda-estado");
+    estado.setAttribute("role", "status");
+    estado.setAttribute("aria-live", "polite");
+
     contenedor.appendChild(envoltura);
     contenedor.appendChild(lista);
+    contenedor.appendChild(estado);
 
     function cerrarLista() {
       lista.hidden = true;
@@ -232,6 +238,7 @@
       if (!normalizarTexto(valor)) {
         resultados = [];
         lista.textContent = "";
+        estado.textContent = "";
         cerrarLista();
         return;
       }
@@ -249,7 +256,11 @@
         vacio.setAttribute("role", "option");
         vacio.setAttribute("aria-disabled", "true");
         lista.appendChild(vacio);
+        estado.textContent = "Sin resultados para «" + valor.trim() + "».";
       } else {
+        estado.textContent =
+          resultados.length +
+          (resultados.length === 1 ? " resultado disponible." : " resultados disponibles.");
         resultados.forEach((item, idx) => {
           const li = crearHtml("li", "busqueda-opcion");
           li.id = "busqueda-opt-" + idx;
@@ -344,6 +355,12 @@
 
     document.addEventListener("click", (ev) => {
       if (!contenedor.contains(ev.target)) {
+        cerrarLista();
+      }
+    });
+
+    contenedor.addEventListener("focusout", (ev) => {
+      if (!contenedor.contains(ev.relatedTarget)) {
         cerrarLista();
       }
     });
