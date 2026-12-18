@@ -10,7 +10,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T02b | Verificar el canon | Opus + Gemini | pendiente | T02 |
 | T03 | Generador | Copilot | pendiente | — |
 | T04 | Línea temporal | Antigravity | en revisión | — |
-| T05 | Grafo de influencias | Antigravity | pendiente | T04 |
+| T05 | Grafo de influencias | Antigravity | en revisión | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
 | T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
@@ -91,6 +91,10 @@ T05 va después de T04 porque comparten `web/index.html`.
   - El clic en un autor emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`. La línea temporal emite el mismo evento; la ficha (T07) lo escucha.
 
 **Nota de entrega:**
+- Implementado el grafo de influencias con Cytoscape.js 3.30.4 desde `cdn.jsdelivr.net` (`web/grafo.js`), integrado con selector de vista `Línea temporal` / `Grafo de influencias` y controles propios en `web/index.html` y `web/estilos.css` (sin tocar `web/linea.js` ni `web/datos.js`).
+- Las flechas van del autor que influye al influido (`source -> target`), los autores leídos aparecen en color y los del canon en gris, y se incluyen también los autores sin fecha de nacimiento.
+- Al pulsar un nodo se emite `CustomEvent("seleccion", { detail: { tipo: "autor", id } })` en `document`; ambas vistas escuchan el evento para sincronizar el resaltado (entrantes en terracota, salientes en azul petróleo). Incluye disposición jerárquica izquierda→derecha, alternativa por fuerzas (`cose`) y aviso si falla el CDN.
+- Verificado en navegador contra `web/datos.ejemplo.json` sin errores de consola. Queda pendiente la ficha lateral y búsqueda (T07) para consumir el evento `seleccion`.
 
 ## T06 — Actions y Pages
 

@@ -13,7 +13,26 @@
         <h1 class="titulo">Mapa de la historia de la filosofía</h1>
         <p class="subtitulo" id="resumen-datos">Cargando datos…</p>
       </div>
-      <div class="cabecera-controles" id="cabecera-controles"></div>
+      <div class="cabecera-controles" id="cabecera-controles">
+        <div class="selector-vistas" role="tablist" aria-label="Vistas del mapa">
+          <button
+            type="button"
+            class="boton-vista activa"
+            id="tab-linea"
+            role="tab"
+            aria-selected="true"
+            aria-controls="vista-linea"
+          >Línea temporal</button>
+          <button
+            type="button"
+            class="boton-vista"
+            id="tab-grafo"
+            role="tab"
+            aria-selected="false"
+            aria-controls="vista-grafo"
+          >Grafo de influencias</button>
+        </div>
+      </div>
     </header>
 
     <div class="barra-herramientas" id="barra-herramientas">
@@ -26,13 +45,21 @@
           <span class="muestra muestra-canon" aria-hidden="true"></span>
           En el canon
         </span>
-        <span class="leyenda-item">
+        <span class="leyenda-item leyenda-solo-linea">
           <span class="muestra muestra-obra-leida" aria-hidden="true"></span>
           Obra leída
         </span>
-        <span class="leyenda-item">
+        <span class="leyenda-item leyenda-solo-linea">
           <span class="muestra muestra-obra-leyendo" aria-hidden="true"></span>
           Leyendo
+        </span>
+        <span class="leyenda-item leyenda-solo-grafo" hidden>
+          <span class="muestra muestra-flecha-entrante" aria-hidden="true"></span>
+          Le influyeron
+        </span>
+        <span class="leyenda-item leyenda-solo-grafo" hidden>
+          <span class="muestra muestra-flecha-saliente" aria-hidden="true"></span>
+          Influyó en
         </span>
       </div>
 
@@ -42,33 +69,57 @@
         <button type="button" class="boton-ctl" id="btn-zoom-mas" aria-label="Acercar línea temporal">+</button>
         <button type="button" class="boton-ctl" id="btn-zoom-ajustar">Ajustar</button>
       </div>
+
+      <div class="controles-grafo" id="controles-grafo" role="group" aria-label="Controles del grafo" hidden>
+        <button type="button" class="boton-ctl activo" id="btn-layout-jerarquico" aria-pressed="true">Jerárquico</button>
+        <button type="button" class="boton-ctl" id="btn-layout-fuerzas" aria-pressed="false">Fuerzas</button>
+        <button type="button" class="boton-ctl" id="btn-grafo-centrar">Centrar</button>
+      </div>
     </div>
 
     <main class="principal">
       <div id="aviso-estado" class="aviso-estado" role="status">Cargando línea temporal…</div>
-      <section id="vista-linea" class="vista-panel" aria-label="Línea temporal" hidden></section>
+      <section id="vista-linea" class="vista-panel" role="tabpanel" aria-labelledby="tab-linea" hidden></section>
+      <section id="vista-grafo" class="vista-panel" role="tabpanel" aria-labelledby="tab-grafo" hidden></section>
     </main>
 
     <footer class="pie">
-      <span>Escala no lineal: los años antes de Cristo y la Edad Media están comprimidos para facilitar la lectura.</span>
+      <span id="pie-nota">Escala no lineal: los años antes de Cristo y la Edad Media están comprimidos para facilitar la lectura.</span>
       <span id="pie-origen"></span>
     </footer>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
   <script src="datos.js"></script>
   <script src="linea.js"></script>
+  <script src="grafo.js"></script>
   <script>
     (function () {
       "use strict";
 
       const aviso = document.getElementById("aviso-estado");
       const resumen = document.getElementById("resumen-datos");
+      const pieNota = document.getElementById("pie-nota");
       const pieOrigen = document.getElementById("pie-origen");
+
       const vistaLinea = document.getElementById("vista-linea");
+      const vistaGrafo = document.getElementById("vista-grafo");
+      const tabLinea = document.getElementById("tab-linea");
+      const tabGrafo = document.getElementById("tab-grafo");
+
+      const controlesLinea = document.getElementById("controles-linea");
+      const controlesGrafo = document.getElementById("controles-grafo");
+      const leyendaLinea = document.querySelectorAll(".leyenda-solo-linea");
+      const leyendaGrafo = document.querySelectorAll(".leyenda-solo-grafo");
+
       const zoomValor = document.getElementById("zoom-valor");
       const btnMenos = document.getElementById("btn-zoom-menos");
       const btnMas = document.getElementById("btn-zoom-mas");
       const btnAjustar = document.getElementById("btn-zoom-ajustar");
+
+      const btnJerarquico = document.getElementById("btn-layout-jerarquico");
+      const btnFuerzas = document.getElementById("btn-layout-fuerzas");
+      const btnCentrar = document.getElementById("btn-grafo-centrar");
 
       window.MapaDatos.cargarDatos()
         .then((datos) => {
@@ -98,9 +149,54 @@
             },
           });
 
+          const grafo = window.MapaGrafo.crearGrafo(vistaGrafo, datos, {
+            onLayoutChange(modo) {
+              const esJer = modo === "jerarquico";
+              btnJerarquico.classList.toggle("activo", esJer);
+              btnJerarquico.setAttribute("aria-pressed", String(esJer));
+              btnFuerzas.classList.toggle("activo", !esJer);
+              btnFuerzas.setAttribute("aria-pressed", String(!esJer));
+            },
+          });
+
+          function activarVista(nombre) {
+            const esLinea = nombre === "linea";
+            tabLinea.classList.toggle("activa", esLinea);
+            tabLinea.setAttribute("aria-selected", String(esLinea));
+            tabGrafo.classList.toggle("activa", !esLinea);
+            tabGrafo.setAttribute("aria-selected", String(!esLinea));
+
+            vistaLinea.hidden = !esLinea;
+            vistaGrafo.hidden = esLinea;
+            controlesLinea.hidden = !esLinea;
+            controlesGrafo.hidden = esLinea;
+
+            leyendaLinea.forEach((el) => {
+              el.hidden = !esLinea;
+            });
+            leyendaGrafo.forEach((el) => {
+              el.hidden = esLinea;
+            });
+
+            pieNota.textContent = esLinea
+              ? "Escala no lineal: los años antes de Cristo y la Edad Media están comprimidos para facilitar la lectura."
+              : "Grafo de influencias: la flecha va del autor que influye al influido.";
+
+            if (!esLinea) {
+              grafo.mostrar();
+            }
+          }
+
+          tabLinea.addEventListener("click", () => activarVista("linea"));
+          tabGrafo.addEventListener("click", () => activarVista("grafo"));
+
           btnMenos.addEventListener("click", () => linea.cambiarZoom(0.8));
           btnMas.addEventListener("click", () => linea.cambiarZoom(1.25));
           btnAjustar.addEventListener("click", () => linea.ajustarZoom());
+
+          btnJerarquico.addEventListener("click", () => grafo.aplicarLayout("jerarquico"));
+          btnFuerzas.addEventListener("click", () => grafo.aplicarLayout("fuerzas"));
+          btnCentrar.addEventListener("click", () => grafo.centrar());
         })
         .catch((err) => {
           aviso.classList.add("es-error");
