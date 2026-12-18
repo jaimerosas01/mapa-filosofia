@@ -15,6 +15,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
 | T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
+| T11 | Rediseño «Mando» | Claude Code (nube) | en curso | T10 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -170,5 +171,19 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 
 - **Ficheros:** todos.
 - **Aceptación:** tests en verde, `datos.json` generado desde el vault real y comprobado contra el contrato, sin pasajes de la traducción, y la web publicada.
+
+**Nota de entrega:**
+
+## T11 — Rediseño «Mando»
+
+- **Ficheros:** `web/*.html`, `web/*.css`, `web/*.js` y, si hacen falta, tests nuevos en `tests/`. No se tocan `web/datos.json`, `datos/`, `generar.py` ni los contratos.
+- **Qué:** rehacer el aspecto de la web según `contratos/diseno.md`, con una vista nueva de Inicio y un dock para moverse entre Inicio, Línea temporal y Grafo.
+- **Inicio:** rejilla bento calculada solo con `datos.json`: autores leídos sobre el total (tesela gigante), obras, conceptos, ramas, lo que se está leyendo o lo último leído, y un autor del canon aún sin leer relacionado por influencia con los leídos. Cada tesela lleva a su ficha o a su vista.
+- **Aceptación:**
+  - Cumple `contratos/diseno.md` en tema claro y oscuro, a 1440, 1280, 768 y 375 px, sin scroll horizontal de página.
+  - Todo lo anterior sigue funcionando: zoom y clic en autores y obras, los dos layouts del grafo, aislar influencias, fichas con «volver» y búsqueda.
+  - Se conserva lo de T08: teclado completo, foco visible, contraste AA, textos alternativos y controles táctiles de 44 px. El dock no tapa contenido.
+  - Línea temporal y grafo (Cytoscape incluido) usan los colores del tema y cambian con él sin recargar.
+  - Sin errores en consola y con los casos límite de `contratos/datos.md` (textos vacíos, fechas `null`) bien resueltos.
 
 **Nota de entrega:**
