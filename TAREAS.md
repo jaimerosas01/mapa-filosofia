@@ -13,7 +13,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T05 | Grafo de influencias | Antigravity | en revisión | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
 | T07 | Ficha lateral y búsqueda | Antigravity | en revisión | T04, T05 |
-| T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
+| T08 | Accesibilidad y móvil | OpenCode | en revisión | T07 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -125,6 +125,10 @@ T05 va después de T04 porque comparten `web/index.html`.
 - **Aceptación:** todo se maneja con teclado, contraste AA, texto alternativo en los gráficos y uso correcto a 375 px de ancho.
 
 **Nota de entrega:**
+- Teclado completo: pestañas con flechas/Home/End, línea temporal (autores y obras) y grafo (flechas para recorrer autores, Intro/Espacio para abrir ficha, Escape); la ficha es un diálogo modal con foco atrapado, foco inicial en el título y retorno al cerrar; búsqueda con región viva y cierre al salir.
+- Texto alternativo y ARIA en línea temporal y grafo (incluida alternativa textual de autores y relaciones), enlace «Saltar al contenido» y estados de foco visibles.
+- Contraste AA revisado en textos, botones, bordes de control y aristas del grafo; adaptación a 375 px con controles táctiles de 44 px, columna de escuelas de 104 px, ficha a pantalla completa y sin scroll horizontal.
+- Verificado en navegador contra `web/datos.ejemplo.json` (Lighthouse de accesibilidad 100, navegación por teclado y 375 px sin desbordamiento). No se añadieron tests automatizados de web ni se tocó el generador; duda: el diálogo modal de la ficha en escritorio impide seguir explorando el grafo con teclado mientras está abierto (se cierra con Escape).
 
 ## T09 — Revisión completa y primera publicación
 
