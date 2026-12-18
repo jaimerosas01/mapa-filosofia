@@ -11,7 +11,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T03 | Generador | Copilot | pendiente | — |
 | T04 | Línea temporal | Antigravity | pendiente | — |
 | T05 | Grafo de influencias | Antigravity | pendiente | T04 |
-| T06 | Actions y Pages | Copilot | pendiente | T03 |
+| T06 | Actions y Pages | Copilot | en revisión | T03 |
 | T07 | Ficha lateral y búsqueda | Antigravity | pendiente | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | pendiente | T07 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
@@ -95,6 +95,10 @@ T05 va después de T04 porque comparten `web/index.html`.
 - **Aceptación:** un test que falla impide publicar. CI no ejecuta el generador contra el vault real.
 
 **Nota de entrega:**
+- Workflow `.github/workflows/pages.yml`: ejecuta los tests en cada push y publica `web/` solo en `main`, tras pasar los tests.
+- Instala únicamente las dependencias de `requirements.txt`; CI no ejecuta `generar.py` ni accede al vault.
+- La publicación usa `GITHUB_TOKEN` con permisos declarados, sin secretos nuevos; la configuración YAML se valida localmente.
+- No se ha ejecutado CI remoto; la cobertura de tests en `main` depende de integrar T03.
 
 ## T07 — Ficha lateral y búsqueda
 
