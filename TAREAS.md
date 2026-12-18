@@ -7,14 +7,14 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T00 | Cimientos | Claude Code | hecha | — |
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
 | T02 | Borrador del canon | OpenCode | hecha | — |
-| T02b | Verificar el canon | Opus + Gemini | en curso | T02 |
+| T02b | Verificar el canon | Opus + Antigravity | en curso | T02 |
 | T03 | Generador | Copilot | hecha | — |
 | T04 | Línea temporal | Antigravity | hecha | — |
 | T05 | Grafo de influencias | Antigravity | hecha | T04 |
 | T06 | Actions y Pages | Copilot | pendiente | T03 |
 | T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
-| T10 | Grafo legible con el canon completo | Antigravity | pendiente | T08 |
+| T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -60,7 +60,7 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 - Fechas corregidas: Leucipo queda sin años (no se conocen) y Boecio pasa a c. 480. Época de Epicteto, Marco Aurelio y Sexto Empírico: «Imperio romano».
 - Influencias quitadas por dudosas o indirectas: Anaxágoras→Demócrito, Heráclito→Protágoras, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Hobbes→Locke, Descartes→Kant, Popper→Kuhn. En Montaigne, Pirrón y Epicuro pasan a Sexto Empírico y Lucrecio, que es a quienes leyó.
 - Influencias añadidas: Leibniz→Kant, Peirce→James, Kant→Kuhn y Wittgenstein→Kuhn.
-- Las influencias se revisaron con criterio propio, sin fuente externa. Falta el contraste con el segundo modelo (Gemini).
+- Las influencias se revisaron con criterio propio, sin fuente externa. Falta el contraste con el segundo modelo (Antigravity).
 
 ## T03 — Generador
 
@@ -156,6 +156,11 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
   - «Centrar» sigue mostrando el grafo entero.
 
 **Nota de entrega:**
+
+- Antigravity hizo la vista inicial legible, centrada en los autores leídos; Claude Code terminó la tarea.
+- Al elegir un autor se muestran solo él y sus influencias directas, colocados a ambos lados. Encuadrarlos en su sitio original dejaba los nombres ilegibles.
+- «Centrar» quita la selección y muestra el grafo entero, donde los nombres no se leen por falta de espacio. En móvil, los autores con muchas influencias también quedan pequeños.
+- De T08 se ajustó que la ficha solo retenga el foco en pantallas estrechas y que las zonas de clic de obras cercanas no se pisen.
 
 ## T09 — Revisión completa y primera publicación
 

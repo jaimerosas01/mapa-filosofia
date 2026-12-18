@@ -101,11 +101,12 @@
     let actual = null;
     let navegandoAtras = false;
     let focoPrevio = null;
+    // Solo en pantallas estrechas la ficha tapa el mapa y debe retener el foco.
+    const pantallaEstrecha = window.matchMedia("(max-width: 959px)");
 
     contenedor.textContent = "";
     contenedor.classList.add("ficha-panel");
     contenedor.setAttribute("role", "dialog");
-    contenedor.setAttribute("aria-modal", "true");
     contenedor.setAttribute("aria-labelledby", "ficha-titulo");
 
     const barra = crearHtml("div", "ficha-barra");
@@ -425,6 +426,7 @@
       else if (tipo === "concepto") renderizarConcepto(entidad);
 
       actualizarBotonVolver();
+      contenedor.setAttribute("aria-modal", String(pantallaEstrecha.matches));
       contenedor.hidden = false;
       document.body.classList.add("ficha-abierta");
       if (estabaOculto) {
@@ -451,7 +453,7 @@
         cerrar();
         return;
       }
-      if (ev.key !== "Tab") return;
+      if (ev.key !== "Tab" || !pantallaEstrecha.matches) return;
       const enfocables = obtenerEnfocables();
       if (enfocables.length === 0) {
         ev.preventDefault();
