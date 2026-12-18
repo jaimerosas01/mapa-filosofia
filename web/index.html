@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Línea temporal y grafo de influencias de la historia de la filosofía, de los presocráticos al siglo XX.">
   <title>Mapa de la historia de la filosofía</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <a class="salto-contenido" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <header class="cabecera">
       <div class="cabecera-marca">
@@ -23,6 +25,7 @@
             role="tab"
             aria-selected="true"
             aria-controls="vista-linea"
+            tabindex="0"
           >Línea temporal</button>
           <button
             type="button"
@@ -31,13 +34,14 @@
             role="tab"
             aria-selected="false"
             aria-controls="vista-grafo"
+            tabindex="-1"
           >Grafo de influencias</button>
         </div>
       </div>
     </header>
 
     <div class="barra-herramientas" id="barra-herramientas">
-      <div class="leyenda" aria-label="Leyenda">
+      <div class="leyenda" role="group" aria-label="Leyenda">
         <span class="leyenda-item">
           <span class="muestra muestra-leido" aria-hidden="true"></span>
           Autor leído
@@ -78,8 +82,9 @@
       </div>
     </div>
 
-    <main class="principal">
+    <main class="principal" id="contenido-principal" tabindex="-1">
       <div id="aviso-estado" class="aviso-estado" role="status">Cargando línea temporal…</div>
+      <div id="anuncio-vista" class="sr-only" aria-live="polite"></div>
       <section id="vista-linea" class="vista-panel" role="tabpanel" aria-labelledby="tab-linea" hidden></section>
       <section id="vista-grafo" class="vista-panel" role="tabpanel" aria-labelledby="tab-grafo" hidden></section>
     </main>
@@ -90,7 +95,7 @@
     </footer>
   </div>
 
-  <aside id="panel-ficha" hidden></aside>
+  <aside id="panel-ficha" aria-label="Ficha de detalle" hidden></aside>
 
   <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
   <script src="datos.js"></script>
@@ -111,6 +116,8 @@
       const vistaGrafo = document.getElementById("vista-grafo");
       const tabLinea = document.getElementById("tab-linea");
       const tabGrafo = document.getElementById("tab-grafo");
+      const anuncioVista = document.getElementById("anuncio-vista");
+      const pestanas = [tabLinea, tabGrafo];
 
       const controlesLinea = document.getElementById("controles-linea");
       const controlesGrafo = document.getElementById("controles-grafo");
@@ -173,8 +180,10 @@
             const esLinea = nombre === "linea";
             tabLinea.classList.toggle("activa", esLinea);
             tabLinea.setAttribute("aria-selected", String(esLinea));
+            tabLinea.tabIndex = esLinea ? 0 : -1;
             tabGrafo.classList.toggle("activa", !esLinea);
             tabGrafo.setAttribute("aria-selected", String(!esLinea));
+            tabGrafo.tabIndex = esLinea ? -1 : 0;
 
             vistaLinea.hidden = !esLinea;
             vistaGrafo.hidden = esLinea;
@@ -192,13 +201,43 @@
               ? "Escala no lineal: los años antes de Cristo y la Edad Media están comprimidos para facilitar la lectura."
               : "Grafo de influencias: la flecha va del autor que influye al influido.";
 
+            anuncioVista.textContent = "Vista activa: " + (esLinea ? "Línea temporal" : "Grafo de influencias");
+
             if (!esLinea) {
               grafo.mostrar();
             }
           }
 
-          tabLinea.addEventListener("click", () => activarVista("linea"));
-          tabGrafo.addEventListener("click", () => activarVista("grafo"));
+          function activarPestana(indice, enfocar) {
+            const pestana = pestanas[indice];
+            if (!pestana) return;
+            activarVista(indice === 0 ? "linea" : "grafo");
+            if (enfocar) {
+              pestana.focus();
+            }
+          }
+
+          tabLinea.addEventListener("click", () => activarPestana(0, false));
+          tabGrafo.addEventListener("click", () => activarPestana(1, false));
+
+          const tablist = tabLinea.parentElement;
+          tablist.addEventListener("keydown", (ev) => {
+            const indiceActual = pestanas.indexOf(document.activeElement);
+            if (indiceActual < 0) return;
+            let siguiente = null;
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+              siguiente = (indiceActual + 1) % pestanas.length;
+            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+              siguiente = (indiceActual - 1 + pestanas.length) % pestanas.length;
+            } else if (ev.key === "Home") {
+              siguiente = 0;
+            } else if (ev.key === "End") {
+              siguiente = pestanas.length - 1;
+            }
+            if (siguiente === null) return;
+            ev.preventDefault();
+            activarPestana(siguiente, true);
+          });
 
           btnMenos.addEventListener("click", () => linea.cambiarZoom(0.8));
           btnMas.addEventListener("click", () => linea.cambiarZoom(1.25));

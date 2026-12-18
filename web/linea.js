@@ -335,7 +335,11 @@
 
     const scrollContenedor = crearHtml("div", "linea-scroll");
     scrollContenedor.setAttribute("tabindex", "0");
-    scrollContenedor.setAttribute("aria-label", "Línea temporal desplazable horizontalmente");
+    scrollContenedor.setAttribute("role", "region");
+    scrollContenedor.setAttribute(
+      "aria-label",
+      "Línea temporal desplazable horizontalmente. Usa las flechas izquierda y derecha para desplazarla."
+    );
 
     estructura.appendChild(columnaEscuelas);
     estructura.appendChild(scrollContenedor);
@@ -455,17 +459,24 @@
         width: anchoSvg,
         height: altoTotal,
         viewBox: "0 0 " + anchoSvg + " " + altoTotal,
-        role: "img",
-        "aria-label":
-          "Línea temporal de la historia de la filosofía desde el año 650 a.C. hasta el año 2000, agrupada por escuelas filosóficas.",
+        role: "group",
+        "aria-roledescription": "línea temporal interactiva",
+        "aria-labelledby": "linea-svg-titulo",
+        "aria-describedby": "linea-svg-descripcion",
       });
 
-      const title = crearSvg("title");
-      title.textContent = "Línea temporal de autores y obras filosóficas";
+      const title = crearSvg("title", { id: "linea-svg-titulo" });
+      title.textContent =
+        "Línea temporal de autores y obras filosóficas desde el 650 a.C. hasta el año 2000, agrupada por escuelas";
       svg.appendChild(title);
 
+      const desc = crearSvg("desc", { id: "linea-svg-descripcion" });
+      desc.textContent =
+        "Cada fila es una escuela filosófica. Las barras representan la vida de cada autor: azul petróleo para los leídos y gris para los del canon. Los puntos sobre las barras son sus obras: naranja para las leídas y borde dorado para las que se están leyendo. Recorre autores y obras con el tabulador y pulsa Intro o Espacio para abrir su ficha.";
+      svg.appendChild(desc);
+
       // Bandas de era en la cabecera (relleno continuo hasta los bordes del SVG)
-      const gEras = crearSvg("g", { class: "linea-eras" });
+      const gEras = crearSvg("g", { class: "linea-eras", "aria-hidden": "true" });
       for (let i = 0; i < BANDAS_ERA.length; i++) {
         const banda = BANDAS_ERA[i];
         const x1 = xDeAnio(banda.inicio, anchoEjeActual);
@@ -502,7 +513,7 @@
       svg.appendChild(gEras);
 
       // Fondo alterno de filas
-      const gFilasFondo = crearSvg("g", { class: "linea-filas-fondo" });
+      const gFilasFondo = crearSvg("g", { class: "linea-filas-fondo", "aria-hidden": "true" });
       filasCalculadas.forEach((fila, idx) => {
         gFilasFondo.appendChild(
           crearSvg("rect", {
@@ -526,7 +537,7 @@
       svg.appendChild(gFilasFondo);
 
       // Línea base del eje y marcas verticales
-      const gEje = crearSvg("g", { class: "linea-eje" });
+      const gEje = crearSvg("g", { class: "linea-eje", "aria-hidden": "true" });
       gEje.appendChild(
         crearSvg("rect", {
           x: 0,
@@ -587,6 +598,7 @@
 
       // Autores y obras
       const gAutores = crearSvg("g", { class: "linea-autores" });
+      const gObras = crearSvg("g", { class: "linea-obras" });
 
       for (const fila of filasCalculadas) {
         for (const item of fila.items) {
@@ -669,12 +681,31 @@
               crearSvg("circle", {
                 cx: item.xIni,
                 cy,
+                r: 16,
+                class: "autor-hit",
+              })
+            );
+            gAutor.appendChild(
+              crearSvg("circle", {
+                cx: item.xIni,
+                cy,
                 r: 6,
                 class: "autor-punto",
               })
             );
           } else {
             const anchoBarra = item.xFin - item.xIni;
+            gAutor.appendChild(
+              crearSvg("rect", {
+                x: item.xIni - 4,
+                y: cy - 20,
+                width: Math.max(anchoBarra + 8, 40),
+                height: 40,
+                rx: 10,
+                ry: 10,
+                class: "autor-hit",
+              })
+            );
             gAutor.appendChild(
               crearSvg("rect", {
                 x: item.xIni,
@@ -760,7 +791,7 @@
                 crearSvg("circle", {
                   cx: cxObra,
                   cy,
-                  r: 7,
+                  r: 12,
                   class: "obra-hit",
                 })
               );
@@ -816,11 +847,7 @@
               });
               gObra.addEventListener("pointerleave", (ev) => {
                 ev.stopPropagation();
-                if (ev.relatedTarget && gAutor.contains(ev.relatedTarget)) {
-                  tooltip.mostrar(lineasTipAutor, ev.clientX, ev.clientY);
-                } else {
-                  tooltip.ocultar();
-                }
+                tooltip.ocultar();
               });
               gObra.addEventListener("focus", () => {
                 const rect = gObra.getBoundingClientRect();
@@ -830,7 +857,7 @@
                 tooltip.ocultar();
               });
 
-              gAutor.appendChild(gObra);
+              gObras.appendChild(gObra);
             }
           }
 
@@ -839,6 +866,7 @@
       }
 
       svg.appendChild(gAutores);
+      svg.appendChild(gObras);
       scrollContenedor.appendChild(svg);
       actualizarSeleccionVisual();
 
