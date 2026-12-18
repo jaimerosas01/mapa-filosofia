@@ -7,7 +7,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T00 | Cimientos | Claude Code | hecha | — |
 | T01 | Propiedades nuevas en el vault | Claude (chat) | pendiente | — |
 | T02 | Borrador del canon | OpenCode | hecha | — |
-| T02b | Verificar el canon | Opus + Antigravity | en curso | T02 |
+| T02b | Verificar el canon | Opus + Antigravity | en revisión | T02 |
 | T03 | Generador | Copilot | hecha | — |
 | T04 | Línea temporal | Antigravity | hecha | — |
 | T05 | Grafo de influencias | Antigravity | hecha | T04 |
@@ -56,11 +56,11 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 
 **Nota de entrega:**
 
-- Opus revisó las 88 entradas. Las fechas se contrastaron con Wikidata; las que difieren son antiguas o medievales y aproximadas, y se mantiene la cronología habitual.
-- Fechas corregidas: Leucipo queda sin años (no se conocen) y Boecio pasa a c. 480. Época de Epicteto, Marco Aurelio y Sexto Empírico: «Imperio romano».
-- Influencias quitadas por dudosas o indirectas: Anaxágoras→Demócrito, Heráclito→Protágoras, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Hobbes→Locke, Descartes→Kant, Popper→Kuhn. En Montaigne, Pirrón y Epicuro pasan a Sexto Empírico y Lucrecio, que es a quienes leyó.
-- Influencias añadidas: Leibniz→Kant, Peirce→James, Kant→Kuhn y Wittgenstein→Kuhn.
-- Las influencias se revisaron con criterio propio, sin fuente externa. Falta el contraste con el segundo modelo (Antigravity).
+- 1.ª revisión: Leucipo quedó sin fechas; Boecio quedó en c. 480; Epicteto, Marco Aurelio y Sexto Empírico se situaron en el Imperio romano. Se quitaron Anaxágoras→Demócrito, Heráclito→Protágoras, Plotino→Nicolás de Cusa, Maquiavelo→Hobbes, Hobbes→Locke, Descartes→Kant y Popper→Kuhn; en Montaigne se pusieron Sexto Empírico y Lucrecio. Se añadieron Leibniz→Kant, Peirce→James, Kant→Kuhn y Wittgenstein→Kuhn.
+- 2.ª revisión: cambio claro en `Boecio.nacimiento`, 480→476, y `vida`, «c. 480 - 524 d.C.»→«c. 475–477 - 524 d.C.», conforme a [SEP, Boethius](https://plato.stanford.edu/entries/boethius/) (nacimiento c. 475–477). Se conserva `muerte: 524`: SEP propone 526?, pero no lo resuelve.
+- Fechas sin decisión: Sexto Empírico conserva 160–210 (SEP solo permite ubicarlo entre 100 y la primera mitad del s. III); Al-Farabi conserva 872–950 (SEP dice probablemente 870 y muerte dic. 950/ene. 951); Jenófanes conserva c. 570–475 (SEP describe su florecimiento y testimonios indirectos). Fuentes: [Sextus](https://plato.stanford.edu/entries/sextus-empiricus/), [al-Farabi](https://plato.stanford.edu/entries/al-farabi/) y [Xenophanes](https://plato.stanford.edu/entries/xenophanes/).
+- Influencias dudosas que se mantienen: Jenófanes→Parménides (SEP registra la atribución antigua, no prueba vínculo directo); Anaxímenes→Anaxágoras (SEP dice que se desconoce cómo adquirió su formación); Demócrito→Pirrón (SEP destaca a Anaxarco y la evidencia fragmentaria); Aristóteles→Plotino, Plotino→San Agustín y Plotino→Al-Farabi (las fuentes acreditan tradición platónica/neoplatónica, no resuelven aquí la transmisión directa); Bacon→Locke. Fuentes: [Xenophanes](https://plato.stanford.edu/entries/xenophanes/), [Anaxagoras](https://plato.stanford.edu/entries/anaxagoras/), [Pyrrho](https://plato.stanford.edu/entries/pyrrho/), [Plotinus](https://plato.stanford.edu/entries/plotinus/), [Augustine](https://plato.stanford.edu/entries/augustine/), [al-Farabi](https://plato.stanford.edu/entries/al-farabi/) y [Locke](https://plato.stanford.edu/entries/locke/). Maimónides→Spinoza sí se respalda en [SEP, Maimonides](https://plato.stanford.edu/entries/maimonides/).
+- No se usó otro modelo como evidencia. La aceptación que pide contraste con segundo modelo sigue pendiente; T02b queda en revisión.
 
 ## T03 — Generador
 
