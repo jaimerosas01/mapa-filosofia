@@ -269,6 +269,28 @@ class PruebasGenerador(unittest.TestCase):
         self.assertIn("el vault no existe", resultado.stderr)
         self.assertEqual(salida.read_text(encoding="utf-8"), "conservar\n")
 
+    def test_texto_con_cursiva_en_los_extremos_no_es_marcador(self):
+        vault = self.vault_minimo(cuerpo="## Quién es\n\n*Kalón* no equivale a *bello*\n")
+        resultado, salida = self.generar_temporal(vault, CANON)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        autor = next(a for a in datos["autores"] if a["id"] == "autor")
+        self.assertEqual(autor["resumen"], "Kalón no equivale a bello")
+
+    def test_el_nombre_de_una_nota_manda_sobre_el_alias_de_otra(self):
+        vault = self.vault_minimo("Ana.md", "tipo: autor\naliases: [Zenón]\n")
+        (vault / "Autores" / "Zenón.md").write_text(
+            "---\ntipo: autor\n---\n", encoding="utf-8"
+        )
+        (vault / "Autores" / "Luis.md").write_text(
+            '---\ntipo: autor\ninfluencias: ["[[Zenón]]"]\n---\n', encoding="utf-8"
+        )
+        resultado, salida = self.generar_temporal(vault, CANON)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        datos = json.loads(salida.read_text(encoding="utf-8"))
+        luis = next(a for a in datos["autores"] if a["id"] == "luis")
+        self.assertEqual(luis["influencias"], ["zenon"])
+
     def test_avisos_son_de_una_linea(self):
         self.assertTrue(all(linea.startswith("AVISO ") for linea in self.ejecucion.stderr.splitlines()))
 
