@@ -44,7 +44,7 @@
     btn.appendChild(punto);
     btn.appendChild(crearHtml("span", "", autor.nombre));
     btn.appendChild(
-      crearHtml("span", "sr-only", autor.leido ? ", leído" : ", en el canon")
+      crearHtml("span", "sr-only", autor.leido ? ", leído" : ", por leer")
     );
     btn.addEventListener("click", () => {
       window.MapaDatos.emitirSeleccion("autor", autor.id);
@@ -193,7 +193,7 @@
         crearHtml(
           "span",
           "ficha-badge " + (esLeido ? "badge-leido" : "badge-canon"),
-          esLeido ? "Leído" : "En el canon"
+          esLeido ? "Leído" : "Por leer"
         )
       );
       cab.appendChild(crearTitulo(autor.nombre));

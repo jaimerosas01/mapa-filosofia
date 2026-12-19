@@ -29,7 +29,7 @@
       const secundario = [autor.escuela, autor.epoca].filter(Boolean).join(" · ");
       const vida =
         autor.vida || window.MapaDatos.formatearRangoAnios(autor.nacimiento, autor.muerte);
-      const sub = [autor.leido ? "Leído" : "Canon", vida !== "Sin fechas" ? vida : "", autor.escuela]
+      const sub = [autor.leido ? "Leído" : "Por leer", vida !== "Sin fechas" ? vida : "", autor.escuela]
         .filter(Boolean)
         .join(" · ");
       entradas.push({

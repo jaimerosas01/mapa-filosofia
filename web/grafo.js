@@ -442,7 +442,7 @@
         clase: "tooltip-meta",
       });
       lineas.push({
-        texto: esLeido ? "Leído" : "En el canon (sin leer)",
+        texto: esLeido ? "Leído" : "Por leer",
         clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
       });
       return lineas;
@@ -471,7 +471,7 @@
         ", " +
         vida +
         ", " +
-        (esLeido ? "leído" : "en el canon") +
+        (esLeido ? "leído" : "por leer") +
         ". Le influyeron: " +
         nIn +
         ". Influyó en: " +
@@ -721,7 +721,7 @@
           crearHtml(
             "li",
             "",
-            nodo.data.nombre + (nodo.data.leido ? ", leído" : ", en el canon")
+            nodo.data.nombre + (nodo.data.leido ? ", leído" : ", por leer")
           )
         );
       }

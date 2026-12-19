@@ -471,7 +471,7 @@
 
       const desc = crearSvg("desc", { id: "linea-svg-descripcion" });
       desc.textContent =
-        "Cada fila es una escuela filosófica. Las barras representan la vida de cada autor: azul petróleo para los leídos y gris para los del canon. Los puntos sobre las barras son sus obras: naranja para las leídas y borde dorado para las que se están leyendo. Recorre autores y obras con el tabulador y pulsa Intro o Espacio para abrir su ficha.";
+        "Cada fila es una escuela filosófica. Las barras representan la vida de cada autor: rellenas para los leídos y grises para los que quedan por leer. Los puntos sobre las barras son sus obras: rellenos para las leídas y huecos para las que se están leyendo. Recorre autores y obras con el tabulador y pulsa Intro o Espacio para abrir su ficha.";
       svg.appendChild(desc);
 
       // Bandas de era en la cabecera (relleno continuo hasta los bordes del SVG)
@@ -613,7 +613,7 @@
             ", " +
             textoVida +
             (autor.escuela ? ", " + autor.escuela : "") +
-            (esLeido ? ", leído" : ", en el canon");
+            (esLeido ? ", leído" : ", por leer");
 
           const gAutor = crearSvg("g", {
             class: "autor-item " + (esLeido ? "es-leido" : "es-canon"),
@@ -637,7 +637,7 @@
                 (autor.obras && autor.obras.length
                   ? " · " + autor.obras.length + (autor.obras.length === 1 ? " obra" : " obras")
                   : "")
-              : "En el canon (sin leer)",
+              : "Por leer",
             clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
           });
 
