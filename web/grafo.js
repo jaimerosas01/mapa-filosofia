@@ -256,7 +256,7 @@
     return posiciones;
   }
 
-  const FUENTE = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, system-ui, sans-serif";
+  const FUENTE = "-apple-system, BlinkMacSystemFont, SF Pro Display, Inter, system-ui, sans-serif";
 
   /**
    * Lee los colores del tema activo desde las variables CSS de <html>.
