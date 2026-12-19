@@ -1167,7 +1167,7 @@ button.tarjeta-inicio:focus-visible {
 .busqueda-icono {
   position: absolute;
   left: 16px;
-  font-size: 19px;
+  display: flex;
   color: var(--texto-2);
   pointer-events: none;
   line-height: 1;

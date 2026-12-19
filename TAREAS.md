@@ -15,7 +15,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
 | T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
-| T11 | Rediseño «Mando» | Claude Code (nube) | en curso | T10 |
+| T11 | Rediseño «Mando» | Claude Code (nube) | en revisión | T10 |
 | T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -186,4 +186,6 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
   - Línea temporal y grafo (Cytoscape incluido) usan los colores del tema y cambian con él sin recargar.
   - Sin errores en consola y con los casos límite de `contratos/datos.md` (textos vacíos, fechas `null`) bien resueltos.
 
-**Nota de entrega:**
+**Nota de entrega:** Hecho: tokens y tema claro/oscuro (sigue al sistema, botón en la cabecera, `localStorage`), cabecera con «Filosofía», dock con Inicio/Línea/Grafo (pestañas con flechas, `#hash`), Inicio en `web/inicio.js`, línea y grafo con colores del tema (Cytoscape se reestiliza con el evento `temacambiado`), ficha deslizante/hoja inferior y búsqueda restiladas.
+Comprobado con Chromium sin interfaz a 1440/1280/768/375 en los dos temas: sin scroll horizontal ni errores; Cytoscape servido desde el paquete npm 3.30.4 porque cdn.jsdelivr.net está bloqueado en la nube.
+Dudas: la tesela de Ramas no es pulsable (no hay ficha ni vista de ramas); «Última leída» usa el orden del mapa, no la fecha de lectura (no existe ese dato); siguen los avisos de Cytoscape de T10 (`wheelSensitivity`, `width: label`).

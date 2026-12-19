@@ -421,6 +421,7 @@
       actual = { tipo, id };
 
       cuerpo.textContent = "";
+      contenedor.setAttribute("data-tipo", tipo);
       if (tipo === "autor") renderizarAutor(entidad);
       else if (tipo === "obra") renderizarObra(entidad);
       else if (tipo === "concepto") renderizarConcepto(entidad);
