@@ -256,7 +256,29 @@
     return posiciones;
   }
 
+  const FUENTE = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, system-ui, sans-serif";
+
+  /**
+   * Lee los colores del tema activo desde las variables CSS de <html>.
+   */
+  function leerColoresTema() {
+    const estilo = getComputedStyle(document.documentElement);
+    const leer = (nombre, defecto) => estilo.getPropertyValue(nombre).trim() || defecto;
+    return {
+      superficie: leer("--superficie", "#ffffff"),
+      superficie2: leer("--superficie-2", "#e9e9ee"),
+      texto: leer("--texto", "#1c1c1e"),
+      texto2: leer("--texto-2", "#636369"),
+      pista: leer("--pista", "#dcdce1"),
+      autoresRelleno: leer("--autores-relleno", "#7340db"),
+      autoresTinta: leer("--autores-tinta", "#ffffff"),
+      autoresAcento: leer("--autores-acento", "#7340db"),
+      obrasAcento: leer("--obras-acento", "#a85300"),
+    };
+  }
+
   function crearEstilosCytoscape() {
+    const c = leerColoresTema();
     return [
       {
         selector: "node",
@@ -270,14 +292,15 @@
           "text-max-width": "165px",
           "text-valign": "center",
           "text-halign": "center",
-          "font-family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+          "font-family": FUENTE,
           "font-size": FONT_CANON,
           "font-weight": 500,
           "line-height": 1.32,
-          "background-color": "#e3ded4",
-          "border-color": "#8d8678",
+          "background-color": c.superficie2,
+          "border-color": c.texto2,
           "border-width": 1.5,
-          color: "#2f2c26",
+          "border-style": "dashed",
+          color: c.texto,
           "transition-property": "opacity, border-color, border-width, background-color",
           "transition-duration": "150ms",
         },
@@ -285,22 +308,23 @@
       {
         selector: "node[?leido]",
         style: {
-          "font-family": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
           "font-size": FONT_LEIDO,
-          "font-weight": 600,
-          "background-color": "#245a6e",
-          "border-color": "#163b49",
+          "font-weight": 800,
+          "background-color": c.autoresRelleno,
+          "border-color": c.autoresRelleno,
           "border-width": 2,
-          color: "#fffcf7",
+          "border-style": "solid",
+          color: c.autoresTinta,
         },
       },
       {
         selector: "edge",
         style: {
-          width: 1.8,
+          width: 1.6,
           "curve-style": "bezier",
-          "line-color": "#7d7568",
-          "target-arrow-color": "#625c52",
+          "line-color": c.texto2,
+          "line-opacity": 0.55,
+          "target-arrow-color": c.texto2,
           "target-arrow-shape": "triangle",
           "arrow-scale": 0.95,
           "transition-property": "opacity, line-color, target-arrow-color, width",
@@ -310,9 +334,10 @@
       {
         selector: "edge[?implicaLeido]",
         style: {
-          width: 2.1,
-          "line-color": "#58727c",
-          "target-arrow-color": "#3f5c66",
+          width: 2.2,
+          "line-color": c.autoresAcento,
+          "line-opacity": 0.8,
+          "target-arrow-color": c.autoresAcento,
         },
       },
       {
@@ -324,33 +349,37 @@
       {
         selector: "node.seleccionado",
         style: {
-          "border-color": "#c85a32",
+          "border-color": c.texto,
           "border-width": 3.5,
+          "border-style": "solid",
           "z-index": 20,
         },
       },
       {
         selector: "edge.entrante-sel",
         style: {
-          width: 2.8,
-          "line-color": "#c85a32",
-          "target-arrow-color": "#c85a32",
+          width: 3,
+          "line-color": c.obrasAcento,
+          "line-opacity": 1,
+          "line-style": "dashed",
+          "target-arrow-color": c.obrasAcento,
           "z-index": 15,
         },
       },
       {
         selector: "edge.saliente-sel",
         style: {
-          width: 2.8,
-          "line-color": "#245a6e",
-          "target-arrow-color": "#245a6e",
+          width: 3,
+          "line-color": c.autoresAcento,
+          "line-opacity": 1,
+          "target-arrow-color": c.autoresAcento,
           "z-index": 15,
         },
       },
       {
         selector: "node.vecino-sel",
         style: {
-          "border-color": "#5c564c",
+          "border-color": c.texto,
           "border-width": 2.2,
           "z-index": 12,
         },
@@ -358,18 +387,19 @@
       {
         selector: "node[?leido].vecino-sel",
         style: {
-          "border-color": "#0e2a34",
+          "border-color": c.texto,
           "border-width": 2.5,
         },
       },
       {
         selector: "node.foco-teclado",
         style: {
-          "border-color": "#111111",
-          "border-width": 4,
-          "underlay-color": "#111111",
-          "underlay-opacity": 0.9,
-          "underlay-padding": 4,
+          "border-color": c.superficie,
+          "border-width": 3,
+          "border-style": "solid",
+          "underlay-color": c.texto,
+          "underlay-opacity": 1,
+          "underlay-padding": 5,
           "underlay-shape": "round-rectangle",
           "z-index": 25,
         },
@@ -412,7 +442,7 @@
         clase: "tooltip-meta",
       });
       lineas.push({
-        texto: esLeido ? "Leído" : "En el canon (sin leer)",
+        texto: esLeido ? "Leído" : "Por leer",
         clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
       });
       return lineas;
@@ -441,7 +471,7 @@
         ", " +
         vida +
         ", " +
-        (esLeido ? "leído" : "en el canon") +
+        (esLeido ? "leído" : "por leer") +
         ". Le influyeron: " +
         nIn +
         ". Influyó en: " +
@@ -691,7 +721,7 @@
           crearHtml(
             "li",
             "",
-            nodo.data.nombre + (nodo.data.leido ? ", leído" : ", en el canon")
+            nodo.data.nombre + (nodo.data.leido ? ", leído" : ", por leer")
           )
         );
       }
@@ -953,6 +983,11 @@
         vistaInicializada = true;
       });
     }
+
+    // Los colores salen del tema: se reaplican al cambiarlo, sin recargar.
+    document.addEventListener("temacambiado", () => {
+      if (cy) cy.style(crearEstilosCytoscape());
+    });
 
     document.addEventListener("seleccion", (ev) => {
       seleccionActual = ev.detail || null;

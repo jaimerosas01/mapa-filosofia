@@ -3,7 +3,7 @@
 
   const NS_SVG = "http://www.w3.org/2000/svg";
   const ESCUELA_DEFECTO = "Sin escuela";
-  const ANIO_MIN = -650;
+  const ANIO_MIN = -500;
   const ANIO_MAX = 2000;
   const BASE_ANCHO_EJE = 1760;
   const ANCHO_MARGEN_IZQ = 26;
@@ -17,19 +17,18 @@
   // Escala por tramos no lineal: antes de Cristo y Edad Media comprimidos
   // respecto a la filosofía moderna y contemporánea.
   // Densidades relativas (% del ancho / año):
-  //   -650 → 1 d.C.   (650 años):  32%  (0.049%/año, comprimida a.C.)
+  //   -500 → 1 d.C.   (500 años):  32%  (0.064%/año, comprimida a.C.)
   //   1 d.C. → 1500  (1499 años):  28%  (0.019%/año, Edad Media comprimida)
   //   1500 → 2000     (500 años):  40%  (0.080%/año, Moderna/Contemporánea)
   const TRAMOS = [
-    { anio: -650, frac: 0.0 },
+    { anio: -500, frac: 0.0 },
     { anio: 1, frac: 0.32 },
     { anio: 1500, frac: 0.6 },
     { anio: 2000, frac: 1.0 },
   ];
 
   const MARCAS_EJE = [
-    { anio: -650, etiqueta: "650 a.C.", mayor: true },
-    { anio: -500, etiqueta: "500 a.C.", mayor: false },
+    { anio: -500, etiqueta: "500 a.C.", mayor: true },
     { anio: -400, etiqueta: "400 a.C.", mayor: true },
     { anio: -300, etiqueta: "300 a.C.", mayor: false },
     { anio: -200, etiqueta: "200 a.C.", mayor: false },
@@ -47,7 +46,7 @@
 
   const BANDAS_ERA = [
     {
-      inicio: -650,
+      inicio: -500,
       fin: 1,
       etiqueta: "Antigüedad (escala comprimida a.C.)",
       etiquetaMedia: "Antigüedad (a.C.)",
@@ -467,12 +466,12 @@
 
       const title = crearSvg("title", { id: "linea-svg-titulo" });
       title.textContent =
-        "Línea temporal de autores y obras filosóficas desde el 650 a.C. hasta el año 2000, agrupada por escuelas";
+        "Línea temporal de autores y obras filosóficas desde el 500 a.C. hasta el año 2000, agrupada por escuelas";
       svg.appendChild(title);
 
       const desc = crearSvg("desc", { id: "linea-svg-descripcion" });
       desc.textContent =
-        "Cada fila es una escuela filosófica. Las barras representan la vida de cada autor: azul petróleo para los leídos y gris para los del canon. Los puntos sobre las barras son sus obras: naranja para las leídas y borde dorado para las que se están leyendo. Recorre autores y obras con el tabulador y pulsa Intro o Espacio para abrir su ficha.";
+        "Cada fila es una escuela filosófica. Las barras representan la vida de cada autor: rellenas para los leídos y grises para los que quedan por leer. Los puntos sobre las barras son sus obras: rellenos para las leídas y huecos para las que se están leyendo. Recorre autores y obras con el tabulador y pulsa Intro o Espacio para abrir su ficha.";
       svg.appendChild(desc);
 
       // Bandas de era en la cabecera (relleno continuo hasta los bordes del SVG)
@@ -614,7 +613,7 @@
             ", " +
             textoVida +
             (autor.escuela ? ", " + autor.escuela : "") +
-            (esLeido ? ", leído" : ", en el canon");
+            (esLeido ? ", leído" : ", por leer");
 
           const gAutor = crearSvg("g", {
             class: "autor-item " + (esLeido ? "es-leido" : "es-canon"),
@@ -638,7 +637,7 @@
                 (autor.obras && autor.obras.length
                   ? " · " + autor.obras.length + (autor.obras.length === 1 ? " obra" : " obras")
                   : "")
-              : "En el canon (sin leer)",
+              : "Por leer",
             clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
           });
 

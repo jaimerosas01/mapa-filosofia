@@ -15,8 +15,8 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
 | T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
-| T11 | Rediseño «Mando» | Claude Code (nube) | en curso | T10 |
-| T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
+| T11 | Rediseño «Mando» | Claude Code (nube) | hecha | T10 |
+| T09 | Revisión completa y publicación | Claude Code | hecha | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
 
@@ -178,7 +178,7 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
 
 - **Ficheros:** `web/*.html`, `web/*.css`, `web/*.js` y, si hacen falta, tests nuevos en `tests/`. No se tocan `web/datos.json`, `datos/`, `generar.py` ni los contratos.
 - **Qué:** rehacer el aspecto de la web según `contratos/diseno.md`, con una vista nueva de Inicio y un dock para moverse entre Inicio, Línea temporal y Grafo.
-- **Inicio:** rejilla bento calculada solo con `datos.json`: autores leídos sobre el total (tesela gigante), obras, conceptos, ramas, lo que se está leyendo o lo último leído, y un autor del canon aún sin leer relacionado por influencia con los leídos. Cada tesela lleva a su ficha o a su vista.
+- **Inicio (cambiado por Jaime):** sin estadísticas ni teselas. La pregunta de la lectura en curso, una idea al azar para repasar y las preguntas de las obras ya leídas.
 - **Aceptación:**
   - Cumple `contratos/diseno.md` en tema claro y oscuro, a 1440, 1280, 768 y 375 px, sin scroll horizontal de página.
   - Todo lo anterior sigue funcionando: zoom y clic en autores y obras, los dos layouts del grafo, aislar influencias, fichas con «volver» y búsqueda.
@@ -186,4 +186,8 @@ Dudas de escuela/época: Boecio (Filosofía cristiana/Antigüedad tardía), Bren
   - Línea temporal y grafo (Cytoscape incluido) usan los colores del tema y cambian con él sin recargar.
   - Sin errores en consola y con los casos límite de `contratos/datos.md` (textos vacíos, fechas `null`) bien resueltos.
 
-**Nota de entrega:**
+**Nota de entrega:** Hecho: tokens y tema claro/oscuro (sigue al sistema, botón en la cabecera, `localStorage`), cabecera con «Filosofía», dock con Inicio/Línea/Grafo (pestañas con flechas, `#hash`), Inicio en `web/inicio.js`, línea y grafo con colores del tema (Cytoscape se reestiliza con el evento `temacambiado`), ficha deslizante/hoja inferior y búsqueda restiladas.
+Comprobado con Chromium sin interfaz a 1440/1280/768/375 en los dos temas: sin scroll horizontal ni errores; Cytoscape servido desde el paquete npm 3.30.4 porque cdn.jsdelivr.net está bloqueado en la nube.
+Dudas: la tesela de Ramas no es pulsable (no hay ficha ni vista de ramas); «Última leída» usa el orden del mapa, no la fecha de lectura (no existe ese dato); siguen los avisos de Cytoscape de T10 (`wheelSensitivity`, `width: label`).
+- Cambios pedidos por Jaime tras verlo: Inicio nuevo sin cifras, título más pequeño y canon recortado a partir de Platón (72 autores; salen 16 y se conserva Sócrates). La línea temporal empieza en el 500 a.C. El generador avisa de las influencias del vault que apuntan a autores retirados: es lo esperado.
+- Segundo recorte: el canon queda en los 31 autores que Jaime va a leer más Sócrates. Se añaden Séneca, Unamuno, Ortega y Gasset y Camus. Influencias nuevas, sin fuente externa contrastada: Séneca→Montaigne, Maquiavelo→Spinoza, Maimónides→Tomás de Aquino, Aristóteles→Heidegger y las de los cuatro autores añadidos. Marco Aurelio queda sin conexiones al salir Epicteto.

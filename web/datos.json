@@ -2,177 +2,6 @@
   "generado": "2026-12-19",
   "autores": [
     {
-      "id": "tales-de-mileto",
-      "nombre": "Tales de Mileto",
-      "nacimiento": -624,
-      "muerte": -546,
-      "vida": "c. 624 - c. 546 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela de Mileto",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
-      "obras": []
-    },
-    {
-      "id": "anaximandro",
-      "nombre": "Anaximandro",
-      "nacimiento": -610,
-      "muerte": -546,
-      "vida": "c. 610 - c. 546 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela de Mileto",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "tales-de-mileto"
-      ],
-      "obras": []
-    },
-    {
-      "id": "anaximenes",
-      "nombre": "Anaxímenes",
-      "nacimiento": -586,
-      "muerte": -526,
-      "vida": "c. 586 - c. 526 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela de Mileto",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "anaximandro"
-      ],
-      "obras": []
-    },
-    {
-      "id": "jenofanes",
-      "nombre": "Jenófanes",
-      "nacimiento": -570,
-      "muerte": -475,
-      "vida": "c. 570 - c. 475 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela eleática",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
-      "obras": []
-    },
-    {
-      "id": "pitagoras",
-      "nombre": "Pitágoras",
-      "nacimiento": -570,
-      "muerte": -495,
-      "vida": "c. 570 - c. 495 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Pitagorismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
-      "obras": []
-    },
-    {
-      "id": "heraclito",
-      "nombre": "Heráclito",
-      "nacimiento": -540,
-      "muerte": -480,
-      "vida": "c. 540 - c. 480 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela de Éfeso",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
-      "obras": []
-    },
-    {
-      "id": "parmenides",
-      "nombre": "Parménides",
-      "nacimiento": -515,
-      "muerte": -450,
-      "vida": "c. 515 - c. 450 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela eleática",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "jenofanes"
-      ],
-      "obras": []
-    },
-    {
-      "id": "anaxagoras",
-      "nombre": "Anaxágoras",
-      "nacimiento": -500,
-      "muerte": -428,
-      "vida": "c. 500 - c. 428 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Pluralistas",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "anaximenes"
-      ],
-      "obras": []
-    },
-    {
-      "id": "empedocles",
-      "nombre": "Empédocles",
-      "nacimiento": -494,
-      "muerte": -434,
-      "vida": "c. 494 - c. 434 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Pluralistas",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "parmenides",
-        "pitagoras"
-      ],
-      "obras": []
-    },
-    {
-      "id": "protagoras",
-      "nombre": "Protágoras",
-      "nacimiento": -490,
-      "muerte": -420,
-      "vida": "c. 490 - c. 420 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Sofística",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
-      "obras": []
-    },
-    {
-      "id": "zenon-de-elea",
-      "nombre": "Zenón de Elea",
-      "nacimiento": -490,
-      "muerte": -430,
-      "vida": "c. 490 - c. 430 a.C.",
-      "epoca": "Grecia arcaica",
-      "escuela": "Escuela eleática",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "parmenides"
-      ],
-      "obras": []
-    },
-    {
-      "id": "gorgias",
-      "nombre": "Gorgias",
-      "nacimiento": -487,
-      "muerte": -376,
-      "vida": "c. 487 - c. 376 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Sofística",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "empedocles"
-      ],
-      "obras": []
-    },
-    {
       "id": "socrates",
       "nombre": "Sócrates",
       "nacimiento": -470,
@@ -182,54 +11,7 @@
       "escuela": null,
       "leido": true,
       "resumen": "Ateniense, hijo de un escultor y de una partera (de ahí su imagen de la «mayéutica»: ayudar a dar a luz ideas). Sirvió como hoplita en Potidea, Delio y Anfípolis. Pasó la vida conversando en el ágora, las palestras y las casas, sin cobrar y sin escribir nada. En el 399 a.C. fue acusado de impiedad y de corromper a los jóvenes, condenado a muerte y ejecutado con cicuta.",
-      "influencias": [
-        "anaxagoras"
-      ],
-      "obras": []
-    },
-    {
-      "id": "democrito",
-      "nombre": "Demócrito",
-      "nacimiento": -460,
-      "muerte": -370,
-      "vida": "c. 460 - c. 370 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Atomismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "leucipo"
-      ],
-      "obras": []
-    },
-    {
-      "id": "antistenes",
-      "nombre": "Antístenes",
-      "nacimiento": -445,
-      "muerte": -365,
-      "vida": "c. 445 - c. 365 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Cinismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "socrates"
-      ],
-      "obras": []
-    },
-    {
-      "id": "aristipo-de-cirene",
-      "nombre": "Aristipo de Cirene",
-      "nacimiento": -435,
-      "muerte": -356,
-      "vida": "c. 435 - c. 356 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Cirenaicos",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "socrates"
-      ],
+      "influencias": [],
       "obras": []
     },
     {
@@ -243,10 +25,7 @@
       "leido": true,
       "resumen": "Ateniense de familia aristocrática (Critias y Cármides eran parientes suyos). Fue discípulo de Sócrates, y la condena de su maestro en el 399 a.C. le apartó de la política. Viajó a Italia y Sicilia, donde trató con pitagóricos y fracasó tres veces en sus intentos de influir en los tiranos de Siracusa. Hacia el 387 a.C. fundó en Atenas la Academia, la primera escuela filosófica estable, donde estudió Aristóteles durante veinte años. Escribió casi siempre en forma de diálogo, con Sócrates como protagonista y sin hablar nunca en primera persona.",
       "influencias": [
-        "socrates",
-        "parmenides",
-        "heraclito",
-        "pitagoras"
+        "socrates"
       ],
       "obras": [
         "apologia-de-socrates",
@@ -261,21 +40,6 @@
         "protagoras",
         "fedon"
       ]
-    },
-    {
-      "id": "diogenes-de-sinope",
-      "nombre": "Diógenes de Sinope",
-      "nacimiento": -412,
-      "muerte": -323,
-      "vida": "c. 412 - 323 a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Cinismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "antistenes"
-      ],
-      "obras": []
     },
     {
       "id": "aristoteles",
@@ -293,111 +57,16 @@
       "obras": []
     },
     {
-      "id": "pirron",
-      "nombre": "Pirrón",
-      "nacimiento": -360,
-      "muerte": -270,
-      "vida": "c. 360 - c. 270 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Escepticismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "democrito"
-      ],
-      "obras": []
-    },
-    {
-      "id": "epicuro",
-      "nombre": "Epicuro",
-      "nacimiento": -341,
-      "muerte": -270,
-      "vida": "341 - 270 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Epicureísmo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "democrito",
-        "aristipo-de-cirene"
-      ],
-      "obras": []
-    },
-    {
-      "id": "zenon-de-citio",
-      "nombre": "Zenón de Citio",
-      "nacimiento": -334,
-      "muerte": -262,
-      "vida": "c. 334 - c. 262 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Estoicismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "socrates",
-        "heraclito"
-      ],
-      "obras": []
-    },
-    {
-      "id": "cleantes",
-      "nombre": "Cleantes",
-      "nacimiento": -331,
-      "muerte": -232,
-      "vida": "331 - 232 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Estoicismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "zenon-de-citio"
-      ],
-      "obras": []
-    },
-    {
-      "id": "crisipo",
-      "nombre": "Crisipo",
-      "nacimiento": -279,
-      "muerte": -206,
-      "vida": "c. 279 - c. 206 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Estoicismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "zenon-de-citio",
-        "cleantes"
-      ],
-      "obras": []
-    },
-    {
-      "id": "lucrecio",
-      "nombre": "Lucrecio",
-      "nacimiento": -99,
-      "muerte": -55,
-      "vida": "c. 99 - c. 55 a.C.",
-      "epoca": "Helenismo",
-      "escuela": "Epicureísmo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "epicuro"
-      ],
-      "obras": []
-    },
-    {
-      "id": "epicteto",
-      "nombre": "Epicteto",
-      "nacimiento": 50,
-      "muerte": 135,
-      "vida": "c. 50 - c. 135 d.C.",
+      "id": "seneca",
+      "nombre": "Séneca",
+      "nacimiento": -4,
+      "muerte": 65,
+      "vida": "c. 4 a.C. - 65 d.C.",
       "epoca": "Imperio romano",
       "escuela": "Estoicismo",
       "leido": false,
       "resumen": null,
-      "influencias": [
-        "crisipo"
-      ],
+      "influencias": [],
       "obras": []
     },
     {
@@ -410,55 +79,7 @@
       "escuela": "Estoicismo",
       "leido": false,
       "resumen": null,
-      "influencias": [
-        "epicteto"
-      ],
-      "obras": []
-    },
-    {
-      "id": "sexto-empirico",
-      "nombre": "Sexto Empírico",
-      "nacimiento": 160,
-      "muerte": 210,
-      "vida": "c. 160 - c. 210 d.C.",
-      "epoca": "Imperio romano",
-      "escuela": "Escepticismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "pirron"
-      ],
-      "obras": []
-    },
-    {
-      "id": "plotino",
-      "nombre": "Plotino",
-      "nacimiento": 205,
-      "muerte": 270,
-      "vida": "c. 205 - 270 d.C.",
-      "epoca": "Antigüedad tardía",
-      "escuela": "Neoplatonismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "platon",
-        "aristoteles"
-      ],
-      "obras": []
-    },
-    {
-      "id": "porfirio",
-      "nombre": "Porfirio",
-      "nacimiento": 234,
-      "muerte": 305,
-      "vida": "c. 234 - c. 305 d.C.",
-      "epoca": "Antigüedad tardía",
-      "escuela": "Neoplatonismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "plotino"
-      ],
+      "influencias": [],
       "obras": []
     },
     {
@@ -472,103 +93,7 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "platon",
-        "plotino"
-      ],
-      "obras": []
-    },
-    {
-      "id": "boecio",
-      "nombre": "Boecio",
-      "nacimiento": 480,
-      "muerte": 524,
-      "vida": "c. 480 - 524 d.C.",
-      "epoca": "Antigüedad tardía",
-      "escuela": "Filosofía cristiana",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "platon",
-        "aristoteles"
-      ],
-      "obras": []
-    },
-    {
-      "id": "juan-escoto-erigena",
-      "nombre": "Juan Escoto Erígena",
-      "nacimiento": 810,
-      "muerte": 877,
-      "vida": "c. 810 - c. 877",
-      "epoca": "Edad Media",
-      "escuela": "Escolástica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "plotino",
-        "san-agustin"
-      ],
-      "obras": []
-    },
-    {
-      "id": "al-farabi",
-      "nombre": "Al-Farabi",
-      "nacimiento": 872,
-      "muerte": 950,
-      "vida": "c. 872 - 950",
-      "epoca": "Edad Media",
-      "escuela": "Filosofía islámica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "aristoteles",
-        "plotino"
-      ],
-      "obras": []
-    },
-    {
-      "id": "avicena",
-      "nombre": "Avicena",
-      "nacimiento": 980,
-      "muerte": 1037,
-      "vida": "980 - 1037",
-      "epoca": "Edad Media",
-      "escuela": "Filosofía islámica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "aristoteles",
-        "al-farabi"
-      ],
-      "obras": []
-    },
-    {
-      "id": "anselmo-de-canterbury",
-      "nombre": "Anselmo de Canterbury",
-      "nacimiento": 1033,
-      "muerte": 1109,
-      "vida": "1033 - 1109",
-      "epoca": "Edad Media",
-      "escuela": "Escolástica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "san-agustin",
-        "boecio"
-      ],
-      "obras": []
-    },
-    {
-      "id": "pedro-abelardo",
-      "nombre": "Pedro Abelardo",
-      "nacimiento": 1079,
-      "muerte": 1142,
-      "vida": "1079 - 1142",
-      "epoca": "Edad Media",
-      "escuela": "Escolástica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "boecio"
+        "platon"
       ],
       "obras": []
     },
@@ -598,8 +123,7 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "aristoteles",
-        "avicena"
+        "aristoteles"
       ],
       "obras": []
     },
@@ -616,53 +140,9 @@
       "influencias": [
         "aristoteles",
         "san-agustin",
-        "averroes"
+        "averroes",
+        "maimonides"
       ],
-      "obras": []
-    },
-    {
-      "id": "juan-duns-escoto",
-      "nombre": "Juan Duns Escoto",
-      "nacimiento": 1266,
-      "muerte": 1308,
-      "vida": "c. 1266 - 1308",
-      "epoca": "Edad Media",
-      "escuela": "Escolástica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "aristoteles",
-        "san-agustin"
-      ],
-      "obras": []
-    },
-    {
-      "id": "guillermo-de-ockham",
-      "nombre": "Guillermo de Ockham",
-      "nacimiento": 1287,
-      "muerte": 1347,
-      "vida": "c. 1287 - 1347",
-      "epoca": "Edad Media",
-      "escuela": "Escolástica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "aristoteles",
-        "juan-duns-escoto"
-      ],
-      "obras": []
-    },
-    {
-      "id": "nicolas-de-cusa",
-      "nombre": "Nicolás de Cusa",
-      "nacimiento": 1401,
-      "muerte": 1464,
-      "vida": "1401 - 1464",
-      "epoca": "Renacimiento",
-      "escuela": "Platonismo renacentista",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
       "obras": []
     },
     {
@@ -679,21 +159,6 @@
       "obras": []
     },
     {
-      "id": "tomas-moro",
-      "nombre": "Tomás Moro",
-      "nacimiento": 1478,
-      "muerte": 1535,
-      "vida": "1478 - 1535",
-      "epoca": "Renacimiento",
-      "escuela": "Humanismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "platon"
-      ],
-      "obras": []
-    },
-    {
       "id": "montaigne",
       "nombre": "Montaigne",
       "nacimiento": 1533,
@@ -704,38 +169,8 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "sexto-empirico",
-        "lucrecio"
+        "seneca"
       ],
-      "obras": []
-    },
-    {
-      "id": "giordano-bruno",
-      "nombre": "Giordano Bruno",
-      "nacimiento": 1548,
-      "muerte": 1600,
-      "vida": "1548 - 1600",
-      "epoca": "Renacimiento",
-      "escuela": "Platonismo renacentista",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "nicolas-de-cusa",
-        "plotino"
-      ],
-      "obras": []
-    },
-    {
-      "id": "francis-bacon",
-      "nombre": "Francis Bacon",
-      "nacimiento": 1561,
-      "muerte": 1626,
-      "vida": "1561 - 1626",
-      "epoca": "Edad Moderna",
-      "escuela": "Empirismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
       "obras": []
     },
     {
@@ -748,9 +183,7 @@
       "escuela": "Empirismo",
       "leido": false,
       "resumen": null,
-      "influencias": [
-        "francis-bacon"
-      ],
+      "influencias": [],
       "obras": []
     },
     {
@@ -779,7 +212,6 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "francis-bacon",
         "descartes"
       ],
       "obras": []
@@ -797,7 +229,8 @@
       "influencias": [
         "descartes",
         "hobbes",
-        "maimonides"
+        "maimonides",
+        "maquiavelo"
       ],
       "obras": []
     },
@@ -882,37 +315,6 @@
       "obras": []
     },
     {
-      "id": "fichte",
-      "nombre": "Fichte",
-      "nacimiento": 1762,
-      "muerte": 1814,
-      "vida": "1762 - 1814",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Idealismo alemán",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant"
-      ],
-      "obras": []
-    },
-    {
-      "id": "schleiermacher",
-      "nombre": "Schleiermacher",
-      "nacimiento": 1768,
-      "muerte": 1834,
-      "vida": "1768 - 1834",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Hermenéutica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "platon"
-      ],
-      "obras": []
-    },
-    {
       "id": "hegel",
       "nombre": "Hegel",
       "nacimiento": 1770,
@@ -924,24 +326,6 @@
       "resumen": null,
       "influencias": [
         "kant",
-        "fichte",
-        "spinoza"
-      ],
-      "obras": []
-    },
-    {
-      "id": "schelling",
-      "nombre": "Schelling",
-      "nacimiento": 1775,
-      "muerte": 1854,
-      "vida": "1775 - 1854",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Idealismo alemán",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "fichte",
         "spinoza"
       ],
       "obras": []
@@ -959,21 +343,6 @@
       "influencias": [
         "kant",
         "platon"
-      ],
-      "obras": []
-    },
-    {
-      "id": "feuerbach",
-      "nombre": "Feuerbach",
-      "nacimiento": 1804,
-      "muerte": 1872,
-      "vida": "1804 - 1872",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Jóvenes hegelianos",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "hegel"
       ],
       "obras": []
     },
@@ -1004,56 +373,7 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "hegel",
-        "feuerbach"
-      ],
-      "obras": []
-    },
-    {
-      "id": "brentano",
-      "nombre": "Brentano",
-      "nacimiento": 1838,
-      "muerte": 1917,
-      "vida": "1838 - 1917",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Psicología descriptiva",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "aristoteles",
-        "santo-tomas-de-aquino"
-      ],
-      "obras": []
-    },
-    {
-      "id": "peirce",
-      "nombre": "Peirce",
-      "nacimiento": 1839,
-      "muerte": 1914,
-      "vida": "1839 - 1914",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Pragmatismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "juan-duns-escoto"
-      ],
-      "obras": []
-    },
-    {
-      "id": "james",
-      "nombre": "James",
-      "nacimiento": 1842,
-      "muerte": 1910,
-      "vida": "1842 - 1910",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Pragmatismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "peirce",
-        "hume"
+        "hegel"
       ],
       "obras": []
     },
@@ -1068,56 +388,38 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "heraclito",
         "schopenhauer"
       ],
       "obras": []
     },
     {
-      "id": "frege",
-      "nombre": "Frege",
-      "nacimiento": 1848,
-      "muerte": 1925,
-      "vida": "1848 - 1925",
+      "id": "unamuno",
+      "nombre": "Unamuno",
+      "nacimiento": 1864,
+      "muerte": 1936,
+      "vida": "1864 - 1936",
       "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía analítica",
+      "escuela": "Existencialismo",
       "leido": false,
       "resumen": null,
       "influencias": [
-        "leibniz",
-        "kant"
+        "kierkegaard"
       ],
       "obras": []
     },
     {
-      "id": "husserl",
-      "nombre": "Husserl",
-      "nacimiento": 1859,
-      "muerte": 1938,
-      "vida": "1859 - 1938",
+      "id": "ortega-y-gasset",
+      "nombre": "Ortega y Gasset",
+      "nacimiento": 1883,
+      "muerte": 1955,
+      "vida": "1883 - 1955",
       "epoca": "Edad Contemporánea",
-      "escuela": "Fenomenología",
+      "escuela": "Raciovitalismo",
       "leido": false,
       "resumen": null,
       "influencias": [
-        "brentano",
-        "descartes"
-      ],
-      "obras": []
-    },
-    {
-      "id": "russell",
-      "nombre": "Russell",
-      "nacimiento": 1872,
-      "muerte": 1970,
-      "vida": "1872 - 1970",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía analítica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "leibniz",
-        "frege"
+        "kant",
+        "nietzsche"
       ],
       "obras": []
     },
@@ -1132,93 +434,9 @@
       "leido": false,
       "resumen": null,
       "influencias": [
-        "husserl",
         "nietzsche",
-        "kierkegaard"
-      ],
-      "obras": []
-    },
-    {
-      "id": "wittgenstein",
-      "nombre": "Wittgenstein",
-      "nacimiento": 1889,
-      "muerte": 1951,
-      "vida": "1889 - 1951",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía analítica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "frege",
-        "russell",
-        "schopenhauer"
-      ],
-      "obras": []
-    },
-    {
-      "id": "horkheimer",
-      "nombre": "Horkheimer",
-      "nacimiento": 1895,
-      "muerte": 1973,
-      "vida": "1895 - 1973",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Escuela de Frankfurt",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "hegel",
-        "marx",
-        "schopenhauer"
-      ],
-      "obras": []
-    },
-    {
-      "id": "gadamer",
-      "nombre": "Gadamer",
-      "nacimiento": 1900,
-      "muerte": 2002,
-      "vida": "1900 - 2002",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Hermenéutica",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "heidegger",
-        "husserl",
-        "platon"
-      ],
-      "obras": []
-    },
-    {
-      "id": "popper",
-      "nombre": "Popper",
-      "nacimiento": 1902,
-      "muerte": 1994,
-      "vida": "1902 - 1994",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía de la ciencia",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "hume"
-      ],
-      "obras": []
-    },
-    {
-      "id": "adorno",
-      "nombre": "Adorno",
-      "nacimiento": 1903,
-      "muerte": 1969,
-      "vida": "1903 - 1969",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Escuela de Frankfurt",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "hegel",
-        "marx",
-        "nietzsche"
+        "kierkegaard",
+        "aristoteles"
       ],
       "obras": []
     },
@@ -1234,7 +452,6 @@
       "resumen": null,
       "influencias": [
         "heidegger",
-        "husserl",
         "hegel"
       ],
       "obras": []
@@ -1273,117 +490,19 @@
       "obras": []
     },
     {
-      "id": "merleau-ponty",
-      "nombre": "Merleau-Ponty",
-      "nacimiento": 1908,
-      "muerte": 1961,
-      "vida": "1908 - 1961",
+      "id": "camus",
+      "nombre": "Camus",
+      "nacimiento": 1913,
+      "muerte": 1960,
+      "vida": "1913 - 1960",
       "epoca": "Edad Contemporánea",
-      "escuela": "Fenomenología",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "husserl",
-        "heidegger",
-        "sartre"
-      ],
-      "obras": []
-    },
-    {
-      "id": "rawls",
-      "nombre": "Rawls",
-      "nacimiento": 1921,
-      "muerte": 2002,
-      "vida": "1921 - 2002",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía política",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "locke",
-        "rousseau",
-        "hobbes"
-      ],
-      "obras": []
-    },
-    {
-      "id": "kuhn",
-      "nombre": "Kuhn",
-      "nacimiento": 1922,
-      "muerte": 1996,
-      "vida": "1922 - 1996",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Filosofía de la ciencia",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "kant",
-        "wittgenstein"
-      ],
-      "obras": []
-    },
-    {
-      "id": "deleuze",
-      "nombre": "Deleuze",
-      "nacimiento": 1925,
-      "muerte": 1995,
-      "vida": "1925 - 1995",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Postestructuralismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "spinoza",
-        "nietzsche"
-      ],
-      "obras": []
-    },
-    {
-      "id": "foucault",
-      "nombre": "Foucault",
-      "nacimiento": 1926,
-      "muerte": 1984,
-      "vida": "1926 - 1984",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Postestructuralismo",
+      "escuela": "Absurdismo",
       "leido": false,
       "resumen": null,
       "influencias": [
         "nietzsche",
-        "heidegger",
-        "marx"
+        "kierkegaard"
       ],
-      "obras": []
-    },
-    {
-      "id": "derrida",
-      "nombre": "Derrida",
-      "nacimiento": 1930,
-      "muerte": 2004,
-      "vida": "1930 - 2004",
-      "epoca": "Edad Contemporánea",
-      "escuela": "Postestructuralismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [
-        "heidegger",
-        "husserl",
-        "nietzsche"
-      ],
-      "obras": []
-    },
-    {
-      "id": "leucipo",
-      "nombre": "Leucipo",
-      "nacimiento": null,
-      "muerte": null,
-      "vida": "siglo V a.C.",
-      "epoca": "Grecia clásica",
-      "escuela": "Atomismo",
-      "leido": false,
-      "resumen": null,
-      "influencias": [],
       "obras": []
     }
   ],
