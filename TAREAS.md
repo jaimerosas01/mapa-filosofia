@@ -15,8 +15,8 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T07 | Ficha lateral y búsqueda | Antigravity | hecha | T04, T05 |
 | T08 | Accesibilidad y móvil | OpenCode | hecha | T07 |
 | T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
-| T11 | Rediseño «Mando» | Claude Code (nube) | en revisión | T10 |
-| T09 | Revisión completa y publicación | Claude Code | pendiente | todas |
+| T11 | Rediseño «Mando» | Claude Code (nube) | hecha | T10 |
+| T09 | Revisión completa y publicación | Claude Code | hecha | todas |
 
 T05 va después de T04 porque comparten `web/index.html`.
 
