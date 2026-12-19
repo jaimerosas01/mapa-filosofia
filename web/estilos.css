@@ -209,7 +209,7 @@ input {
 
 .cabecera-controles {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 10px;
 }
@@ -1731,10 +1731,6 @@ button.tarjeta-inicio:focus-visible {
   .cabecera-marca,
   .cabecera-controles {
     width: 100%;
-  }
-
-  .cabecera-controles {
-    flex-wrap: nowrap;
   }
 
   .busqueda-caja {

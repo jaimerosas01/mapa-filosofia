@@ -171,7 +171,7 @@
     const input = crearHtml("input", "busqueda-input");
     input.type = "search";
     input.id = "campo-busqueda";
-    input.placeholder = "Buscar autor, obra o concepto…";
+    input.placeholder = "Autor, obra o concepto";
     input.autocomplete = "off";
     input.spellcheck = false;
     input.setAttribute("role", "combobox");

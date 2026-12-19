@@ -93,8 +93,12 @@
         .map((id) => datos.autoresPorId.get(id))
         .filter(Boolean);
       const puntos = influyoEn.length + leInfluyeron.length;
-      if (puntos > 0 && (!sugerencia || puntos > sugerencia.puntos)) {
-        sugerencia = { autor: a, influyoEn, leInfluyeron, puntos };
+      if (puntos === 0) continue;
+      // Desempate: primero quien continúa a los leídos y, entre ellos, el más influyente.
+      const orden = [puntos, leInfluyeron.length, (influidosPor.get(a.id) || []).length];
+      const i = sugerencia ? orden.findIndex((v, k) => v !== sugerencia.orden[k]) : 0;
+      if (!sugerencia || (i >= 0 && orden[i] > sugerencia.orden[i])) {
+        sugerencia = { autor: a, influyoEn, leInfluyeron, orden };
       }
     }
 
