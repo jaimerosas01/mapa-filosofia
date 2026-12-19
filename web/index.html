@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Línea temporal y grafo de influencias de la historia de la filosofía, de los presocráticos al siglo XX.">
+  <meta name="description" content="Línea temporal y grafo de influencias de la historia de la filosofía, de Sócrates al siglo XX.">
   <meta name="color-scheme" content="light dark">
   <title>Mapa de la historia de la filosofía</title>
   <script>
@@ -210,17 +210,7 @@
 
       window.MapaDatos.cargarDatos()
         .then((datos) => {
-          const leidos = datos.autores.filter((a) => Boolean(a.leido)).length;
-          const canon = datos.autores.length - leidos;
-          const numObras = datos.obras.length;
-          resumen.textContent =
-            leidos +
-            (leidos === 1 ? " autor leído" : " autores leídos") +
-            " · " +
-            canon +
-            " en el canon · " +
-            numObras +
-            (numObras === 1 ? " obra" : " obras");
+          resumen.hidden = true;
 
           pieOrigen.textContent =
             "Fuente: " +
@@ -232,7 +222,6 @@
           let vistaActual = null;
           let linea = null;
           let grafo = null;
-          let inicio = null;
 
           function asegurarLinea() {
             if (linea) return linea;
@@ -301,18 +290,9 @@
             if (esGrafo) {
               grafo.mostrar();
             }
-            if (cambia && nombre === "inicio" && inicio) {
-              inicio.entrar();
-            }
           }
 
-          inicio = window.MapaInicio.crearInicio(vistas.inicio, datos, {
-            irAVista(nombre) {
-              activarVista(nombre);
-              const p = pestanas.find((x) => x.nombre === nombre);
-              if (p) p.boton.focus();
-            },
-          });
+          window.MapaInicio.crearInicio(vistas.inicio, datos);
 
           function activarPestana(indice, enfocar) {
             const p = pestanas[indice];

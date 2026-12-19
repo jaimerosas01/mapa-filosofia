@@ -1,162 +1,5 @@
 [
   {
-    "id": "tales-de-mileto",
-    "nombre": "Tales de Mileto",
-    "nacimiento": -624,
-    "muerte": -546,
-    "vida": "c. 624 - c. 546 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela de Mileto",
-    "influencias": []
-  },
-  {
-    "id": "anaximandro",
-    "nombre": "Anaximandro",
-    "nacimiento": -610,
-    "muerte": -546,
-    "vida": "c. 610 - c. 546 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela de Mileto",
-    "influencias": [
-      "tales-de-mileto"
-    ]
-  },
-  {
-    "id": "anaximenes",
-    "nombre": "Anaxímenes",
-    "nacimiento": -586,
-    "muerte": -526,
-    "vida": "c. 586 - c. 526 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela de Mileto",
-    "influencias": [
-      "anaximandro"
-    ]
-  },
-  {
-    "id": "pitagoras",
-    "nombre": "Pitágoras",
-    "nacimiento": -570,
-    "muerte": -495,
-    "vida": "c. 570 - c. 495 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Pitagorismo",
-    "influencias": []
-  },
-  {
-    "id": "heraclito",
-    "nombre": "Heráclito",
-    "nacimiento": -540,
-    "muerte": -480,
-    "vida": "c. 540 - c. 480 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela de Éfeso",
-    "influencias": []
-  },
-  {
-    "id": "jenofanes",
-    "nombre": "Jenófanes",
-    "nacimiento": -570,
-    "muerte": -475,
-    "vida": "c. 570 - c. 475 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela eleática",
-    "influencias": []
-  },
-  {
-    "id": "parmenides",
-    "nombre": "Parménides",
-    "nacimiento": -515,
-    "muerte": -450,
-    "vida": "c. 515 - c. 450 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela eleática",
-    "influencias": [
-      "jenofanes"
-    ]
-  },
-  {
-    "id": "zenon-de-elea",
-    "nombre": "Zenón de Elea",
-    "nacimiento": -490,
-    "muerte": -430,
-    "vida": "c. 490 - c. 430 a.C.",
-    "epoca": "Grecia arcaica",
-    "escuela": "Escuela eleática",
-    "influencias": [
-      "parmenides"
-    ]
-  },
-  {
-    "id": "empedocles",
-    "nombre": "Empédocles",
-    "nacimiento": -494,
-    "muerte": -434,
-    "vida": "c. 494 - c. 434 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Pluralistas",
-    "influencias": [
-      "parmenides",
-      "pitagoras"
-    ]
-  },
-  {
-    "id": "anaxagoras",
-    "nombre": "Anaxágoras",
-    "nacimiento": -500,
-    "muerte": -428,
-    "vida": "c. 500 - c. 428 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Pluralistas",
-    "influencias": [
-      "anaximenes"
-    ]
-  },
-  {
-    "id": "leucipo",
-    "nombre": "Leucipo",
-    "nacimiento": null,
-    "muerte": null,
-    "vida": "siglo V a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Atomismo",
-    "influencias": []
-  },
-  {
-    "id": "democrito",
-    "nombre": "Demócrito",
-    "nacimiento": -460,
-    "muerte": -370,
-    "vida": "c. 460 - c. 370 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Atomismo",
-    "influencias": [
-      "leucipo"
-    ]
-  },
-  {
-    "id": "protagoras",
-    "nombre": "Protágoras",
-    "nacimiento": -490,
-    "muerte": -420,
-    "vida": "c. 490 - c. 420 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Sofística",
-    "influencias": []
-  },
-  {
-    "id": "gorgias",
-    "nombre": "Gorgias",
-    "nacimiento": -487,
-    "muerte": -376,
-    "vida": "c. 487 - c. 376 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Sofística",
-    "influencias": [
-      "empedocles"
-    ]
-  },
-  {
     "id": "socrates",
     "nombre": "Sócrates",
     "nacimiento": -470,
@@ -167,30 +10,6 @@
     "influencias": []
   },
   {
-    "id": "antistenes",
-    "nombre": "Antístenes",
-    "nacimiento": -445,
-    "muerte": -365,
-    "vida": "c. 445 - c. 365 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Cinismo",
-    "influencias": [
-      "socrates"
-    ]
-  },
-  {
-    "id": "aristipo-de-cirene",
-    "nombre": "Aristipo de Cirene",
-    "nacimiento": -435,
-    "muerte": -356,
-    "vida": "c. 435 - c. 356 a.C.",
-    "epoca": "Grecia clásica",
-    "escuela": "Cirenaicos",
-    "influencias": [
-      "socrates"
-    ]
-  },
-  {
     "id": "platon",
     "nombre": "Platón",
     "nacimiento": -428,
@@ -199,9 +18,7 @@
     "epoca": "Grecia clásica",
     "escuela": "Academia",
     "influencias": [
-      "socrates",
-      "heraclito",
-      "parmenides"
+      "socrates"
     ]
   },
   {
@@ -212,9 +29,7 @@
     "vida": "c. 412 - 323 a.C.",
     "epoca": "Grecia clásica",
     "escuela": "Cinismo",
-    "influencias": [
-      "antistenes"
-    ]
+    "influencias": []
   },
   {
     "id": "aristoteles",
@@ -236,10 +51,7 @@
     "vida": "341 - 270 a.C.",
     "epoca": "Helenismo",
     "escuela": "Epicureísmo",
-    "influencias": [
-      "democrito",
-      "aristipo-de-cirene"
-    ]
+    "influencias": []
   },
   {
     "id": "zenon-de-citio",
@@ -250,8 +62,7 @@
     "epoca": "Helenismo",
     "escuela": "Estoicismo",
     "influencias": [
-      "socrates",
-      "heraclito"
+      "socrates"
     ]
   },
   {
@@ -296,9 +107,7 @@
     "vida": "c. 360 - c. 270 a.C.",
     "epoca": "Helenismo",
     "escuela": "Escepticismo",
-    "influencias": [
-      "democrito"
-    ]
+    "influencias": []
   },
   {
     "id": "lucrecio",
@@ -935,7 +744,6 @@
     "epoca": "Edad Contemporánea",
     "escuela": "Vitalismo",
     "influencias": [
-      "heraclito",
       "schopenhauer"
     ]
   },

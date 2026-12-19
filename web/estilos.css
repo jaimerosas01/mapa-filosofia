@@ -35,7 +35,6 @@
 
   --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
   --muelle: cubic-bezier(0.3, 1.4, 0.5, 1);
-  --radio-tesela: 28px;
   --radio-tarjeta: 24px;
   --margen: 40px;
   --alto-dock: 120px;
@@ -192,10 +191,10 @@ input {
 
 .titulo {
   margin: 0;
-  font-size: clamp(52px, 8.2vw, 112px);
+  font-size: clamp(40px, 5vw, 64px);
   font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.92;
+  letter-spacing: -0.045em;
+  line-height: 1;
   /* Compensa el espaciado negativo para que la última letra no se corte */
   padding-right: 0.06em;
 }
@@ -431,238 +430,171 @@ input {
   overflow: hidden;
 }
 
-/* ---------- Inicio: rejilla bento ---------- */
-
-.inicio-cabecera {
-  margin: 4px 0 18px;
-}
-
-.bento {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(200px, auto);
-  grid-template-areas:
-    "a a o c"
-    "a a l l"
-    "r i s s";
-  gap: 16px;
-}
-
-.tesela,
-.tarjeta-inicio {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  min-width: 0;
-  padding: 28px;
-  border-radius: var(--radio-tesela);
-  text-align: left;
-  text-decoration: none;
-  overflow: hidden;
-}
-
-.tesela {
-  border: none;
-  background: var(--relleno);
-  color: var(--tinta);
-}
-
-.tarjeta-inicio {
-  background: var(--superficie);
-  border: 1px solid var(--contorno);
-  border-radius: var(--radio-tarjeta);
-  color: var(--texto);
-}
-
-button.tesela,
-button.tarjeta-inicio {
-  appearance: none;
-  cursor: pointer;
-  transition: transform 260ms var(--muelle), box-shadow 260ms ease;
-}
-
-@media (hover: hover) {
-  button.tesela:hover,
-  button.tarjeta-inicio:hover {
-    transform: translateY(-4px) scale(1.012);
-    box-shadow: var(--sombra-flotante);
-  }
-}
-
-button.tesela:focus-visible,
-button.tarjeta-inicio:focus-visible {
-  outline: 3px solid var(--texto);
-  outline-offset: 3px;
-}
-
+/* Color de cada dominio */
 .dominio-autores { --relleno: var(--autores-relleno); --tinta: var(--autores-tinta); --acento: var(--autores-acento); --color-dominio: var(--autores-relleno); }
 .dominio-obras { --relleno: var(--obras-relleno); --tinta: var(--obras-tinta); --acento: var(--obras-acento); --color-dominio: var(--obras-relleno); }
 .dominio-conceptos { --relleno: var(--conceptos-relleno); --tinta: var(--conceptos-tinta); --acento: var(--conceptos-acento); --color-dominio: var(--conceptos-relleno); }
 .dominio-influencias { --relleno: var(--influencias-relleno); --tinta: var(--influencias-tinta); --acento: var(--influencias-acento); --color-dominio: var(--influencias-relleno); }
 .dominio-ramas { --relleno: var(--ramas-relleno); --tinta: var(--ramas-tinta); --acento: var(--ramas-acento); --color-dominio: var(--ramas-relleno); }
 
-.tesela-gigante {
-  padding: 32px;
-}
+/* ---------- Inicio ---------- */
 
-.tesela-cab {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tesela-etiqueta {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.tesela-flecha {
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.tesela-cifra {
-  display: block;
-  font-size: clamp(60px, 5.4vw, 80px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
-
-.tesela-gigante .tesela-cifra {
-  font-size: clamp(88px, 9.4vw, 120px);
-}
-
-.tesela-total {
-  font-size: 0.42em;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.tesela-contexto {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.tesela-pista {
-  position: relative;
-  height: 12px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tinta) 22%, transparent);
-  overflow: hidden;
-}
-
-.tesela-pista-relleno {
-  position: absolute;
-  inset: 0 auto 0 0;
-  min-width: 12px;
-  border-radius: inherit;
-  background: var(--tinta);
-}
-
-.tarjeta-marca {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--texto-2);
-}
-
-.tarjeta-marca::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  background: var(--relleno);
-}
-
-.tarjeta-titulo {
-  display: block;
-  font-size: clamp(30px, 3vw, 42px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  overflow-wrap: anywhere;
-}
-
-.tarjeta-sub {
-  display: block;
+.inicio {
+  display: grid;
+  gap: 56px;
   margin-top: 8px;
+}
+
+.inicio-rotulo {
+  margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: var(--acento);
-}
-
-.tarjeta-texto {
-  font-size: 15px;
+  letter-spacing: 0;
   color: var(--texto-2);
-  line-height: 1.45;
 }
 
-.estado-pastilla {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--superficie-2);
-  font-size: 13px;
+.inicio button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inicio button:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.inicio .inicio-portada {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  padding: clamp(28px, 5vw, 60px);
+  border-radius: 28px;
+  background: linear-gradient(130deg, #4a2aa8, #7340db 60%, #9a3fc4);
+  color: #fff;
+}
+
+.inicio-portada .inicio-rotulo {
+  color: #fff;
+}
+
+.inicio-pregunta {
+  max-width: 20ch;
+  font-size: clamp(32px, 5.4vw, 68px);
   font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
-.estado-pastilla.es-leyendo::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 2px solid var(--obras-acento);
+.inicio-pie {
+  font-size: 17px;
+  font-weight: 600;
 }
 
-.lista-ramas {
+.inicio-idea-cab {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.inicio .inicio-otra {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Alto mínimo: al cambiar de idea no salta lo de abajo */
+.inicio-idea-cuerpo {
+  min-height: 150px;
+  margin-top: 8px;
+}
+
+.inicio .inicio-idea-nombre {
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--conceptos-acento);
+}
+
+.inicio-idea-texto {
+  max-width: 60ch;
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.inicio-lista {
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.lista-ramas li {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tinta) 12%, transparent);
-  font-size: 13px;
+.inicio-lista li {
+  border-top: 1px solid var(--linea);
+}
+
+.inicio .inicio-fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 32px;
+  width: 100%;
+  padding: 18px 0;
+  border-radius: 8px;
+}
+
+.inicio-fila-pregunta {
+  font-size: 19px;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 
-/* Entrada escalonada al abrir Inicio */
-@keyframes entrada-tesela {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
+.inicio-fila-obra {
+  flex: none;
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.inicio-vacio {
+  margin: 0;
+  font-size: 19px;
+  color: var(--texto-2);
+}
+
+@media (hover: hover) {
+  .inicio-fila:hover .inicio-fila-pregunta,
+  .inicio-idea-nombre:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
-  to {
-    opacity: 1;
-    transform: none;
+  .inicio .inicio-otra:hover {
+    background: var(--superficie-2);
   }
 }
 
-.bento.entrando > * {
-  animation: entrada-tesela 520ms var(--muelle) both;
-  animation-delay: calc(var(--orden, 0) * 55ms);
+@media (max-width: 640px) {
+  .inicio {
+    gap: 40px;
+  }
+  .inicio .inicio-fila {
+    flex-direction: column;
+  }
 }
 
 /* ---------- Línea temporal ---------- */
@@ -1667,22 +1599,6 @@ button.tarjeta-inicio:focus-visible {
 
 /* ---------- Adaptación ---------- */
 
-@media (max-width: 1180px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "a a"
-      "o c"
-      "l l"
-      "r i"
-      "s s";
-  }
-
-  .tesela-gigante {
-    min-height: 320px;
-  }
-}
-
 @media (max-width: 959px) {
   :root {
     --margen: 24px;
@@ -1719,7 +1635,6 @@ button.tarjeta-inicio:focus-visible {
 @media (max-width: 640px) {
   :root {
     --margen: 16px;
-    --radio-tesela: 24px;
     --alto-dock: 92px;
   }
 
@@ -1776,19 +1691,8 @@ button.tarjeta-inicio:focus-visible {
     flex-wrap: wrap;
   }
 
-  .bento {
-    gap: 12px;
-  }
 
-  .tesela,
-  .tarjeta-inicio {
-    padding: 22px;
-  }
 
-  .tesela-gigante {
-    padding: 24px;
-    min-height: 260px;
-  }
 
   .linea-escuelas {
     flex: 0 0 112px;
@@ -1869,12 +1773,6 @@ button.tarjeta-inicio:focus-visible {
 
   .dock-boton:focus-visible .dock-nombre {
     transform: none;
-  }
-}
-
-@media (max-width: 400px) {
-  .tesela-cifra {
-    font-size: 54px;
   }
 }
 
