@@ -25,6 +25,7 @@ export function deOpenLibrary(respuesta, isbn) {
     anio: anioDe(d.publish_date),
     paginas: d.number_of_pages || null,
     idioma: IDIOMAS[idioma] || idioma || "",
+    portada: d.covers?.[0] > 0 ? `https://covers.openlibrary.org/b/id/${d.covers[0]}-M.jpg` : "",
   };
 }
 
@@ -39,6 +40,7 @@ export function deGoogle(respuesta) {
     anio: anioDe(v.publishedDate),
     paginas: v.pageCount || null,
     idioma: v.language || "",
+    portada: (v.imageLinks?.thumbnail || "").replace(/^http:/, "https:").replace("&edge=curl", ""),
   };
 }
 

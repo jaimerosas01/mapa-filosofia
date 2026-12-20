@@ -1,13 +1,15 @@
 import {
-  ESTADOS, aId, claveIsbn, escribirLibro, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo,
-  limpiarIsbn, obraNueva, resumenEstado,
+  ESTADOS, aId, claveIsbn, escribirLibro, estadisticas, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo,
+  limpiarIsbn, obraNueva, portadaDe, portadaValida, resumenEstado,
 } from "./modelo.js";
 import { almacenEjemplo, almacenGitHub } from "./almacen.js";
 import { buscarIsbn } from "./isbn.js";
+import { escanearIsbn } from "./escaner.js";
 import { EJEMPLO } from "./ejemplo.js";
 
 const yaml = window.jsyaml;
 const CLAVE_TOKEN = "biblioteca.token";
+const CLAVE_VISTA = "biblioteca.vista";
 const CREAR_TOKEN = "https://github.com/settings/personal-access-tokens/new?name=biblioteca&contents=write"
   + "&description=" + encodeURIComponent("Leer y guardar mis libros en biblioteca-datos");
 
@@ -21,6 +23,8 @@ let rotos = [];             // { id, error }
 let obrasMapa = [];         // las obras de ../datos.json: estado según Obsidian
 let sinGuardar = false;
 let hashActual = "";
+let vista = "lista";        // lista o estanteria
+try { if (localStorage.getItem(CLAVE_VISTA) === "estanteria") vista = "estanteria"; } catch { /* sin storage, la lista */ }
 const filtro = { texto: "", estado: "", area: "", autor: "", etiqueta: "" };
 
 // ---------- Utilidades ----------
@@ -145,15 +149,17 @@ function navegar() {
   try { id = decodeURIComponent(resto || ""); } catch { /* dirección mal escrita: no se encontrará */ }
   const entrada = libros.find((l) => l.id === id);
   $("resumen").textContent = cuenta(libros.length, "libro", "libros") + (esEjemplo ? " de ejemplo" : "");
-  for (const [boton, activo] of [["dock-libros", seccion !== "nuevo"], ["dock-nuevo", seccion === "nuevo"]]) {
+  for (const [boton, activo] of [["dock-libros", seccion !== "nuevo" && seccion !== "cifras"],
+    ["dock-cifras", seccion === "cifras"], ["dock-nuevo", seccion === "nuevo"]]) {
     $(boton).classList.toggle("activa", activo);
     if (activo) $(boton).setAttribute("aria-current", "page"); else $(boton).removeAttribute("aria-current");
   }
   if (seccion === "nuevo") pintarFormulario(null);
+  else if (seccion === "cifras") pintarCifras();
   else if (seccion === "libro" && entrada) pintarFicha(entrada);
   else if (seccion === "editar" && entrada) pintarFormulario(entrada);
   else pintarListado();
-  if (seccion === "libro" || seccion === "editar" || seccion === "nuevo") {
+  if (seccion === "libro" || seccion === "editar" || seccion === "nuevo" || seccion === "cifras") {
     window.scrollTo(0, 0);
     contenido.focus({ preventScroll: true });
   }
@@ -172,6 +178,34 @@ function tarjetaLibro({ id, libro }) {
       libro.prestado && el("span", {}, `Prestado a ${libro.prestado.a}`))));
 }
 
+/** La portada o, si no hay o no carga, una hecha con el título. */
+function portada(libro) {
+  const caja = el("span", { clase: "portada" });
+  const hecha = () => caja.replaceChildren(el("span", { clase: "portada-hecha", "aria-hidden": "true" },
+    el("span", { clase: "portada-titulo" }, libro.titulo), el("span", {}, libro.autores[0] || "")));
+  const src = portadaDe(libro);
+  if (src) caja.append(el("img", { src, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: hecha }));
+  else hecha();
+  return caja;
+}
+
+/** Un bloque por ubicación; si todos los libros están en la misma, sin título. */
+function estanteria(entradas) {
+  const baldas = new Map();
+  for (const e of entradas) {
+    const donde = e.libro.ubicacion || "";
+    if (!baldas.has(donde)) baldas.set(donde, []);
+    baldas.get(donde).push(e);
+  }
+  const orden = [...baldas].sort(([a], [b]) => (a === "") - (b === "") || a.localeCompare(b, "es", { numeric: true }));
+  return orden.map(([donde, suyos]) => el("section", { clase: "balda" },
+    orden.length > 1 && el("h2", {}, donde || "Sin ubicación"),
+    el("ul", { clase: "portadas" }, suyos.map(({ id, libro }) => el("li", {},
+      el("a", { clase: "tomo", href: `#libro/${encodeURIComponent(id)}` }, portada(libro),
+        el("span", { clase: "tomo-titulo" }, libro.titulo),
+        el("span", { clase: "tenue" }, mayuscula(resumenEstado(libro, obrasMapa).estado))))))));
+}
+
 function pintarListado() {
   document.title = "Biblioteca";
   if (!libros.length && !rotos.length) {
@@ -180,7 +214,7 @@ function pintarListado() {
       el("a", { clase: "boton principal-boton", href: "#nuevo" }, "Añadir el primero")));
     return;
   }
-  const lista = el("ul", { clase: "libros" });
+  const lista = el("div", { clase: "resultado" });
   const total = el("p", { clase: "total" });
   const limpiar = el("button", { type: "button", clase: "boton", onclick() {
     for (const clave of Object.keys(filtro)) filtro[clave] = "";
@@ -190,7 +224,7 @@ function pintarListado() {
   function refrescar() {
     const salen = filtrar(libros, filtro, obrasMapa);
     const filtrado = Object.values(filtro).some(Boolean);
-    lista.replaceChildren(...salen.map(tarjetaLibro));
+    lista.replaceChildren(...(vista === "lista" ? [el("ul", { clase: "libros" }, salen.map(tarjetaLibro))] : estanteria(salen)));
     total.textContent = !filtrado ? "" : salen.length ? `${salen.length} de ${cuenta(libros.length, "libro", "libros")}` : "Ningún libro coincide.";
     limpiar.hidden = !filtrado;
     anunciar(total.textContent);
@@ -205,6 +239,12 @@ function pintarListado() {
   }
   const iguales = (lista) => lista.map((v) => [v, v]);
 
+  const vistas = new Map();
+  const marcar = () => vistas.forEach((b, clave) => {
+    b.classList.toggle("activo", clave === vista);
+    b.setAttribute("aria-pressed", String(clave === vista));
+  });
+
   const buscador = el("input", {
     type: "search", clase: "buscador", placeholder: "Título, autor, obra, ISBN…", "aria-label": "Buscar libros",
     oninput() { filtro.texto = buscador.value; refrescar(); },
@@ -218,8 +258,20 @@ function pintarListado() {
       selector("area", "Área", iguales(valores("area"))),
       selector("autor", "Autor", iguales(valores("autores"))),
       selector("etiqueta", "Etiqueta", iguales(valores("etiquetas")))),
-    el("div", { clase: "total-fila" }, total, limpiar),
+    el("div", { clase: "total-fila" },
+      el("div", { clase: "capsula", role: "group", "aria-label": "Cómo verlos" },
+        [["lista", "Lista"], ["estanteria", "Estantería"]].map(([clave, nombre]) => {
+          const b = el("button", { type: "button", clase: "boton-ctl", onclick() {
+            vista = clave;
+            try { localStorage.setItem(CLAVE_VISTA, vista); } catch { /* sin storage, solo esta visita */ }
+            marcar();
+            refrescar();
+          } }, nombre);
+          vistas.set(clave, b);
+          return b;
+        })), total, limpiar),
     lista);
+  marcar();
   refrescar();
 }
 
@@ -252,11 +304,72 @@ function pintarFicha({ id, libro }) {
     ...libro.avisos.map((a) => el("p", { clase: "mensaje es-error" }, `En libros/${id}.md, ${a}.`)),
     el("article", { clase: "ficha-libro" },
       el("div", { clase: "ficha-cab" },
-        el("div", {}, el("h2", {}, libro.titulo), el("p", { clase: "ficha-autor" }, libro.autores.join(", "))),
+        portada(libro),
+        el("div", { clase: "ficha-titulos" }, el("h2", {}, libro.titulo), el("p", { clase: "ficha-autor" }, libro.autores.join(", "))),
         el("a", { clase: "boton principal-boton", href: `#editar/${encodeURIComponent(id)}` }, "Editar")),
       el("ul", { clase: "obras" }, obras),
       libro.notas && el("div", { clase: "notas" }, libro.notas),
       el("dl", { clase: "datos" }, datos.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, String(v)))))));
+}
+
+// ---------- Cifras ----------
+
+function duracion(meses) {
+  if (meses === null) return "";
+  const anios = Math.floor(meses / 12);
+  const resto = meses % 12;
+  if (!meses) return "Menos de un mes";
+  return [anios && cuenta(anios, "año", "años"), resto && cuenta(resto, "mes", "meses")].filter(Boolean).join(" y ");
+}
+
+const miles = (n) => n.toLocaleString("es-ES", { useGrouping: "always" });
+
+/** Barras horizontales de una sola serie, con su cifra escrita en cada fila. */
+function barras(filas) {
+  const maximo = Math.max(...filas.map((f) => f.n));
+  return el("ul", { clase: "barras" }, filas.map((f) => {
+    const relleno = el("span", { clase: "barra-relleno" });
+    relleno.style.width = `${(f.n / maximo) * 100}%`;
+    return el("li", {}, el("span", { clase: "barra-nombre" }, f.nombre),
+      el("span", { clase: "barra-pista", "aria-hidden": "true" }, f.n > 0 && relleno),
+      el("span", { clase: "barra-cifra" }, f.texto || String(f.n)));
+  }));
+}
+
+function grupoBarras(titulo, filas, nota) {
+  const TOPE = 8;
+  const resto = filas.slice(TOPE);
+  const visibles = filas.length > TOPE + 1
+    ? [...filas.slice(0, TOPE), { nombre: `Otros ${resto.length}`, n: resto.reduce((s, f) => s + f.n, 0) }] : filas;
+  return el("section", { clase: "tarjeta cifras-grupo" }, el("h2", {}, titulo),
+    visibles.length > 0 && barras(visibles), nota && el("p", { clase: "tenue" }, nota));
+}
+
+function pintarCifras() {
+  document.title = "Cifras · Biblioteca";
+  const e = estadisticas(libros, obrasMapa, hoy());
+  if (!e.libros) { pintarListado(); return; }
+  const cifra = (n, nombre) => el("div", {}, el("dd", {}, miles(n)), el("dt", {}, nombre));
+  const conNombre = (filas, falta) => filas.map((f) => ({ ...f, nombre: f.nombre ?? falta }));
+  const faltan = (n) => (n ? `, sin contar ${cuenta(n, "libro", "libros")} que no las ${n === 1 ? "tiene" : "tienen"} puestas` : "");
+  const pendientes = el("ol", { clase: "esperas" }, e.pendientes.map(({ id, libro, meses }) => el("li", {},
+    el("a", { href: `#libro/${encodeURIComponent(id)}` }, libro.titulo, el("span", { clase: "tenue" }, libro.autores.join(", "))),
+    el("span", {}, duracion(meses) || (libro.comprado ? `Desde ${fecha(libro.comprado)}` : "Sin fecha de compra")))));
+
+  contenido.replaceChildren(
+    el("dl", { clase: "totales" },
+      cifra(e.leidos, e.leidos === 1 ? "libro leído entero" : "libros leídos enteros"),
+      cifra(e.obrasLeidas, e.obrasLeidas === 1 ? "obra leída" : "obras leídas"),
+      e.paginas > 0 && cifra(e.paginas, `páginas${faltan(e.sinPaginas)}`),
+      cifra(e.pendientes.length, e.pendientes.length === 1 ? "libro sin empezar" : "libros sin empezar")),
+    el("div", { clase: "cifras" },
+      grupoBarras("Leídos por año", e.porAnio.map((a) => ({
+        nombre: String(a.anio), n: a.libros,
+        texto: a.paginas ? `${a.libros} (${miles(a.paginas)} páginas${a.sinPaginas ? " o más" : ""})` : String(a.libros),
+      })), e.sinFecha ? `${cuenta(e.sinFecha, "libro leído no tiene", "libros leídos no tienen")} fecha de fin.` : !e.leidos && "Todavía no hay libros leídos enteros."),
+      e.pendientes.length > 0 && el("section", { clase: "tarjeta cifras-grupo" }, el("h2", {}, "Esperando en la estantería"), pendientes),
+      grupoBarras("Libros por área", conNombre(e.areas, "Sin área")),
+      grupoBarras("Libros por autor", conNombre(e.autores, "Sin autor"))));
 }
 
 // ---------- Formulario ----------
@@ -349,6 +462,7 @@ function pintarFormulario(entrada) {
     idioma: campo("Idioma", libro.idioma, { sugerencias: valores("idioma") }),
     area: campo("Área", libro.area, { sugerencias: valores("area") }),
     etiquetas: campo("Etiquetas, separadas por comas", libro.etiquetas.join(", "), { clase: "ancho" }),
+    portada: campo("Portada (dirección de la imagen)", libro.portada, { tipo: "url", clase: "ancho" }),
     comprado: campo("Comprado el", libro.comprado, { tipo: "date" }),
     ubicacion: campo("Ubicación", libro.ubicacion, { sugerencias: valores("ubicacion") }),
     prestado: campo("Prestado a", libro.prestado?.a),
@@ -362,6 +476,14 @@ function pintarFormulario(entrada) {
   c.isbn.entrada.addEventListener("keydown", (ev) => {
     if (ev.key === "Enter") { ev.preventDefault(); rellenar(); }
   });
+
+  const botonEscanear = el("button", { type: "button", clase: "boton principal-boton", async onclick() {
+    const leido = await escanearIsbn();
+    if (!leido || !botonEscanear.isConnected) return;
+    c.isbn.entrada.value = leido;
+    sinGuardar = true;
+    rellenar();
+  } }, "Escanear código");
 
   async function rellenar() {
     const isbn = limpiarIsbn(c.isbn.entrada.value);
@@ -421,6 +543,11 @@ function pintarFormulario(entrada) {
     aviso.textContent = "";
     if (!titulo) { aviso.textContent = "Falta el título."; c.titulo.entrada.focus(); return; }
     if (isbn && !isbnValido(isbn)) { aviso.textContent = "El ISBN no es correcto: corrígelo o déjalo vacío."; c.isbn.entrada.focus(); return; }
+    if (texto(c.portada) && !portadaValida(texto(c.portada))) {
+      aviso.textContent = "La portada solo puede venir de covers.openlibrary.org o books.google.com.";
+      c.portada.entrada.focus();
+      return;
+    }
     const obras = [...bloque.children].map((n) => editores.get(n).leer());
     // Con una sola obra, su título es el del libro salvo que ya fuera distinto.
     if (obras.length === 1 && (!obras[0].titulo || obras[0].titulo === libro.titulo)) obras[0].titulo = titulo;
@@ -429,7 +556,7 @@ function pintarFormulario(entrada) {
     const nuevo = {
       titulo, isbn: isbn || null, autores: lista(c.autores), traductores: lista(c.traductores), editorial: texto(c.editorial),
       coleccion: texto(c.coleccion), anio: numero(c.anio), paginas: numero(c.paginas), idioma: texto(c.idioma), area: texto(c.area),
-      etiquetas: lista(c.etiquetas), comprado: texto(c.comprado), ubicacion: texto(c.ubicacion),
+      etiquetas: lista(c.etiquetas), portada: texto(c.portada), comprado: texto(c.comprado), ubicacion: texto(c.ubicacion),
       prestado: a ? { a, desde: texto(c.desde) } : null, obras, notas: c.notas.entrada.value.trim(),
       otros: libro.otros, avisos: [],
     };
@@ -467,8 +594,8 @@ function pintarFormulario(entrada) {
     el("form", { clase: "formulario", novalidate: true, onsubmit: alGuardar, oninput() { sinGuardar = true; } },
       el("h2", { clase: "h2-mando dominio-obras" }, entrada ? "Editar libro" : "Añadir libro"),
       el("section", { clase: "tarjeta grupo" },
-        el("div", { clase: "fila-isbn" }, c.isbn.nodo, botonIsbn), avisoIsbn,
-        rejilla(c.titulo, c.autores, c.traductores, c.editorial, c.coleccion, c.anio, c.paginas, c.idioma, c.area, c.etiquetas)),
+        el("div", { clase: "fila-isbn" }, c.isbn.nodo, botonIsbn, botonEscanear), avisoIsbn,
+        rejilla(c.titulo, c.autores, c.traductores, c.editorial, c.coleccion, c.anio, c.paginas, c.idioma, c.area, c.etiquetas, c.portada)),
       el("h2", { clase: "h2-mando dominio-obras" }, "Lectura"),
       bloque,
       el("button", { type: "button", clase: "boton", onclick() {
@@ -484,7 +611,6 @@ function pintarFormulario(entrada) {
       aviso,
       el("div", { clase: "botones" }, guardar,
         entrada && el("button", { type: "button", clase: "boton", onclick: alBorrar }, "Borrar libro"))));
-  if (!entrada) c.isbn.entrada.focus({ preventScroll: true });
 }
 
 function irA(hash) {

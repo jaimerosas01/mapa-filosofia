@@ -7,7 +7,8 @@ import test from "node:test";
 import vm from "node:vm";
 import { deGoogle, deOpenLibrary } from "../web/biblioteca/isbn.js";
 import {
-  claveIsbn, escribirLibro, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo, limpiarIsbn, resumenEstado,
+  claveIsbn, escribirLibro, estadisticas, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo, limpiarIsbn, mesesDesde, portadaDe,
+  resumenEstado,
 } from "../web/biblioteca/modelo.js";
 import { EJEMPLO } from "../web/biblioteca/ejemplo.js";
 
@@ -120,8 +121,34 @@ test("catálogos: Open Library y Google Books", () => {
   const ol = { "ISBN:1": { details: { title: "Dia\u0301logos", authors: [{ name: "Plato" }], publishers: ["Gredos"],
     series: ["Biblioteca cla\u0301sica Gredos ;", "37"], publish_date: "1981", languages: [{ key: "/languages/spa" }] } } };
   assert.deepEqual(deOpenLibrary(ol, "1"), { titulo: "Diálogos", autores: ["Platón"], editorial: "Gredos",
-    coleccion: "Biblioteca clásica Gredos", anio: 1981, paginas: null, idioma: "es" });
+    coleccion: "Biblioteca clásica Gredos", anio: 1981, paginas: null, idioma: "es", portada: "" });
   assert.equal(deOpenLibrary({}, "1"), null);
   assert.equal(deGoogle({ totalItems: 0 }), null);
   assert.equal(deGoogle({ items: [{ volumeInfo: { title: "A", subtitle: "b", publishedDate: "2001-02" } }] }).anio, 2001);
+});
+
+test("cifras: cuándo está leído un libro, en qué año y quién espera", () => {
+  const libros = [
+    "titulo: A\npaginas: 100\nautores: [X, Y]\nobras:\n  - { titulo: 1, estado: leído, fin: 2024-12-30 }\n  - { titulo: 2, estado: leído, fin: 2025-01-02 }",
+    "titulo: B\nautores: X\narea: física\nobras: [{ estado: leído, fin: 2023 }]",
+    "titulo: C\nobras: [{ estado: leído }]",
+    "titulo: D\ncomprado: 2026-01-31",
+    "titulo: E\nobras: [{ titulo: 1, estado: leído }, { titulo: 2 }]",
+    "titulo: F",
+  ].map((t, i) => ({ id: String(i), libro: leer(t) }));
+  const e = estadisticas(libros, [], "2026-03-30");
+  assert.deepEqual([e.libros, e.leidos, e.obrasLeidas, e.sinFecha, e.paginas, e.sinPaginas], [6, 3, 5, 1, 100, 2]);
+  assert.deepEqual(e.porAnio.map((a) => [a.anio, a.libros]), [[2023, 1], [2024, 0], [2025, 1]]);
+  assert.deepEqual(e.pendientes.map((p) => [p.libro.titulo, p.meses]), [["D", 1], ["F", null]]);
+  assert.deepEqual(e.autores, [{ nombre: "X", n: 2 }, { nombre: "Y", n: 1 }, { nombre: null, n: 4 }]);
+  assert.deepEqual(estadisticas([], [], "2026-03-30").porAnio, []);
+  assert.equal(mesesDesde("2025", "2026-03-30"), null);
+  assert.equal(mesesDesde("2027-01-01", "2026-03-30"), null);
+});
+
+test("portadas: solo de sitios permitidos, y por ISBN si no hay", () => {
+  assert.equal(portadaDe(leer("titulo: X\nportada: https://malo.example/a.jpg")), null);
+  assert.equal(portadaDe(leer("titulo: X")), null);
+  assert.match(portadaDe(leer('titulo: X\nisbn: "9788424900816"')), /isbn\/9788424900816-M/);
+  assert.match(portadaDe(leer("titulo: X\nportada: https://covers.openlibrary.org/b/id/1-M.jpg")), /id\/1-M/);
 });

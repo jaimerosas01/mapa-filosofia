@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
-  <!-- Aquí se guarda un token: solo entra código de esta web y js-yaml, y solo se habla con estas APIs. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://openlibrary.org https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+  <!-- Aquí se guarda un token: solo entra código de esta web, js-yaml y el lector de códigos, y solo se habla con estas APIs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/ https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/; style-src 'self'; img-src 'self' https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com; connect-src 'self' https://api.github.com https://openlibrary.org https://www.googleapis.com https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/; base-uri 'none'; form-action 'none'">
   <title>Biblioteca</title>
   <script src="tema.js"></script>
   <link rel="stylesheet" href="../estilos.css">
@@ -43,6 +43,10 @@
       <a class="dock-boton dominio-obras" id="dock-libros" href="#libros">
         <svg class="dock-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="8" y="4" width="4.5" height="16" rx="1.2"/><path d="m14.3 5.6 3.6-1 4 14.8-3.6 1z"/></svg>
         <span class="dock-nombre">Libros</span>
+      </a>
+      <a class="dock-boton dominio-obras" id="dock-cifras" href="#cifras">
+        <svg class="dock-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg>
+        <span class="dock-nombre">Cifras</span>
       </a>
       <a class="dock-boton dominio-obras" id="dock-nuevo" href="#nuevo">
         <svg class="dock-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>

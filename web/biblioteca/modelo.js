@@ -6,7 +6,7 @@ export const ESTADOS = ["pendiente", "leyendo", "leído", "abandonado", "consult
 const PRIORIDAD = ["leyendo", "pendiente", "consulta", "abandonado", "leído"];
 
 const ORDEN_LIBRO = ["titulo", "autores", "traductores", "editorial", "coleccion", "isbn", "anio", "paginas",
-  "idioma", "area", "etiquetas", "comprado", "ubicacion", "prestado", "obras"];
+  "idioma", "area", "etiquetas", "portada", "comprado", "ubicacion", "prestado", "obras"];
 const ORDEN_OBRA = ["titulo", "estado", "inicio", "fin", "valoracion", "nota", "citas"];
 
 /** Minúsculas, sin tildes y con guiones: la misma regla de ids que contratos/vault.md. */
@@ -102,6 +102,7 @@ function normalizar(crudo, notas) {
     idioma: aNulo(crudo.idioma),
     area: aNulo(crudo.area),
     etiquetas: aLista(crudo.etiquetas),
+    portada: aNulo(crudo.portada),
     comprado: aNulo(crudo.comprado),
     ubicacion: aNulo(crudo.ubicacion),
     prestado: prestado.a ? prestado : null,
@@ -167,6 +168,86 @@ export function resumenEstado(libro, obrasMapa = []) {
     estados,
     leidas: estados.filter((e) => e === "leído").length,
     total: estados.length,
+  };
+}
+
+// Los únicos sitios de donde la página puede cargar imágenes (la CSP de index.html).
+const SITIOS_PORTADA = ["covers.openlibrary.org", "books.google.com"];
+
+export function portadaValida(direccion) {
+  try {
+    const url = new URL(direccion);
+    return url.protocol === "https:" && SITIOS_PORTADA.includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** La portada apuntada o, si no hay, la que Open Library tenga para el ISBN (puede no tenerla). */
+export function portadaDe(libro) {
+  if (libro.portada) return portadaValida(libro.portada) ? libro.portada : null;
+  return isbnValido(libro.isbn || "") ? `https://covers.openlibrary.org/b/isbn/${libro.isbn}-M.jpg?default=false` : null;
+}
+
+/** Meses enteros entre una fecha completa y hoy (los dos, AAAA-MM-DD); null si falta el día o es futura. */
+export function mesesDesde(fecha, hoy) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(fecha || "") || fecha > hoy) return null;
+  const [a, m, d] = fecha.split("-").map(Number);
+  const [ah, mh, dh] = hoy.split("-").map(Number);
+  return (ah - a) * 12 + (mh - m) - (dh < d ? 1 : 0);
+}
+
+function repartir(libros, campo) {
+  const cuentas = new Map();
+  for (const libro of libros) {
+    const valores = [].concat(libro[campo] ?? []);
+    for (const v of valores.length ? valores : [null]) cuentas.set(v, (cuentas.get(v) || 0) + 1);
+  }
+  return [...cuentas].map(([nombre, n]) => ({ nombre, n }))
+    .sort((a, b) => (a.nombre === null) - (b.nombre === null) || b.n - a.n || a.nombre.localeCompare(b.nombre, "es"));
+}
+
+/**
+ * Un libro cuenta como leído cuando lo están todas sus obras, y en el año en que se terminó la última.
+ * Si a alguna le falta la fecha, va a «sin fecha».
+ */
+export function estadisticas(entradas, obrasMapa, hoy) {
+  const leidos = [];
+  const pendientes = [];
+  const porAnio = new Map();
+  let obrasLeidas = 0;
+  let sinFecha = 0;
+  for (const { id, libro } of entradas) {
+    const r = resumenEstado(libro, obrasMapa);
+    obrasLeidas += r.leidas;
+    if (r.leidas === r.total) {
+      leidos.push(libro);
+      const fechas = libro.obras.map((o) => /^\d{4}/.exec(o.fin || "")?.[0]);
+      if (fechas.every(Boolean)) {
+        const anio = Number(fechas.sort().at(-1));
+        const a = porAnio.get(anio) || { anio, libros: 0, paginas: 0, sinPaginas: 0 };
+        a.libros += 1;
+        a.paginas += libro.paginas || 0;
+        a.sinPaginas += libro.paginas ? 0 : 1;
+        porAnio.set(anio, a);
+      } else {
+        sinFecha += 1;
+      }
+    } else if (r.estados.every((e) => e === "pendiente")) {
+      pendientes.push({ id, libro, meses: mesesDesde(libro.comprado, hoy) });
+    }
+  }
+  // Los años sin lecturas entre medias también salen, con un cero.
+  const anios = [...porAnio.keys()].sort((a, b) => a - b);
+  const serie = [];
+  for (let a = anios[0]; a <= anios.at(-1); a++) serie.push(porAnio.get(a) || { anio: a, libros: 0, paginas: 0, sinPaginas: 0 });
+  return {
+    libros: entradas.length, leidos: leidos.length, obrasLeidas, sinFecha, porAnio: serie,
+    paginas: leidos.reduce((s, l) => s + (l.paginas || 0), 0),
+    sinPaginas: leidos.filter((l) => !l.paginas).length,
+    areas: repartir(entradas.map((e) => e.libro), "area"),
+    autores: repartir(entradas.map((e) => e.libro), "autores"),
+    pendientes: pendientes.sort((a, b) => (b.meses ?? -1) - (a.meses ?? -1) || a.libro.titulo.localeCompare(b.libro.titulo, "es")),
   };
 }
 

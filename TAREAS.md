@@ -18,7 +18,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T11 | Rediseño «Mando» | Claude Code (nube) | hecha | T10 |
 | T09 | Revisión completa y publicación | Claude Code | hecha | todas |
 | T12 | Biblioteca física, fase 1 | Claude Code | hecha | T11 |
-| T13 | Biblioteca, fase 2: escáner, estadísticas y estantería | Claude Code | pendiente | T12 |
+| T13 | Biblioteca, fase 2: escáner, estadísticas y estantería | Claude Code | hecha | T12 |
 | T14 | Biblioteca, fase 3: conceptos y mapa | Claude Code | pendiente | T12 |
 
 T05 va después de T04 porque comparten `web/index.html`.
@@ -208,6 +208,10 @@ Dudas: Google Books sin clave responde 429 a menudo, así que el respaldo no es 
 ## T13 — Biblioteca, fase 2
 
 - **Qué:** escanear el código de barras con la cámara (Safari en iPhone no trae lector: hará falta una librería desde CDN), estadísticas y vista de estantería con portadas.
+
+**Nota de entrega:** Escáner con zxing-wasm 3.1.9 (se descarga al abrir la cámara, con su huella comprobada), sección «Cifras» y vista de estantería agrupada por ubicación. Campo nuevo `portada` en el contrato.
+El escáner se probó con una cámara simulada que enfocaba códigos dibujados, no con un móvil real. Lee el código recto o casi recto; a partir de unos 10° de inclinación falla a menudo.
+Dudas: Open Library no tiene portada de muchas ediciones españolas; en ese caso se dibuja una con el título.
 
 ## T14 — Biblioteca, fase 3
 
