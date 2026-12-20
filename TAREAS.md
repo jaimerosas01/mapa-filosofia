@@ -17,6 +17,9 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T10 | Grafo legible con el canon completo | Antigravity + Claude Code | hecha | T08 |
 | T11 | Rediseño «Mando» | Claude Code (nube) | hecha | T10 |
 | T09 | Revisión completa y publicación | Claude Code | hecha | todas |
+| T12 | Biblioteca física, fase 1 | Claude Code | hecha | T11 |
+| T13 | Biblioteca, fase 2: escáner, estadísticas y estantería | Claude Code | pendiente | T12 |
+| T14 | Biblioteca, fase 3: conceptos y mapa | Claude Code | pendiente | T12 |
 
 T05 va después de T04 porque comparten `web/index.html`.
 
@@ -191,3 +194,21 @@ Comprobado con Chromium sin interfaz a 1440/1280/768/375 en los dos temas: sin s
 Dudas: la tesela de Ramas no es pulsable (no hay ficha ni vista de ramas); «Última leída» usa el orden del mapa, no la fecha de lectura (no existe ese dato); siguen los avisos de Cytoscape de T10 (`wheelSensitivity`, `width: label`).
 - Cambios pedidos por Jaime tras verlo: Inicio nuevo sin cifras, título más pequeño y canon recortado a partir de Platón (72 autores; salen 16 y se conserva Sócrates). La línea temporal empieza en el 500 a.C. El generador avisa de las influencias del vault que apuntan a autores retirados: es lo esperado.
 - Segundo recorte: el canon queda en los 31 autores que Jaime va a leer más Sócrates. Se añaden Séneca, Unamuno, Ortega y Gasset y Camus. Influencias nuevas, sin fuente externa contrastada: Séneca→Montaigne, Maquiavelo→Spinoza, Maimónides→Tomás de Aquino, Aristóteles→Heidegger y las de los cuatro autores añadidos. Marco Aurelio queda sin conexiones al salir Epicteto.
+
+## T12 — Biblioteca física, fase 1
+
+- **Ficheros:** `web/biblioteca/`, `contratos/biblioteca.md`, `tests/biblioteca.test.mjs`, `.github/workflows/pages.yml`, `AGENTS.md` y, para el enlace del dock, `web/index.html` y `web/estilos.css`.
+- **Qué:** listado con búsqueda y filtros, ficha y formulario con autorrelleno por ISBN. Datos en el repo privado `biblioteca-datos`.
+- **Aceptación:** cumple `contratos/biblioteca.md` y `contratos/diseno.md`; funciona a 375 px; ningún dato personal en este repo.
+
+**Nota de entrega:** Hecho lo anterior, más `?ejemplo`, borrar libro, filtro de prestados y aviso de ISBN repetido. Se añade la huella (SRI) a Cytoscape: comparte origen con la página que guarda el token.
+Leer, guardar, borrar y los choques de versión se probaron contra el repo real con `almacen.js`, con `gh` poniendo la autenticación; falta estrenarlo con un token propio.
+Dudas: Google Books sin clave responde 429 a menudo, así que el respaldo no es fiable.
+
+## T13 — Biblioteca, fase 2
+
+- **Qué:** escanear el código de barras con la cámara (Safari en iPhone no trae lector: hará falta una librería desde CDN), estadísticas y vista de estantería con portadas.
+
+## T14 — Biblioteca, fase 3
+
+- **Qué:** fichas de concepto en cada obra, a partir de `web/datos.json`, y exportación (autor, obra, fecha, estado) para que el mapa marque también lo pendiente. Hay que ampliar `contratos/datos.md`.

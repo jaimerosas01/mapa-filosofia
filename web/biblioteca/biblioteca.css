@@ -1,0 +1,138 @@
+/* Biblioteca: se apoya en ../estilos.css (tokens, cabecera, tarjeta y dock). */
+
+.principal { gap: 20px; width: 100%; }
+.boton-tema { white-space: nowrap; }
+a { color: inherit; }
+h2, h3, p, ul, ol, dl, dd, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+.tenue { color: var(--texto-2); }
+
+
+/* ---------- Botones y campos ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { background: var(--superficie-2); }
+.boton:disabled { opacity: 0.6; cursor: default; }
+.principal-boton, .principal-boton:hover { background: var(--obras-relleno); border-color: transparent; color: var(--obras-tinta); }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; }
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--texto-2);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px; /* por debajo de 16 px, iOS amplía la página al escribir */
+}
+textarea { resize: vertical; }
+select:disabled { opacity: 1; background: var(--superficie-2); }
+
+.campo { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.campo label, .conexion label { font-size: 14px; font-weight: 600; color: var(--texto-2); }
+.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ancho { grid-column: 1 / -1; }
+
+.mensaje { font-weight: 500; }
+.mensaje:empty { display: none; }
+.mensaje.es-error { padding: 14px 18px; border: 2px solid var(--ramas-acento); border-radius: 14px; background: var(--superficie); overflow-wrap: anywhere; }
+
+/* ---------- Conexión y vacío ---------- */
+
+.conexion, .vacio { display: grid; gap: 18px; justify-items: start; max-width: 640px; padding: 28px; font-size: 16px; }
+.conexion ol { display: grid; gap: 8px; padding-left: 22px; }
+.conexion-form { display: grid; gap: 10px; width: 100%; }
+
+/* ---------- Listado ---------- */
+
+.filtros { display: grid; grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); gap: 10px; }
+.filtros select { font-weight: 600; text-overflow: ellipsis; }
+.total-fila { display: flex; align-items: center; gap: 16px; }
+.total-fila:not(:has(.boton:not([hidden]))) { display: none; }
+.libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.libros li { display: grid; min-width: 0; }
+.libro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--contorno);
+  border-radius: var(--radio-tarjeta);
+  background: var(--superficie);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.libro:hover { background: var(--superficie-2); }
+.libro-titulo { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.libro-autor { color: var(--texto-2); }
+.libro-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 500; }
+
+/* El estado va siempre escrito; el color solo acompaña. */
+.estado { padding: 3px 11px; border: 1.5px solid var(--texto-2); border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.estado-leido { background: var(--obras-relleno); border-color: var(--obras-relleno); color: var(--obras-tinta); }
+.estado-leyendo { border-color: var(--obras-acento); color: var(--obras-acento); }
+.estado-abandonado, .estado-consulta { border-style: dashed; }
+.estrellas { color: var(--obras-acento); letter-spacing: 0.08em; }
+
+/* ---------- Ficha ---------- */
+
+.volver { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; }
+.ficha-libro { display: grid; gap: 32px; overflow-wrap: anywhere; }
+.ficha-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.ficha-cab h2 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.ficha-autor { margin-top: 8px; font-size: 19px; color: var(--texto-2); }
+.obra { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--linea); }
+.obra-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.obra h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+.obra a { display: inline-flex; align-items: center; min-height: 44px; }
+blockquote { max-width: 65ch; padding-left: 16px; border-left: 3px solid var(--obras-relleno); font-size: 17px; white-space: pre-line; }
+blockquote footer { margin-top: 4px; font-size: 14px; color: var(--texto-2); }
+.notas { max-width: 65ch; font-size: 17px; line-height: 1.55; white-space: pre-line; }
+.datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 18px 24px; padding-top: 22px; border-top: 1px solid var(--linea); }
+.datos dt { font-size: 14px; color: var(--texto-2); }
+.datos dd { font-weight: 600; }
+
+/* ---------- Formulario ---------- */
+
+.formulario { display: grid; gap: 18px; max-width: 760px; justify-items: start; }
+.formulario > .tarjeta, .bloque-obras { width: 100%; }
+.grupo, .bloque-obra { display: grid; gap: 18px; padding: 22px; }
+.formulario h2 { margin-top: 14px; }
+.bloque-obras { display: grid; gap: 14px; }
+.bloque-obra { min-width: 0; margin: 0; }
+.una-sola .solo-varias { display: none; }
+.fila-isbn { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.citas { display: grid; gap: 14px; }
+.citas:empty { display: none; }
+.cita { align-items: end; padding-top: 14px; border-top: 1px solid var(--linea); }
+
+@media (max-width: 800px) {
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .buscador { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .formulario { max-width: none; }
+  .grupo, .bloque-obra { padding: 16px; }
+  .rejilla { gap: 14px 10px; }
+  /* En el móvil estos botones no tienen icono: su texto se queda a la vista. */
+  .cabecera-controles { justify-content: flex-end; }
+}

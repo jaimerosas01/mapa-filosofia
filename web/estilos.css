@@ -986,10 +986,21 @@ input {
   transition: left 260ms ease;
 }
 
+/* .dock-lista son las pestañas; el enlace a la biblioteca va al lado */
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
 .dock-lista {
   display: flex;
   align-items: flex-end;
   gap: 8px;
+}
+
+a.dock-boton {
+  text-decoration: none;
 }
 
 .dock-boton {
@@ -1742,7 +1753,12 @@ input {
     left: 0;
   }
 
+  .dock {
+    gap: 4px;
+  }
+
   .dock-lista {
+    flex: 3 1 0;
     justify-content: space-around;
     gap: 4px;
   }
