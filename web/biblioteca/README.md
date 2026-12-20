@@ -8,6 +8,10 @@ Qué libros tengo, qué he leído y qué me queda. Web estática, sin dependenci
 
 La web pide un token de GitHub la primera vez y explica cómo crearlo. Que solo llegue a `biblioteca-datos`, con «Contents» en «Read and write». Se guarda en ese navegador. Cuando caduque, se crea otro y se pega igual. Si pierdes el dispositivo, bórralo en <https://github.com/settings/personal-access-tokens>.
 
+## Escanear
+
+En «Añadir», «Escanear código» abre la cámara. El navegador pide permiso la primera vez. Solo funciona por `https` o en el propio Mac. La imagen no sale del dispositivo.
+
 ## Ejecutarla en el Mac
 
 ```bash
@@ -37,7 +41,8 @@ Todos los campos están en [`contratos/biblioteca.md`](../../contratos/bibliotec
 | `modelo.js` | Leer y escribir el Markdown, estados y filtros |
 | `almacen.js` | Leer y guardar en GitHub |
 | `isbn.js` | Open Library y Google Books |
-| `app.js` | Listado, ficha y formulario |
+| `escaner.js` | Leer el código de barras con la cámara |
+| `app.js` | Listado, estantería, ficha, formulario y cifras |
 | `ejemplo.js` | Los libros de `?ejemplo` |
 
 Tests: `node --test tests/*.test.mjs`. Necesitan red, porque comprueban la huella de js-yaml en el CDN.

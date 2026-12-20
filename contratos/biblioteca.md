@@ -19,6 +19,7 @@ paginas:
 idioma: es
 area: filosofía
 etiquetas: [Grecia]
+portada: https://covers.openlibrary.org/b/id/10230879-M.jpg
 comprado: 2026-12-01
 ubicacion: Salón, balda 2
 prestado: { a: Ana, desde: 2026-12-10 }
@@ -43,6 +44,7 @@ Qué me gustó. Texto libre.
 - **Las fechas** van como `AAAA-MM-DD`; a mano valen también `2025` o `2025-03`.
 - **`isbn`** va entre comillas. Sin guiones al guardar.
 - **`autores`, `traductores` y `etiquetas`** son listas; un texto suelto vale como lista de uno.
+- **`portada`**: dirección `https` de covers.openlibrary.org o books.google.com. Sin ella se prueba la de Open Library para el ISBN y, si no hay, se dibuja una con el título.
 - **`obras`**: un volumen puede llevar varias. Si falta, el libro tiene una sola obra, pendiente y con su mismo título.
 - **`estado`**: `pendiente`, `leyendo`, `leído`, `abandonado` o `consulta`.
 - **`valoracion`**: de 1 a 5.
@@ -53,6 +55,12 @@ Qué me gustó. Texto libre.
 
 - **Si la obra tiene nota en el vault, manda el estado de la nota.** Se lee de `web/datos.json`, así que cambia al volver a ejecutar `generar.py`. Si la nota aún no está ahí, vale el del libro.
 - **El estado del libro no se guarda:** es el primero que tenga alguna de sus obras en este orden: leyendo, pendiente, consulta, abandonado, leído.
+
+## Cifras
+
+- **Un libro está leído** cuando lo están todas sus obras, y cuenta en el año en que se terminó la última. Si a alguna le falta `fin`, queda «sin fecha».
+- **Las páginas** son las de los libros leídos enteros.
+- **Esperan en la estantería** los libros con todas sus obras pendientes, desde `comprado`.
 
 ## Errores
 

@@ -31,7 +31,8 @@ autores: [Aristóteles]
 idioma: es
 area: filosofía
 etiquetas: [Grecia, ética]
-comprado: 2026-11-02
+comprado: 2025-10-02
+ubicacion: Salón, balda 2
 ---
 `,
   "feynman-seis-piezas-faciles": `---
@@ -39,11 +40,14 @@ titulo: Seis piezas fáciles
 autores: [Richard P. Feynman]
 idioma: es
 area: física
+paginas: 200
+comprado: 2025-03-01
 etiquetas: [divulgación]
 prestado: { a: Ana, desde: 2026-10-03 }
 obras:
   - estado: leído
     valoracion: 4
+    fin: 2025-08-20
 ---
 `,
 };

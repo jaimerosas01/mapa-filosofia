@@ -64,8 +64,7 @@ select:disabled { opacity: 1; background: var(--superficie-2); }
 
 .filtros { display: grid; grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); gap: 10px; }
 .filtros select { font-weight: 600; text-overflow: ellipsis; }
-.total-fila { display: flex; align-items: center; gap: 16px; }
-.total-fila:not(:has(.boton:not([hidden]))) { display: none; }
+.total-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .libros li { display: grid; min-width: 0; }
 .libro {
@@ -92,11 +91,57 @@ select:disabled { opacity: 1; background: var(--superficie-2); }
 .estado-abandonado, .estado-consulta { border-style: dashed; }
 .estrellas { color: var(--obras-acento); letter-spacing: 0.08em; }
 
+/* ---------- Estantería ---------- */
+
+.resultado { display: grid; gap: 32px; }
+.balda { display: grid; gap: 14px; }
+.balda h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.portadas { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 22px 16px; }
+.tomo { display: grid; gap: 2px; text-decoration: none; overflow-wrap: anywhere; }
+.tomo .portada { margin-bottom: 8px; }
+.tomo-titulo { font-weight: 600; line-height: 1.3; }
+.tomo:hover .tomo-titulo { text-decoration: underline; text-underline-offset: 3px; }
+.portada { display: block; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background: var(--superficie-2); }
+.portada img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.portada-hecha { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; height: 100%; padding: 12px; overflow: hidden; background: var(--obras-relleno); color: var(--obras-tinta); font-size: 12px; line-height: 1.25; }
+.portada-titulo { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* ---------- Cifras ---------- */
+
+.totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 28px; }
+.totales > div { display: flex; flex-direction: column; }
+.totales dd { font-size: clamp(38px, 6vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.totales dt { margin-top: 6px; color: var(--texto-2); font-weight: 500; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; align-items: start; }
+.cifras-grupo { display: grid; gap: 18px; min-width: 0; padding: 22px; }
+.cifras-grupo h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.barras { display: grid; gap: 14px; }
+.barras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; }
+.barra-nombre { overflow-wrap: anywhere; }
+.barra-cifra { grid-row: 1; grid-column: 2; font-weight: 600; }
+.barra-pista { grid-column: 1 / -1; height: 10px; }
+.barra-relleno { display: block; height: 100%; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--obras-acento); }
+.esperas { display: grid; padding: 0; list-style: none; }
+.esperas li { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--linea); }
+.esperas li > span { flex: none; max-width: 45%; text-align: right; font-weight: 600; }
+.esperas a { display: grid; min-width: 0; padding: 12px 0; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.esperas a .tenue { font-weight: 400; }
+.esperas a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Escáner ---------- */
+
+.escaner { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid var(--contorno); border-radius: var(--radio-tarjeta); background: var(--superficie); color: var(--texto); }
+.escaner[open] { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.escaner::backdrop { background: rgba(0, 0, 0, 0.6); }
+.escaner video { width: 100%; aspect-ratio: 4 / 3; max-height: 60dvh; border-radius: 14px; object-fit: cover; background: #000; }
+
 /* ---------- Ficha ---------- */
 
 .volver { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 4px; }
 .ficha-libro { display: grid; gap: 32px; overflow-wrap: anywhere; }
-.ficha-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.ficha-cab { display: flex; align-items: flex-start; gap: 20px; }
+.ficha-cab .portada { flex: 0 0 110px; }
+.ficha-titulos { flex: 1; min-width: 0; }
 .ficha-cab h2 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
 .ficha-autor { margin-top: 8px; font-size: 19px; color: var(--texto-2); }
 .obra { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--linea); }
@@ -119,7 +164,7 @@ blockquote footer { margin-top: 4px; font-size: 14px; color: var(--texto-2); }
 .bloque-obras { display: grid; gap: 14px; }
 .bloque-obra { min-width: 0; margin: 0; }
 .una-sola .solo-varias { display: none; }
-.fila-isbn { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.fila-isbn { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: end; gap: 10px; }
 .citas { display: grid; gap: 14px; }
 .citas:empty { display: none; }
 .cita { align-items: end; padding-top: 14px; border-top: 1px solid var(--linea); }
@@ -131,6 +176,12 @@ blockquote footer { margin-top: 4px; font-size: 14px; color: var(--texto-2); }
 
 @media (max-width: 640px) {
   .formulario { max-width: none; }
+  .fila-isbn { grid-template-columns: 1fr 1fr; }
+  .fila-isbn .campo { grid-column: 1 / -1; }
+  .fila-isbn .boton { padding: 0 10px; }
+  .ficha-cab { flex-wrap: wrap; }
+  .ficha-cab .portada { flex-basis: 84px; }
+  .ficha-cab .boton { flex: 1 0 100%; }
   .grupo, .bloque-obra { padding: 16px; }
   .rejilla { gap: 14px 10px; }
   /* En el móvil estos botones no tienen icono: su texto se queda a la vista. */
