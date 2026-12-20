@@ -606,6 +606,7 @@
           const cy = fila.y + PADDING_FILA_Y + item.carril * ALTO_CARRIL + ALTO_CARRIL / 2;
           const yBarra = cy - ALTO_BARRA / 2;
 
+          const pendientes = window.MapaDatos.textoPendientes(autor);
           const textoVida =
             autor.vida || window.MapaDatos.formatearRangoAnios(autor.nacimiento, autor.muerte);
           const etiquetaAria =
@@ -613,10 +614,11 @@
             ", " +
             textoVida +
             (autor.escuela ? ", " + autor.escuela : "") +
-            (esLeido ? ", leído" : ", por leer");
+            (esLeido ? ", leído" : ", por leer") +
+            (pendientes ? ", " + pendientes : "");
 
           const gAutor = crearSvg("g", {
-            class: "autor-item " + (esLeido ? "es-leido" : "es-canon"),
+            class: "autor-item " + (esLeido ? "es-leido" : "es-canon") + (pendientes ? " con-pendientes" : ""),
             tabindex: "0",
             role: "button",
             "aria-label": etiquetaAria,
@@ -640,6 +642,8 @@
               : "Por leer",
             clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
           });
+
+          if (pendientes) lineasTipAutor.push({ texto: pendientes, clase: "tooltip-meta" });
 
           function activarAutor() {
             window.MapaDatos.emitirSeleccion("autor", autor.id);

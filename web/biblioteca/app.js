@@ -1,5 +1,5 @@
 import {
-  ESTADOS, aId, claveIsbn, escribirLibro, estadisticas, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo,
+  ESTADOS, aId, claveIsbn, conceptosDe, escribirLibro, estadisticas, estadoObra, exportarLecturas, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo,
   limpiarIsbn, obraNueva, portadaDe, portadaValida, resumenEstado,
 } from "./modelo.js";
 import { almacenEjemplo, almacenGitHub } from "./almacen.js";
@@ -10,6 +10,7 @@ import { EJEMPLO } from "./ejemplo.js";
 const yaml = window.jsyaml;
 const CLAVE_TOKEN = "biblioteca.token";
 const CLAVE_VISTA = "biblioteca.vista";
+const CLAVE_LECTURAS = "biblioteca.lecturas"; // la lee ../datos.js
 const CREAR_TOKEN = "https://github.com/settings/personal-access-tokens/new?name=biblioteca&contents=write"
   + "&description=" + encodeURIComponent("Leer y guardar mis libros en biblioteca-datos");
 
@@ -20,7 +21,8 @@ const esEjemplo = new URLSearchParams(location.search).has("ejemplo");
 let almacen = null;
 let libros = [];            // { id, version, libro }
 let rotos = [];             // { id, error }
-let obrasMapa = [];         // las obras de ../datos.json: estado según Obsidian
+let mapa = null;            // ../datos.json, lo que sale del vault
+let obrasMapa = [];         // sus obras: estado según Obsidian
 let sinGuardar = false;
 let hashActual = "";
 let vista = "lista";        // lista o estanteria
@@ -109,10 +111,11 @@ async function conectar(token) {
   almacen = esEjemplo ? almacenEjemplo(EJEMPLO) : almacenGitHub(token);
   contenido.replaceChildren(el("p", { clase: "aviso-estado" }, "Cargando tus libros…"));
   try {
-    const [ficheros, mapa] = await Promise.all([
+    const [ficheros, datosMapa] = await Promise.all([
       almacen.cargar(),
       fetch("../datos.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    mapa = datosMapa;
     obrasMapa = mapa?.obras || [];
     libros = [];
     rotos = [];
@@ -131,7 +134,24 @@ async function conectar(token) {
   }
   $("btn-desconectar").hidden = esEjemplo;
   $("btn-ejemplo").hidden = !esEjemplo;
+  pasarAlMapa();
   navegar();
+}
+
+// ---------- Lecturas para el mapa ----------
+
+const lecturas = () => ({ generado: hoy(), lecturas: exportarLecturas(libros, mapa) });
+
+/** Se quedan en este navegador: el repo del mapa es público y los libros no. */
+function pasarAlMapa() {
+  if (esEjemplo) return;
+  try { localStorage.setItem(CLAVE_LECTURAS, JSON.stringify(lecturas())); } catch { /* sin storage, el mapa sale sin ellas */ }
+}
+
+function descargarLecturas() {
+  const url = URL.createObjectURL(new Blob([`${JSON.stringify(lecturas(), null, 2)}\n`], { type: "application/json" }));
+  el("a", { href: url, download: "lecturas.json" }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // ---------- Navegación ----------
@@ -277,6 +297,10 @@ function pintarListado() {
 
 // ---------- Ficha ----------
 
+function enlaceObsidian(nota, texto) {
+  return el("a", { href: `obsidian://open?vault=${encodeURIComponent("Filosofía")}&file=${encodeURIComponent(nota)}` }, texto);
+}
+
 function pintarFicha({ id, libro }) {
   document.title = `${libro.titulo} · Biblioteca`;
   const datos = [
@@ -289,13 +313,15 @@ function pintarFicha({ id, libro }) {
 
   const obras = libro.obras.map((obra) => {
     const { estado, deObsidian } = estadoObra(obra, obrasMapa);
+    const conceptos = conceptosDe(obra, mapa);
     const fechas = [obra.inicio && `Empezada: ${fecha(obra.inicio)}`, obra.fin && `Terminada: ${fecha(obra.fin)}`].filter(Boolean);
     return el("li", { clase: "obra" },
       el("div", { clase: "obra-cab" }, el("h3", {}, obra.titulo), ficha(estado), obra.valoracion && estrellas(obra.valoracion)),
       fechas.length > 0 && el("p", { clase: "tenue" }, fechas.join(". ")),
-      obra.nota && el("p", {}, el("a", {
-        href: `obsidian://open?vault=${encodeURIComponent("Filosofía")}&file=${encodeURIComponent(obra.nota)}`,
-      }, "Abrir la nota en Obsidian"), deObsidian && el("span", { clase: "tenue" }, " (de ella sale el estado)")),
+      conceptos.length > 0 && el("details", { clase: "conceptos" },
+        el("summary", {}, cuenta(conceptos.length, "concepto", "conceptos")),
+        el("dl", {}, conceptos.map((c) => el("div", {}, el("dt", {}, enlaceObsidian(c.nombre, c.nombre)), c.idea && el("dd", {}, c.idea))))),
+      obra.nota && el("p", {}, enlaceObsidian(obra.nota, "Abrir la nota en Obsidian"), deObsidian && el("span", { clase: "tenue" }, " (de ella sale el estado)")),
       obra.citas.map((c) => el("blockquote", {}, c.texto, c.pagina && el("footer", {}, `Página ${c.pagina}`))));
   });
 
@@ -369,7 +395,8 @@ function pintarCifras() {
       })), e.sinFecha ? `${cuenta(e.sinFecha, "libro leído no tiene", "libros leídos no tienen")} fecha de fin.` : !e.leidos && "Todavía no hay libros leídos enteros."),
       e.pendientes.length > 0 && el("section", { clase: "tarjeta cifras-grupo" }, el("h2", {}, "Esperando en la estantería"), pendientes),
       grupoBarras("Libros por área", conNombre(e.areas, "Sin área")),
-      grupoBarras("Libros por autor", conNombre(e.autores, "Sin autor"))));
+      grupoBarras("Libros por autor", conNombre(e.autores, "Sin autor"))),
+    el("button", { type: "button", clase: "boton descargar", onclick: descargarLecturas }, "Descargar lecturas (JSON)"));
 }
 
 // ---------- Formulario ----------
@@ -567,6 +594,7 @@ function pintarFormulario(entrada) {
       const version = await almacen.guardar(id, escribirLibro(nuevo, yaml), entrada?.version, `${entrada ? "Editar" : "Añadir"}: ${titulo}`);
       if (entrada) Object.assign(entrada, { version, libro: nuevo }); else libros.push({ id, version, libro: nuevo });
       ordenar();
+      pasarAlMapa();
       irA(`#libro/${encodeURIComponent(id)}`);
       anunciar("Guardado");
     } catch (err) {
@@ -581,6 +609,7 @@ function pintarFormulario(entrada) {
     try {
       await almacen.borrar(entrada.id, entrada.version, `Borrar: ${libro.titulo}`);
       libros.splice(libros.indexOf(entrada), 1);
+      pasarAlMapa();
       irA("#libros");
       anunciar("Borrado");
     } catch (err) {
@@ -642,7 +671,7 @@ $("btn-ejemplo").addEventListener("click", () => { location.href = location.path
 $("btn-desconectar").addEventListener("click", () => {
   if (!confirm("¿Quitar el token de este navegador? Tus libros siguen en GitHub.")) return;
   sinGuardar = false;
-  try { localStorage.removeItem(CLAVE_TOKEN); } catch { /* no había nada guardado */ }
+  try { [CLAVE_TOKEN, CLAVE_LECTURAS].forEach((clave) => localStorage.removeItem(clave)); } catch { /* no había nada guardado */ }
   location.reload();
 });
 // Sin esto, el enlace de salto cambiaría el #hash y con él la pantalla.

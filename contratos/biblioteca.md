@@ -56,6 +56,11 @@ Qué me gustó. Texto libre.
 - **Si la obra tiene nota en el vault, manda el estado de la nota.** Se lee de `web/datos.json`, así que cambia al volver a ejecutar `generar.py`. Si la nota aún no está ahí, vale el del libro.
 - **El estado del libro no se guarda:** es el primero que tenga alguna de sus obras en este orden: leyendo, pendiente, consulta, abandonado, leído.
 
+## Conceptos y mapa
+
+- **Los conceptos de una obra** son los de su nota en el vault, leídos de `web/datos.json`.
+- **El mapa** marca a los autores con obras pendientes. Forma de lo que recibe: «Lecturas» en `datos.md`.
+
 ## Cifras
 
 - **Un libro está leído** cuando lo están todas sus obras, y cuenta en el año en que se terminó la última. Si a alguna le falta `fin`, queda «sin fecha».

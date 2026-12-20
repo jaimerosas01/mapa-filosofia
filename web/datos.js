@@ -61,6 +61,35 @@
     };
   }
 
+  /**
+   * Suma a cada autor las obras que están en la biblioteca y no en el vault (contratos/datos.md, «Lecturas»).
+   * Las deja la propia biblioteca en este navegador; sin ellas, el mapa es el de siempre.
+   */
+  function anadirLecturas(datos) {
+    let lecturas = [];
+    try {
+      lecturas = JSON.parse(localStorage.getItem("biblioteca.lecturas")).lecturas;
+    } catch (_err) {}
+    for (const autor of datos.autores) autor.estanteria = [];
+    if (!Array.isArray(lecturas)) return datos;
+    for (const lectura of lecturas) {
+      if (!lectura || datos.obrasPorId.has(lectura.obraMapa) || !Array.isArray(lectura.autoresMapa)) continue;
+      for (const id of lectura.autoresMapa) {
+        const autor = datos.autoresPorId.get(id);
+        if (!autor) continue;
+        autor.estanteria.push(lectura);
+        if (lectura.estado === "leído") autor.leido = true;
+      }
+    }
+    return datos;
+  }
+
+  /** «2 obras pendientes en tu estantería», o "" si no hay ninguna. */
+  function textoPendientes(autor) {
+    const n = autor.estanteria.filter((l) => l.estado === "pendiente").length;
+    return n ? n + (n === 1 ? " obra pendiente" : " obras pendientes") + " en tu estantería" : "";
+  }
+
   async function cargarDatos() {
     let origen = "datos.json";
     let crudo;
@@ -72,7 +101,7 @@
     }
     return {
       origen,
-      ...normalizarDatos(crudo),
+      ...anadirLecturas(normalizarDatos(crudo)),
     };
   }
 
@@ -122,5 +151,6 @@
     formatearAnio,
     formatearRangoAnios,
     emitirSeleccion,
+    textoPendientes,
   };
 })();

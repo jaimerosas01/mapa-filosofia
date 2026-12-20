@@ -231,6 +231,28 @@
         cuerpo.appendChild(secObras);
       }
 
+      if (autor.estanteria.length > 0) {
+        const secEstanteria = crearSeccion("En tu estantería");
+        const lista = crearHtml("div", "ficha-lista-enlaces");
+        for (const lectura of autor.estanteria) {
+          const enlace = crearHtml("a", "ficha-enlace-item");
+          enlace.href = "biblioteca/#libro/" + encodeURIComponent(lectura.libro);
+          const fila = crearHtml("div", "ficha-enlace-cab");
+          fila.appendChild(crearHtml("span", "ficha-enlace-titulo", lectura.obra));
+          fila.appendChild(
+            crearHtml(
+              "span",
+              "ficha-badge-mini " + (lectura.estado === "leído" ? "badge-leido" : "badge-leyendo"),
+              lectura.estado
+            )
+          );
+          enlace.appendChild(fila);
+          lista.appendChild(enlace);
+        }
+        secEstanteria.appendChild(lista);
+        cuerpo.appendChild(secEstanteria);
+      }
+
       const idsInfluencias = Array.isArray(autor.influencias) ? autor.influencias : [];
       const influenciasResueltas = idsInfluencias
         .map((id) => datos.autoresPorId.get(id))

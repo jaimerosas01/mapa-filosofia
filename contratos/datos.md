@@ -64,6 +64,30 @@
 
 `id` y `nombre`.
 
+## Lecturas
+
+Lo que el mapa sabe de la biblioteca. **No está en `datos.json` ni en este repo**, que es público: la biblioteca lo guarda en el `localStorage` del navegador (`biblioteca.lecturas`) cada vez que carga o guarda libros. «Descargar lecturas», en Cifras, da el mismo JSON.
+
+```json
+{
+  "generado": "2026-12-20",
+  "lecturas": [
+    {
+      "autores": ["Immanuel Kant"], "autoresMapa": ["kant"],
+      "obra": "Crítica de la razón pura", "obraMapa": "critica-de-la-razon-pura",
+      "fecha": null, "estado": "pendiente", "libro": "immanuel-kant-critica-de-la-razon-pura"
+    }
+  ]
+}
+```
+
+- Una fila por obra. No lleva notas, citas, préstamos ni valoraciones.
+- **`autoresMapa`**: ids de `autores`. Vale el mismo nombre o uno que termine igual («Immanuel Kant» es «Kant»). Si no hay ninguno o hay varios, `[]` y la obra no sale en el mapa.
+- **`fecha`**: cuándo se terminó, o `null`.
+- **`estado`**: los de `biblioteca.md`; si la obra tiene nota, el de la nota.
+- **Manda el vault:** si `obraMapa` ya está en `obras`, el mapa no usa la fila.
+- Un autor con alguna obra `leído` sale como leído aunque no tenga nota.
+
 ## Orden de las listas
 
 Para que el diff de cada lectura sea legible:

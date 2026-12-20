@@ -128,6 +128,8 @@ select:disabled { opacity: 1; background: var(--superficie-2); }
 .esperas a .tenue { font-weight: 400; }
 .esperas a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+.descargar { justify-self: start; align-self: flex-start; }
+
 /* ---------- Escáner ---------- */
 
 .escaner { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid var(--contorno); border-radius: var(--radio-tarjeta); background: var(--superficie); color: var(--texto); }
@@ -148,6 +150,11 @@ select:disabled { opacity: 1; background: var(--superficie-2); }
 .obra-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .obra h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
 .obra a { display: inline-flex; align-items: center; min-height: 44px; }
+.conceptos { max-width: 65ch; }
+.conceptos summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.conceptos dl { display: grid; gap: 12px; padding-bottom: 8px; }
+.conceptos dt { font-weight: 600; }
+.conceptos dd { color: var(--texto-2); line-height: 1.5; }
 blockquote { max-width: 65ch; padding-left: 16px; border-left: 3px solid var(--obras-relleno); font-size: 17px; white-space: pre-line; }
 blockquote footer { margin-top: 4px; font-size: 14px; color: var(--texto-2); }
 .notas { max-width: 65ch; font-size: 17px; line-height: 1.55; white-space: pre-line; }

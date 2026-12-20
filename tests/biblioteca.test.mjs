@@ -7,7 +7,7 @@ import test from "node:test";
 import vm from "node:vm";
 import { deGoogle, deOpenLibrary } from "../web/biblioteca/isbn.js";
 import {
-  claveIsbn, escribirLibro, estadisticas, estadoObra, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo, limpiarIsbn, mesesDesde, portadaDe,
+  autorDelMapa, claveIsbn, conceptosDe, escribirLibro, estadisticas, estadoObra, exportarLecturas, filtrar, idNuevo, isbnValido, leerLibro, libroNuevo, limpiarIsbn, mesesDesde, portadaDe,
   resumenEstado,
 } from "../web/biblioteca/modelo.js";
 import { EJEMPLO } from "../web/biblioteca/ejemplo.js";
@@ -151,4 +151,20 @@ test("portadas: solo de sitios permitidos, y por ISBN si no hay", () => {
   assert.equal(portadaDe(leer("titulo: X")), null);
   assert.match(portadaDe(leer('titulo: X\nisbn: "9788424900816"')), /isbn\/9788424900816-M/);
   assert.match(portadaDe(leer("titulo: X\nportada: https://covers.openlibrary.org/b/id/1-M.jpg")), /id\/1-M/);
+});
+
+test("mapa: autores que se escriben de otra forma, lecturas y conceptos", async () => {
+  const mapa = JSON.parse(await readFile(new URL("../web/datos.json", import.meta.url), "utf8"));
+  const casos = { Kant: "kant", "Immanuel Kant": "kant", "José Ortega y Gasset": "ortega-y-gasset", "Tomás de Aquino": "santo-tomas-de-aquino",
+    "Agustín de Hipona": "san-agustin", "Simone de Beauvoir": "beauvoir", "Richard P. Feynman": null, "": null };
+  for (const [nombre, id] of Object.entries(casos)) assert.equal(autorDelMapa(nombre, mapa.autores), id, nombre);
+
+  const libro = leer("titulo: D\nautores: [Platón]\nprestado: Ana\nobras:\n  - { titulo: Laques, nota: Laques, estado: pendiente }\n  - { titulo: Fedro, fin: 2026-01-02 }");
+  const filas = exportarLecturas([{ id: "d", libro }], mapa);
+  assert.deepEqual(filas[1], { autores: ["Platón"], autoresMapa: ["platon"], obra: "Fedro", obraMapa: "fedro", fecha: "2026-01-02", estado: "pendiente", libro: "d" });
+  assert.equal(filas[0].estado, "leído");
+  assert.ok(!JSON.stringify(filas).includes("Ana"));
+  assert.ok(conceptosDe(libro.obras[0], mapa).some((c) => c.nombre === "Andreia" && c.idea));
+  assert.deepEqual(conceptosDe(libro.obras[1], mapa), []);
+  assert.deepEqual(exportarLecturas([{ id: "d", libro }], null)[0].autoresMapa, []);
 });
