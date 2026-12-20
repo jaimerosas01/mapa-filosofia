@@ -144,6 +144,7 @@
           nombre: autor.nombre,
           etiqueta,
           leido: Boolean(autor.leido),
+          pendientes: window.MapaDatos.textoPendientes(autor),
           numEntrantes: (entrantes.get(autor.id) || []).length,
           numSalientes: (salientes.get(autor.id) || []).length,
           autor,
@@ -318,6 +319,14 @@
         },
       },
       {
+        selector: "node[?pendientes]",
+        style: {
+          "border-color": c.obrasAcento,
+          "border-width": 3,
+          "border-style": "solid",
+        },
+      },
+      {
         selector: "edge",
         style: {
           width: 1.6,
@@ -445,6 +454,7 @@
         texto: esLeido ? "Leído" : "Por leer",
         clase: "tooltip-estado " + (esLeido ? "estado-leido" : "estado-canon"),
       });
+      if (nodo.data("pendientes")) lineas.push({ texto: nodo.data("pendientes"), clase: "tooltip-meta" });
       return lineas;
     }
 
@@ -472,6 +482,7 @@
         vida +
         ", " +
         (esLeido ? "leído" : "por leer") +
+        (nodo.data("pendientes") ? ", " + nodo.data("pendientes") : "") +
         ". Le influyeron: " +
         nIn +
         ". Influyó en: " +

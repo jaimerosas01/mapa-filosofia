@@ -12,6 +12,12 @@ La web pide un token de GitHub la primera vez y explica cómo crearlo. Que solo 
 
 En «Añadir», «Escanear código» abre la cámara. El navegador pide permiso la primera vez. Solo funciona por `https` o en el propio Mac. La imagen no sale del dispositivo.
 
+## Con Obsidian y con el mapa
+
+Si una obra tiene puesta su nota de Obsidian, la ficha enseña los conceptos de esa nota. Salen de `datos.json`, así que una nota nueva aparece al volver a ejecutar `generar.py` y publicarlo.
+
+El mapa marca a los autores que tienen obras pendientes en la estantería y las lista en su ficha. Lo toma de la última vez que abriste la biblioteca en ese navegador; en otro dispositivo hay que abrirla allí una vez.
+
 ## Ejecutarla en el Mac
 
 ```bash

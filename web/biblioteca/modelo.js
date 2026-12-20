@@ -251,6 +251,37 @@ export function estadisticas(entradas, obrasMapa, hoy) {
   };
 }
 
+// Nombres que no se parecen al del mapa.
+const OTROS_NOMBRES = { "agustin-de-hipona": "san-agustin", "ibn-rushd": "averroes" };
+
+/** «Immanuel Kant» es el «Kant» del mapa y «Tomás de Aquino», su «Santo Tomás de Aquino». */
+export function autorDelMapa(nombre, autoresMapa = []) {
+  const id = OTROS_NOMBRES[aId(nombre)] || aId(nombre);
+  if (!id) return null;
+  const iguales = autoresMapa.filter((a) => a.id === id);
+  const parecidos = iguales.length ? iguales : autoresMapa.filter((a) => id.endsWith(`-${a.id}`) || a.id.endsWith(`-${id}`));
+  return parecidos.length === 1 ? parecidos[0].id : null;
+}
+
+/** Una fila por obra, sin notas, citas ni préstamos. Forma: «Lecturas» en contratos/datos.md. */
+export function exportarLecturas(entradas, mapa) {
+  return entradas.flatMap(({ id, libro }) => libro.obras.map((o) => ({
+    autores: libro.autores,
+    autoresMapa: [...new Set(libro.autores.map((a) => autorDelMapa(a, mapa?.autores)).filter(Boolean))],
+    obra: o.titulo,
+    obraMapa: aId(o.nota || o.titulo),
+    fecha: o.fin,
+    estado: estadoObra(o, mapa?.obras).estado,
+    libro: id,
+  })));
+}
+
+/** Los conceptos del vault que salen en la nota de la obra. */
+export function conceptosDe(obra, mapa) {
+  const nota = obra.nota && mapa?.obras?.find((o) => o.id === aId(obra.nota));
+  return nota ? nota.conceptos.map((id) => mapa.conceptos.find((c) => c.id === id)).filter(Boolean) : [];
+}
+
 const plano = (texto) => String(texto ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** Un libro sale con un estado si lo tiene alguna de sus obras. */

@@ -48,6 +48,10 @@
           <span class="muestra muestra-canon" aria-hidden="true"></span>
           Por leer
         </span>
+        <span class="leyenda-item" id="leyenda-pendientes" hidden>
+          <span class="muestra muestra-pendiente" aria-hidden="true"></span>
+          Con obras pendientes en tu estantería
+        </span>
         <span class="leyenda-item leyenda-solo-linea">
           <span class="muestra muestra-obra-leida" aria-hidden="true"></span>
           Obra leída
@@ -222,6 +226,7 @@
             (datos.generado ? " (generado: " + datos.generado + ")" : "");
 
           aviso.hidden = true;
+          document.getElementById("leyenda-pendientes").hidden = !datos.autores.some(window.MapaDatos.textoPendientes);
 
           let vistaActual = null;
           let linea = null;

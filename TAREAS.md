@@ -19,7 +19,7 @@ Estados: `pendiente` · `en curso` · `en revisión` · `hecha`. Cada agente edi
 | T09 | Revisión completa y publicación | Claude Code | hecha | todas |
 | T12 | Biblioteca física, fase 1 | Claude Code | hecha | T11 |
 | T13 | Biblioteca, fase 2: escáner, estadísticas y estantería | Claude Code | hecha | T12 |
-| T14 | Biblioteca, fase 3: conceptos y mapa | Claude Code | pendiente | T12 |
+| T14 | Biblioteca, fase 3: conceptos y mapa | Claude Code | hecha | T12 |
 
 T05 va después de T04 porque comparten `web/index.html`.
 
@@ -216,3 +216,7 @@ Dudas: Open Library no tiene portada de muchas ediciones españolas; en ese caso
 ## T14 — Biblioteca, fase 3
 
 - **Qué:** fichas de concepto en cada obra, a partir de `web/datos.json`, y exportación (autor, obra, fecha, estado) para que el mapa marque también lo pendiente. Hay que ampliar `contratos/datos.md`.
+
+**Nota de entrega:** La ficha de cada libro enseña los conceptos de las notas de sus obras. El mapa marca en naranja a los autores con obras pendientes y las lista en su ficha.
+Las lecturas no van a `datos.json`, porque este repo es público: la biblioteca las deja en el `localStorage` y el mapa las lee de ahí («Lecturas» en `contratos/datos.md`). Por eso hay que abrir la biblioteca una vez en cada dispositivo.
+Dudas: los autores que no están en el vault ni en el canon no salen en el mapa.
